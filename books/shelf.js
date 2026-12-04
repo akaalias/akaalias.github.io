@@ -1254,8 +1254,14 @@ function main(stage, data, assets, solo = false) {
   }
 
   performance.mark('shelf:scene');
-  const meshes = data.map((b, i) => {
-    if (b.marker) return markerCard(b, i);
+  // A book is BUILT (body, cover, spine, tabs) when it is needed, not all 201 before the first frame (#65:
+  // that took 1.4 s of the 2 s the shelf needed to appear with every file already cached). Until then it is
+  // an empty group that has its place on the shelf. The books in view are built before the first frame, the
+  // others in small batches after it, nearest first; `ensure` builds one at once (a book that is taken out).
+  // A tab on a highlight with my note is GOLD (#66, Alexis: white was hard to see, off-white with an oxblood
+  // edge looked odd): metal that mirrors the room, with a little light of its own so it never goes dull.
+  const notedGold = new THREE.MeshStandardMaterial({ color: 0xd9a92b, metalness: 0.85, roughness: 0.28, envMapIntensity: 1.6, emissive: 0x6b4a08, emissiveIntensity: 0.55 });
+  function buildBook(group, b, i) {
     const hard = b.binding === 'hardcover';
     const cover = coverMat(b.spine, hard, b);
     const asset = assets[i];   // loaded before the first frame: no texture is swapped in later
@@ -1267,8 +1273,6 @@ function main(stage, data, assets, solo = false) {
     if (sc.relief) { spine.bumpMap = tex(sc.relief, false); spine.bumpScale = RELIEF; }
     // One shell per book, as on a real paperback: the spine is the front face and the covers are the
     // side faces, so the spine sits exactly on the covers. Box faces: +x, -x (covers), +y (pages), -y, +z (spine), -z.
-    const group = new THREE.Group();
-    group.userData = { offset: 0, target: 0, open: 0, openTarget: 0, spin: new THREE.Quaternion(), card: null, index: 0, isBook: true };
     // Softer edges: a visible curve on the spine's corners (hardcovers round more than paperbacks).
     const radius = hard ? Math.min(0.09, b.thickness * 0.4) : Math.min(0.05, b.thickness * 0.35);
     // More segments round the corners more smoothly: with 4, each corner is a few flat facets whose
@@ -1331,7 +1335,7 @@ function main(stage, data, assets, solo = false) {
     // lying in the same plane as the pages (parallel to the covers), so it reads as a tab on the pages.
     const tabs = b.highlights || 0;   // exactly one tab per highlight
     const rnd = seeded(b.id);
-    const tabColors = [0xf4d35e, 0xe76f8a, 0x7fb3d5, 0x9bc53d, 0xf29e4c];
+    const tabColors = [0xa98bd6, 0xe76f8a, 0x7fb3d5, 0x9bc53d, 0x4fc1b0];   // no yellow, no orange: those are too near the gold of a noted tab (Alexis); violet and teal stand in their places
     const noted = new Set(b.noted || []);   // tabs on a highlight that has my note: white (Alexis)
     const flags = [];
     for (let k = 0; k < tabs; k++) {
@@ -1347,7 +1351,6 @@ function main(stage, data, assets, solo = false) {
       const geo = atSide ? new THREE.BoxGeometry(tabT, tabD, tabH).translate(0, 0, -tabH * 0.35) : new THREE.BoxGeometry(tabT, tabH, tabD).translate(0, tabH * 0.35, 0);
       const tab = new THREE.Mesh(geo,
         new THREE.MeshStandardMaterial({ color: tabColors[Math.floor(rnd() * tabColors.length)], roughness: 0.5, envMapIntensity: 0.4 }));
-      if (noted.has(k)) tab.material.color.setHex(0xffffff);
       // Across the page block a tab sits where its highlight is in the book (#58: `tabs`, thousandths from the
       // front cover, which is the +x face); without that, anywhere.
       const anywhere = rnd();
@@ -1361,14 +1364,24 @@ function main(stage, data, assets, solo = false) {
       tab.rotation.x = (rnd() - 0.5) * 0.2;
       tab.castShadow = true;
       group.add(tab);
+      const isNoted = noted.has(k);
+      if (isNoted) { tab.material.dispose(); tab.material = notedGold; }
       const flag = { k, tab, atSide, owner: group, give: (0.6 + rnd() * 0.8) * (tabH / 0.55), sw: 0, a: 0, v: 0 };   // longer tabs bend further
       tab.userData.flag = flag;
       flags.push(flag);
     }
     group.userData.flags = flags;
+    group.userData.built = true;
+    if (group.userData.front) group.traverse((o) => o.layers.set(1));
+  }
+  const meshes = data.map((b, i) => {
+    if (b.marker) return markerCard(b, i);
+    const group = new THREE.Group();
+    group.userData = { offset: 0, target: 0, open: 0, openTarget: 0, spin: new THREE.Quaternion(), card: null, index: 0, isBook: true, flags: [], built: false, at: i };
     scene.add(group);
     return group;
   });
+  const ensure = (m) => { if (m && m.userData.isBook && !m.userData.built) buildBook(m, data[m.userData.at], m.userData.at); };
 
   const frame = new THREE.Group();
   scene.add(frame);
@@ -1565,6 +1578,20 @@ function main(stage, data, assets, solo = false) {
   // word, 2026-12-04, now that the canvas reaches past the stage, #59.)
   const seen = { cy: 0, share: 1 };
 
+  // How a book arrives on its own page (#67): one of these, picked at random on each load. `turns` about its
+  // upright axis, `flips` end over end, `roll` (radians) about the line of sight, `small` its size at the
+  // start, `from` where it starts (view heights right and up of its place), `bow` a sideways curve on the way.
+  const INTROS = [
+    { name: 'swirl',     ms: 1500, turns: 1.25, flips: 0,    roll: 0.5,  small: 0.25, from: [0, 0],      bow: 0 },
+    { name: 'pirouette', ms: 1700, turns: 2.25, flips: 0,    roll: 0,    small: 0.55, from: [0, -0.25],  bow: 0 },
+    { name: 'tumble',    ms: 1600, turns: 0.25, flips: 1,    roll: -0.3, small: 0.4,  from: [0, 0.7],    bow: 0 },
+    { name: 'toss',      ms: 1500, turns: 0.75, flips: 0,    roll: 0.9,  small: 0.5,  from: [0.9, 0.15], bow: -0.08 },
+    { name: 'slide',     ms: 1400, turns: 0.5,  flips: 0,    roll: -0.6, small: 0.6,  from: [-0.9, -0.1], bow: 0.06 },
+    { name: 'corkscrew', ms: 1800, turns: 1,    flips: 0,    roll: 3.1,  small: 0.2,  from: [0, -0.45],  bow: 0.1 },
+    { name: 'far',       ms: 1900, turns: 0.5,  flips: 0.25, roll: -0.4, small: 0.08, from: [0.2, 0.2],  bow: 0 },
+  ];
+  const FWD = new THREE.Vector3(0, 0, 1);
+  const REST_LEAN = 0.26, REST_TIP = -0.32, REST_YAW = 0.12;   // how the book on its own page comes to rest (radians)
   function place(m) {
     const u = m.userData, base = u.base;
     if (!base) return;
@@ -1598,7 +1625,7 @@ function main(stage, data, assets, solo = false) {
     let ppi = availPx / (TAB_ROOM + b.height);                        // screen pixels per inch of book
     const side = solo || (b.width + SIDE_ROOM) * ppi + GAP_PX / 2 + cw * cardPx <= 0.94 * Wpx;
     // On its own page the book keeps air round it: its side tabs stand out to the right, and it is turned in this space.
-    if (solo) ppi = Math.min(0.9 * ppi, 0.94 * Wpx / (b.width + 2 * TAB_ROOM));
+    if (solo) ppi = Math.min(ppi, 0.94 * Wpx / (b.width + 2 * TAB_ROOM));
     if (!side) ppi = Math.max(20, Math.min((availPx - GAP_PX - CARD_H * cardPx) / (TAB_ROOM + b.height), 0.9 * Wpx / (b.width + SIDE_ROOM)));
     // The distance that gives that scale, never nearer than the near plane allows.
     const d = Math.max(dist * 0.5, Hpx / (ppi * tan));
@@ -1634,9 +1661,21 @@ function main(stage, data, assets, solo = false) {
       posePos.addScaledVector(dir.copy(RIGHT).applyQuaternion(camera.quaternion), u.pan.x);
       posePos.addScaledVector(dir.copy(UP).applyQuaternion(camera.quaternion), u.pan.y);
     }
-    m.scale.setScalar(grow);
+    // Swirling in (#67): the book arrives small, spinning about its upright axis and rolled a little, and
+    // comes to rest facing the reader; fast at first, slow at the end.
+    const arrive = u.intro != null && u.intro < 1 ? 1 - Math.pow(1 - u.intro, 3) : 1;
+    const I = u.introKind, left = 1 - arrive;
+    m.scale.setScalar(grow * (arrive < 1 ? I.small + (1 - I.small) * arrive : 1));
     // The book faces the camera, turned further by however it has been dragged round (spin).
-    poseQuat.copy(camera.quaternion).multiply(u.spin).multiply(turn);
+    poseQuat.copy(camera.quaternion);
+    if (arrive < 1) {
+      poseQuat.multiply(dq.setFromAxisAngle(FWD, left * I.roll)).multiply(dq.setFromAxisAngle(RIGHT, left * I.flips * 2 * Math.PI)).multiply(dq.setFromAxisAngle(UP, -left * I.turns * 2 * Math.PI));
+      // It comes from somewhere: `from` is in view heights, right and up of where it will rest; on a curve, not a straight line.
+      const span = d * tan, bow = Math.sin(Math.PI * arrive) * I.bow * span;
+      posePos.addScaledVector(dir.copy(RIGHT).applyQuaternion(camera.quaternion), left * left * I.from[0] * span + bow);
+      posePos.addScaledVector(dir.copy(UP).applyQuaternion(camera.quaternion), left * left * I.from[1] * span);
+    }
+    poseQuat.multiply(u.spin).multiply(turn);
     if (sp) poseQuat.multiply(dq.setFromAxisAngle(UP, -OPEN_TURN * sp));   // open, it lies square to the viewer
     m.position.set(base.x, base.y, base.z + Math.max(u.offset, out * (b.width + OPEN_CLEAR))).lerp(posePos, fly);
     m.quaternion.identity().slerp(poseQuat, fly);
@@ -1873,6 +1912,8 @@ function main(stage, data, assets, solo = false) {
     for (const m of meshes) {
       const u = m.userData;
       if (!u.base) continue;
+      // A book on its own page swirls in when the page opens (#67).
+      if (u.intro != null && u.intro < 1) { u.intro = reduceMotion ? 1 : Math.min(1, u.intro + dt / u.introKind.ms); moving = true; }
       // The hover slide is a spring: it starts gently and settles softly.
       const d = u.target - u.offset, v = u.speed || 0;
       if (Math.abs(d) > 0.004 || Math.abs(v) > 0.02) {
@@ -1939,6 +1980,7 @@ function main(stage, data, assets, solo = false) {
   function setOpen(m) {
     if (m === opened || (solo && opened)) return;
     if (opened) { dropSpread(opened); opened.userData.openTarget = 0; }   // a book goes back shut
+    ensure(m);
     opened = m;
     pad.style.touchAction = m ? 'pan-y' : '';
     if (m) {
@@ -2460,8 +2502,35 @@ function main(stage, data, assets, solo = false) {
   let raf = 0;
   const onResize = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(layout); };
   new ResizeObserver(onResize).observe(stage);
-  if (solo && meshes[0] && meshes[0].userData.isBook) { setOpen(meshes[0]); meshes[0].userData.open = 1; }   // in the hand from the first frame
+  if (solo) ensure(meshes[0]);
+  if (solo && meshes[0] && meshes[0].userData.isBook) { setOpen(meshes[0]); meshes[0].userData.open = 1; meshes[0].userData.intro = reduceMotion ? 1 : 0;
+    // It lands as a book lying in the hand, not square to the page (Alexis): leaning to the left, its top tipped
+    // away so the bottom edge shows, the spine a little towards the reader. A drag turns it on from there.
+    meshes[0].userData.spin.setFromAxisAngle(FWD, REST_LEAN).multiply(dq.setFromAxisAngle(RIGHT, REST_TIP)).multiply(dq.setFromAxisAngle(UP, REST_YAW));
+    meshes[0].userData.introKind = INTROS[(/[?&]intro=(\d+)/.exec(location.search) || [0, Math.floor(Math.random() * INTROS.length)])[1] % INTROS.length]; }   // in the hand from the first frame, swirling in (#67)
   layout();
+  if (solo) animate();
+  // The books in view (and a little to each side, for their shadows) before the first frame; the rest after
+  // it, a few milliseconds' worth a frame, always those nearest to what is in view (#65).
+  const viewX = () => -unit / 2 + (stage.scrollLeft + view.clientWidth / 2) / SPPI;
+  const unbuilt = () => meshes.filter((m) => m.userData.isBook && !m.userData.built && m.userData.base);
+  {
+    const cx = viewX(), reach = view.clientWidth / SPPI / 2 + 8;
+    for (const m of unbuilt()) if (Math.abs(m.userData.base.x - cx) < reach) ensure(m);
+    render();
+  }
+  const buildRest = () => {
+    const todo = unbuilt();
+    if (!todo.length) { performance.mark('shelf:all'); return; }
+    const cx = viewX(), t0 = performance.now();
+    todo.sort((a, c) => Math.abs(a.userData.base.x - cx) - Math.abs(c.userData.base.x - cx));
+    const reach = view.clientWidth / SPPI / 2 + 8;
+    let k = 0, seen = false;
+    do { seen = seen || Math.abs(todo[k].userData.base.x - cx) < reach; ensure(todo[k++]); } while (k < todo.length && performance.now() - t0 < 12);
+    if (seen) render();   // only a book that can be seen (or throws a shadow into view) needs a new frame
+    requestAnimationFrame(buildRest);
+  };
+  requestAnimationFrame(buildRest);
   // Text the canvas can reach behind (#60): each run of text gets a paper-coloured background of its own
   // (`span.over-book`, feed.css), so it stays readable with a book under it. Only the text, never its block
   // (Alexis); text that already stands on a background of its own (the nav, the pinned shelf) is left alone.
@@ -2524,6 +2593,7 @@ function start() {
       // No WebGL: the list under the shelf still has every book (a book's page still has its cover picture).
       console.warn('bookshelf: 3D view unavailable', err);
       if (!solo) stage.replaceChildren();
+      else stage.dataset.failed = 'true';   // the page shows the cover picture instead
     }
     loading.remove();
   });
