@@ -1253,6 +1253,7 @@ function main(stage, data, assets, solo = false) {
     return group;
   }
 
+  performance.mark('shelf:scene');
   const meshes = data.map((b, i) => {
     if (b.marker) return markerCard(b, i);
     const hard = b.binding === 'hardcover';
@@ -1376,6 +1377,7 @@ function main(stage, data, assets, solo = false) {
   let unit = 1, H = 1, dist = 1;
   let hovered = null;
 
+  performance.mark('shelf:books');
   // The first book of each year of reading gets a marker and a little air before it.
   function markStarts() {
     const s = new Set();
@@ -2495,6 +2497,8 @@ function main(stage, data, assets, solo = false) {
   const want = solo && /[#&]tab=(\d+)/.exec(location.hash);
   if (want && opened && opened.userData.flags[+want[1]]) openAt(opened, opened.userData.flags[+want[1]]);
   stage.dataset.ready = 'true';
+  performance.mark('shelf:ready');
+  requestAnimationFrame(() => requestAnimationFrame(() => performance.mark('shelf:drawn')));
 }
 
 function start() {
@@ -2511,7 +2515,9 @@ function start() {
     loading.className = 'shelf-loading';
     stage.appendChild(loading);
   }
+  performance.mark('shelf:start');
   preload(data, loading).then((assets) => {
+    performance.mark('shelf:covers');
     try {
       main(stage, data, assets, solo);
     } catch (err) {

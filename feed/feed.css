@@ -142,6 +142,8 @@ ul.books .a{font-size:16px;color:var(--ink);} ul.books .m{font-size:14px;color:v
 @keyframes shelf-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @media (prefers-reduced-motion: reduce){.shelf-year{animation:none;}}
 @media (max-width:600px){.shelf-years{top:-30px;}}
+/* Phones get no 3D shelf (#64): the list below is the page. */
+@media (max-width:600px){.shelf-stage,.shelf-years,.shelf-canvas{display:none;}}
 .shelf-view{position:sticky;left:0;width:100%;}
 .shelf-track{position:absolute;top:0;left:0;height:1px;}
 .shelf-stage canvas{display:block;}
