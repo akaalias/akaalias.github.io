@@ -2344,6 +2344,37 @@ function main(stage, data, assets, solo = false) {
   new ResizeObserver(onResize).observe(stage);
   if (solo && meshes[0] && meshes[0].userData.isBook) { setOpen(meshes[0]); meshes[0].userData.open = 1; }   // in the hand from the first frame
   layout();
+  // Text the canvas can reach behind (#60): each run of text gets a paper-coloured background of its own
+  // (`span.over-book`, feed.css), so it stays readable with a book under it. Only the text, never its block
+  // (Alexis); text that already stands on a background of its own (the nav, the pinned shelf) is left alone.
+  const backText = () => {
+    const sr = stage.getBoundingClientRect();
+    const from = sr.top - VIEW_EXTRA, to = sr.bottom + VIEW_EXTRA;
+    const plain = (el) => {
+      for (let e = el; e && e !== document.body; e = e.parentElement) {
+        const cs = getComputedStyle(e);
+        if (cs.backgroundImage !== 'none' || !/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor)) return false;
+      }
+      return true;
+    };
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const el = n.parentElement;
+      if (!n.nodeValue.trim() || !el || el.closest('script, style, nav.topnav, .shelf-years, .over-book') || stage.contains(el)) continue;
+      const r = el.getBoundingClientRect();
+      if (!r.height || r.bottom < from || r.top > to) continue;
+      nodes.push(n);
+    }
+    for (const n of nodes) {
+      if (!plain(n.parentElement)) continue;
+      const span = document.createElement('span');
+      span.className = 'over-book';
+      n.parentNode.insertBefore(span, n);
+      span.appendChild(n);
+    }
+  };
+  backText();
   // A book's page opened with #tab=N in its address shows the book open at its Nth highlight (#58).
   const want = solo && /[#&]tab=(\d+)/.exec(location.hash);
   if (want && opened && opened.userData.flags[+want[1]]) openAt(opened, opened.userData.flags[+want[1]]);
