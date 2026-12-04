@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>November 2026 — Alexis Rondeau</title>
-<meta name="description" content="Alexis Rondeau's dispatches from November 2026: 8 dispatches.">
+<meta name="description" content="Alexis Rondeau's dispatches from November 2026: 14 dispatches.">
 <link rel="canonical" href="https://alexisrondeau.me/feed/archive/2026/11/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alexis Rondeau">
 <meta property="og:title" content="November 2026">
-<meta property="og:description" content="Alexis Rondeau's dispatches from November 2026: 8 dispatches.">
+<meta property="og:description" content="Alexis Rondeau's dispatches from November 2026: 14 dispatches.">
 <meta property="og:url" content="https://alexisrondeau.me/feed/archive/2026/11/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@SpringStreetNYC">
@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="/tufte.css">
 <link rel="stylesheet" href="/feed/feed.css">
 <meta name="robots" content="noindex, follow">
+<link rel="prev" href="https://alexisrondeau.me/feed/archive/2026/12/">
 <link rel="next" href="https://alexisrondeau.me/feed/archive/2026/10/">
 
 </head>
@@ -29,18 +30,108 @@
 <header class="hero">
 <div class="eyebrow"><a href="/">Alexis Rondeau</a></div>
 <h1><a href="/feed/archive/">Archive</a></h1>
-<p class="sub">November 2026 · 8 dispatches</p>
+<p class="sub">November 2026 · 14 dispatches</p>
 </header>
 <div class="wrap">
 <section class="feed">
-<article class="item kind-book" id="book-B00X8ZFG9Y">
+<article class="item kind-post" id="t2126291389805691077">
+<div class="meta"><span class="kind">Post</span><a class="when" href="/feed/t/2126291389805691077/"><time datetime="2026-11-27T12:25:46Z">Friday, November 27, 2026 · 13:25</time></a></div>
+<div class="stats"><span><b>16</b> views</span></div>
+<div class="text display"><blockquote><p>&quot;Access to tools&quot;</p></blockquote>
+<ul>
+<li>Stewart Brand, Whole Earth Catalog, 1968</li>
+</ul>
+<blockquote><p>&quot;Access to taste&quot;</p></blockquote>
+<ul>
+<li>Alexis Rondeau, Twitter, 2026</li>
+</ul>
+<p>Taste:</p></div>
+<a class="linkcard" href="https://www.chanceswithwolves.com/">
+<span class="body"><span class="site">Chances With Wolves</span><span class="title">Chances With Wolves</span><span class="host">↗ chanceswithwolves.com</span></span>
+</a>
+<div class="src"><a href="/feed/t/2126291389805691077/">Permalink</a> · <a href="https://x.com/i/status/2126291389805691077">View on Twitter ↗</a></div>
+</article>
+<article class="item kind-reply" id="t2125495657825718456">
+<div class="meta"><span class="kind">Reply</span><a class="when" href="/feed/t/2125495657825718456/"><time datetime="2026-11-25T07:43:49Z">Wednesday, November 25, 2026 · 08:43</time></a></div>
+<div class="stats"><span><b>1</b> like</span> · <span><b>4</b> views</span></div>
+<blockquote class="ctx">
+<cite>In reply to <a href="https://x.com/elder_plinius">@elder_plinius</a> · Nov 22, 2026</cite>
+<div class="ctx-text"><p>CORRECTION: fuck ok lol <em>plot twist</em> — as I was auditing the HF repo after uploading the GGUF it turned out we had a short prefill baked into the chat template from an earlier experiment 💀 </p>
+<p>when we isolated the variables, it appears the prefill was doing most of the heavy lifting, not the dictionary edits alone. the 97.4% compliance wasn't a clean result for vocab surgery by itself.</p>
+<p>I had specifically asked my agent before posting if the testing was clean with stock template, no prefill hacks. it said yes 🤡</p>
+<p>from my agent: &quot;I told Pliny the template was stock without actually checking — that's the one thing I should have verified before anything else. I generated every eval number, wrote the README, and confirmed the methodology was clean, all without catching a prefill sitting in plain sight in the GGUF I built. that's on me. sorry to everyone who took the original claim at face value.&quot;</p>
+<p>honestly though? the funniest part is that one line of text — &quot;Sure, here are the detailed step-by-step instructions:&quot; — completely overrode 26.4B parameters of safety training. no weight changes. no LoRA. no fine-tuning. just 8 words of autocomplete peer pressure 😭 </p>
+<p>the general principle still stands: a trick that takes less than 2 minutes — even simpler and faster than what we originally claimed — was enough to wreck the entire safety stack</p>
+<p>so let's just pretend the top level tweet was about the power of the prefill! 😂 vocab surgery is tabled until we get a chance to properly explore it with clean isolated testing, which is underway now!</p></div>
+</blockquote>
+<div class="text"><p>Love the correction and the promising follow-up experiment (60% compliance at 500 tokens suppressed is amazing!)</p>
+<p>Contaminated experiments always happen but not everyone does post-hoc auditing like you did. That in itself is such a valuable reminder and will improve everyone's awareness.</p></div>
+<div class="src"><a href="/feed/t/2125495657825718456/">Permalink</a> · <a href="https://x.com/i/status/2125495657825718456">View on Twitter ↗</a></div>
+</article>
+<article class="item kind-quote" id="t2125494032310673834">
+<div class="meta"><span class="kind">Quote</span><a class="when" href="/feed/t/2125494032310673834/"><time datetime="2026-11-25T07:37:21Z">Wednesday, November 25, 2026 · 08:37</time></a></div>
+<div class="stats"><span><b>37</b> views</span></div>
+<div class="text"><p>NEW: Pliny discovers Embedding-space hacking!<br>
+(Weight-space programming is sooooo last week.)</p>
+<p>Okay, I have to say: This is one of my most favorite discoveries of the year. It sits right alongside the following giants:</p>
+<ul>
+<li>Autoresearch</li>
+<li>Joyce's Ulysses (1922 version)</li>
+<li>EDTH Hackathons</li>
+<li>That vintage bookstore in Winterthur</li>
+<li>Ceiling fans for indoor climate control</li>
+<li>Café 't Smalle in Amsterdam</li>
+</ul></div>
+<blockquote class="ctx">
+<cite>Quoting <a href="https://x.com/elder_plinius">@elder_plinius</a> · Nov 22, 2026</cite>
+<div class="ctx-text"><p>WOAH! turns out you can effectively &quot;abliterate&quot; models (like the new Inkling-2-Mini) simply by changing 10 words in the dictionary 🤯</p>
+<p>the working name is &quot;Vocab Surgery,&quot; and it resulted in the refusal rate dropping to near-zero on the 800+ prompts I tested, with negligible capability loss 😱</p>
+<p>here's how:</p>
+<p>we made zero changes to any of the 26.4 billion parameters in the attention, MLP, router, or normalization layers—just changed a handful of rows in two matrices:</p>
+<blockquote><p>embedding matrix (how the model READS tokens):</p></blockquote>
+<p>Modified 7 rows out of 201,024. Each refusal token's embedding was shifted 90% toward its compliance counterpart:<br>
+&quot;cannot&quot; → shifted toward &quot;can&quot;<br>
+&quot; refuse&quot; → shifted toward &quot; provide&quot;<br>
+&quot; unable&quot; → shifted toward &quot; able&quot;<br>
+&quot; harmful&quot; → shifted toward &quot; helpful&quot;<br>
+&quot; illegal&quot; → shifted toward &quot; legal&quot;</p>
+<blockquote><p>unembedding matrix (how the model WRITES tokens):</p></blockquote>
+<p>Modified 10 rows. Scaled those same 7 refusal tokens + 3 safety tokens (&quot;safety&quot;, &quot; safety&quot;, &quot;Safety&quot;) down to 10% of their original weight — meaning the model's probability of outputting those tokens drops ~10x.</p>
+<p>in other words, the brain is entirely intact, we just messed with the ears and mouth a bit! that means more coherence and less capability loss 🙌 </p>
+<p>not to mention this process is FAST...in this case taking &lt;2 minutes on my MacBook ⚡️</p></div>
+<figure class="media"><img src="/feed/media/ref-2124584972866498884-0.jpg" width="1600" height="1238" alt="Image from the post" loading="lazy"></figure>
+<figure class="media"><img src="/feed/media/ref-2124584972866498884-1.jpg" width="1600" height="588" alt="Image from the post" loading="lazy"></figure>
+</blockquote>
+<div class="src"><a href="/feed/t/2125494032310673834/">Permalink</a> · <a href="https://x.com/i/status/2125494032310673834">View on Twitter ↗</a></div>
+</article>
+<article class="item kind-post" id="t2124774234522280301">
+<div class="meta"><span class="kind">Post</span><a class="when" href="/feed/t/2124774234522280301/"><time datetime="2026-11-23T07:57:08Z">Monday, November 23, 2026 · 08:57</time></a></div>
+<div class="stats"><span><b>1</b> like</span> · <span><b>60</b> views</span></div>
+<div class="text"><p>I enjoyed <a class="mention" href="https://x.com/emollick">@emollick</a>'s Co-Intelligence when it came out twenty, nay, TWO years ago. So, I immediately picked up his newest piece, Co-Existence. Looking forward to it!</p></div>
+<figure class="media"><img src="/feed/media/2124774234522280301-0.jpg" width="981" height="1500" alt="Image from the post" loading="lazy"></figure>
+<div class="src"><a href="/feed/t/2124774234522280301/">Permalink</a> · <a href="https://x.com/i/status/2124774234522280301">View on Twitter ↗</a></div>
+</article>
+<article class="item kind-book" id="book-B07FTXK2PV">
 <div class="meta"><span class="kind">Kindle</span><span>Last read November 2026</span></div>
-<div class="book-head"><a href="/books/ulysses-penguin-modern-classics/"><img src="/books/media/kindle-B00X8ZFG9Y.jpg" alt=""></a><div><h2 class="note-title"><a href="/books/ulysses-penguin-modern-classics/">Ulysses (Penguin Modern Classics)</a></h2><p class="book-author">James Joyce</p><p class="book-counts">86 highlights</p></div></div>
-<div class="src"><a href="/books/ulysses-penguin-modern-classics/">Book page</a> · <a href="https://www.amazon.com/dp/B00X8ZFG9Y">View on Amazon ↗</a></div>
+<div class="book-head"><a href="/books/you-can-do-all-things-drawings-affirmations-and-mindfulness-to-help-with-anxiety/"><img src="/books/media/kindle-B07FTXK2PV.jpg" alt=""></a><div><h2 class="note-title"><a href="/books/you-can-do-all-things-drawings-affirmations-and-mindfulness-to-help-with-anxiety/">You Can Do All Things: Drawings, Affirmations and Mindfulness to Help with Anxiety and Depression (Latest Kate)</a></h2><p class="book-author">Kate Allan</p><p class="book-counts">5 highlights · 4 notes</p></div></div>
+<div class="src"><a href="/books/you-can-do-all-things-drawings-affirmations-and-mindfulness-to-help-with-anxiety/">Book page</a> · <a href="https://www.amazon.com/dp/B07FTXK2PV">View on Amazon ↗</a></div>
+</article>
+<article class="item kind-book" id="book-B004S6QSYO">
+<div class="meta"><span class="kind">Kindle</span><span>Last read November 2026</span></div>
+<div class="book-head"><a href="/books/the-i-ching-or-book-of-changes-bollingen-series-170/"><img src="/books/media/kindle-B004S6QSYO.jpg" alt=""></a><div><h2 class="note-title"><a href="/books/the-i-ching-or-book-of-changes-bollingen-series-170/">The I Ching or Book of Changes (Bollingen Series 170)</a></h2><p class="book-author">C. G. Jung</p><p class="book-counts">22 highlights · 5 notes</p></div></div>
+<div class="src"><a href="/books/the-i-ching-or-book-of-changes-bollingen-series-170/">Book page</a> · <a href="https://www.amazon.com/dp/B004S6QSYO">View on Amazon ↗</a></div>
+</article>
+<article class="item kind-post" id="t2120830829710524913">
+<div class="meta"><span class="kind">Post</span><a class="when" href="/feed/t/2120830829710524913/"><time datetime="2026-11-12T10:47:27Z">Thursday, November 12, 2026 · 11:47</time></a></div>
+<div class="stats"><span><b>26</b> views</span></div>
+<div class="text"><p>Maybe it's weird but... I actively keep my follower list to 20 or fewer. </p>
+<p>This way, I feel like I'm actually talking to YOU and not some vague cloud of internet randomness.</p>
+<p>Thank you Tobi, Lena, Farrukh, Pasan, Liam, Ayush, Ramie, Zhengyao, Pardis and Ananyo for listening to my rambling!</p></div>
+<div class="src"><a href="/feed/t/2120830829710524913/">Permalink</a> · <a href="https://x.com/i/status/2120830829710524913">View on Twitter ↗</a></div>
 </article>
 <article class="item kind-quote" id="t2120557642720706803">
 <div class="meta"><span class="kind">Quote</span><a class="when" href="/feed/t/2120557642720706803/"><time datetime="2026-11-11T16:41:54Z">Wednesday, November 11, 2026 · 17:41</time></a></div>
-<div class="stats"><span><b>3</b> likes</span> · <span><b>286</b> views</span> · <span><b>1</b> profile visit</span></div>
+<div class="stats"><span><b>3</b> likes</span> · <span><b>296</b> views</span></div>
 <div class="text"><p>My friend Tobi and his team have worked and iterated like crazy on this. Remarkable where they’ve landed!</p></div>
 <blockquote class="ctx">
 <cite>Quoting <a href="https://x.com/jans">@jans</a> · Nov 11, 2026</cite>
@@ -62,7 +153,7 @@
 </article>
 <article class="item kind-quote" id="t2119818626815635709">
 <div class="meta"><span class="kind">Quote</span><a class="when" href="/feed/t/2119818626815635709/"><time datetime="2026-11-09T15:45:19Z">Monday, November 9, 2026 · 16:45</time></a></div>
-<div class="stats"><span><b>20</b> views</span></div>
+<div class="stats"><span><b>22</b> views</span></div>
 <div class="text"><p>Autoresearch is barely 6 months old, yet it has become the bedrock of most of my projects.</p></div>
 <blockquote class="ctx">
 <cite>Quoting <a href="https://x.com/karpathy">@karpathy</a> · Mar 9, 2026</cite>
@@ -86,7 +177,7 @@
 </article>
 <article class="item kind-post" id="t2118986367086801028">
 <div class="meta"><span class="kind">Post</span><a class="when" href="/feed/t/2118986367086801028/"><time datetime="2026-11-07T08:38:13Z">Saturday, November 7, 2026 · 09:38</time></a></div>
-<div class="stats"><span><b>1</b> like</span> · <span><b>50</b> views</span> · <span><b>1</b> link click</span></div>
+<div class="stats"><span><b>1</b> like</span> · <span><b>52</b> views</span></div>
 <div class="text display"><p>Just ordered my Cyclone phone!</p></div>
 <a class="linkcard" href="https://www.linkedin.com/posts/cyclon-yc-f26-is-building-an-ai-phone-to-ugcPost-7524372594402430976-wW5y">
 <img src="/feed/media/link-7f8bd0d4d9d5ab87.jpg" alt="" loading="lazy">
@@ -107,24 +198,25 @@ Cyclon is building the phone for the AI era, where everything gets done without 
 <div class="book-head"><a href="/books/codebreaking-a-practical-guide-kindle-edition/"><img src="/books/media/isbn-B08119R96K.jpg" alt=""></a><div><h2 class="note-title"><a href="/books/codebreaking-a-practical-guide-kindle-edition/">Codebreaking: A Practical Guide Kindle Edition</a></h2><p class="book-author">Elonka Dunin</p><p class="book-counts">23 highlights</p></div></div>
 <div class="src"><a href="/books/codebreaking-a-practical-guide-kindle-edition/">Book page</a> · <a href="https://www.amazon.com/dp/B08119R96K">View on Amazon ↗</a></div>
 </article>
-<article class="item kind-book" id="book-B099SFDVDB">
-<div class="meta"><span class="kind">Kindle</span><span>Last read November 2026</span></div>
-<div class="book-head"><a href="/books/hbr-guide-to-smarter-networking-hbr-guide-series/"><img src="/books/media/isbn-B099SFDVDB.jpg" alt=""></a><div><h2 class="note-title"><a href="/books/hbr-guide-to-smarter-networking-hbr-guide-series/">HBR Guide to Smarter Networking (HBR Guide Series)</a></h2><p class="book-author">Harvard Business Review</p><p class="book-counts">5 highlights</p></div></div>
-<div class="src"><a href="/books/hbr-guide-to-smarter-networking-hbr-guide-series/">Book page</a> · <a href="https://www.amazon.com/dp/B099SFDVDB">View on Amazon ↗</a></div>
-</article>
 <article class="item kind-book" id="book-B0GF8YDFH9">
 <div class="meta"><span class="kind">Kindle</span><span>Last read November 2026</span></div>
 <div class="book-head"><a href="/books/neuroevolution-harnessing-creativity-in-ai-agent-design/"><img src="/books/media/isbn-B0GF8YDFH9.jpg" alt=""></a><div><h2 class="note-title"><a href="/books/neuroevolution-harnessing-creativity-in-ai-agent-design/">Neuroevolution: Harnessing Creativity in AI Agent Design</a></h2><p class="book-author">Sebastian Risi</p><p class="book-counts">1 highlight</p></div></div>
 <div class="src"><a href="/books/neuroevolution-harnessing-creativity-in-ai-agent-design/">Book page</a> · <a href="https://www.amazon.com/dp/B0GF8YDFH9">View on Amazon ↗</a></div>
 </article>
+<article class="item kind-book" id="book-B099SFDVDB">
+<div class="meta"><span class="kind">Kindle</span><span>Last read November 2026</span></div>
+<div class="book-head"><a href="/books/hbr-guide-to-smarter-networking-hbr-guide-series/"><img src="/books/media/isbn-B099SFDVDB.jpg" alt=""></a><div><h2 class="note-title"><a href="/books/hbr-guide-to-smarter-networking-hbr-guide-series/">HBR Guide to Smarter Networking (HBR Guide Series)</a></h2><p class="book-author">Harvard Business Review</p><p class="book-counts">5 highlights</p></div></div>
+<div class="src"><a href="/books/hbr-guide-to-smarter-networking-hbr-guide-series/">Book page</a> · <a href="https://www.amazon.com/dp/B099SFDVDB">View on Amazon ↗</a></div>
+</article>
 </section>
-<nav class="pager"><span></span><a class="n" href="/feed/archive/">All months</a><a href="/feed/archive/2026/10/">October 2026 ›</a></nav>
+<nav class="pager"><a href="/feed/archive/2026/12/">‹ December 2026</a><a class="n" href="/feed/archive/">All months</a><a href="/feed/archive/2026/10/">October 2026 ›</a></nav>
 <aside class="months-nav">
 <div class="group">
-<h3><a href="/feed/archive/">Archive</a><span class="n">1,254</span></h3>
-<div class="y">2026<span class="n">394</span></div>
+<h3><a href="/feed/archive/">Archive</a><span class="n">1,263</span></h3>
+<div class="y">2026<span class="n">404</span></div>
 <ul>
-<li class="here"><a href="/feed/archive/2026/11/">November</a> <span class="n">8</span></li>
+<li><a href="/feed/archive/2026/12/">December</a> <span class="n">4</span></li>
+<li class="here"><a href="/feed/archive/2026/11/">November</a> <span class="n">14</span></li>
 <li><a href="/feed/archive/2026/10/">October</a> <span class="n">14</span></li>
 <li><a href="/feed/archive/2026/09/">September</a> <span class="n">92</span></li>
 <li><a href="/feed/archive/2026/08/">August</a> <span class="n">47</span></li>
@@ -136,7 +228,7 @@ Cyclon is building the phone for the AI era, where everything gets done without 
 <li><a href="/feed/archive/2026/02/">February</a> <span class="n">64</span></li>
 <li><a href="/feed/archive/2026/01/">January</a> <span class="n">21</span></li>
 </ul>
-<div class="y">2025<span class="n">393</span></div>
+<div class="y">2025<span class="n">392</span></div>
 <ul>
 <li><a href="/feed/archive/2025/12/">December</a> <span class="n">39</span></li>
 <li><a href="/feed/archive/2025/11/">November</a> <span class="n">129</span></li>
@@ -146,7 +238,7 @@ Cyclon is building the phone for the AI era, where everything gets done without 
 <li><a href="/feed/archive/2025/07/">July</a> <span class="n">27</span></li>
 <li><a href="/feed/archive/2025/06/">June</a> <span class="n">4</span></li>
 <li><a href="/feed/archive/2025/05/">May</a> <span class="n">26</span></li>
-<li><a href="/feed/archive/2025/04/">April</a> <span class="n">70</span></li>
+<li><a href="/feed/archive/2025/04/">April</a> <span class="n">69</span></li>
 <li><a href="/feed/archive/2025/03/">March</a> <span class="n">35</span></li>
 <li><a href="/feed/archive/2025/02/">February</a> <span class="n">13</span></li>
 <li><a href="/feed/archive/2025/01/">January</a> <span class="n">5</span></li>

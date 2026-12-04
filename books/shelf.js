@@ -25,6 +25,7 @@ const BOARD_T = 0.4;       // the visible thickness of the shelf board, inches
 const SPINE_CLEAR = 0.8;    // inches (2 cm) next to the spine that stay free of sticky tabs
 const SIDE_TABS = 0.35;    // the share of a book's sticky tabs that stick out of its long edge, not its top
 const SIDE_ROOM = 0.3;     // inches kept free beside a taken-out book for them (0.6 put the card too far off: Alexis)
+const ZOOM_MAX = 3;       // a pinch enlarges the taken-out book up to this many times (#55)
 const CARD_H = 1.42;      // the card under a taken-out book, inches high
 const CARD_SCREEN = 70;   // the card is shown at this many screen pixels per inch, whatever the book's scale
 const CARD_PPI = 160;     // card texture pixels per inch
@@ -1460,6 +1461,8 @@ function main(stage, data, assets) {
     if (!u.open) {
       m.position.set(base.x, base.y, base.z + u.offset);
       m.quaternion.identity();
+      m.scale.setScalar(1);
+      u.zoom = 1;
       return;
     }
     const b = data[u.index];
@@ -1494,12 +1497,24 @@ function main(stage, data, assets) {
       seen.cy * d * tan / 2 + (side ? -TAB_ROOM : gap + CARD_H * k - TAB_ROOM) / 2);
     // Book and card are centred as a pair.
     if (side) posePos.addScaledVector(dir.copy(RIGHT).applyQuaternion(camera.quaternion), -(gap + cw * k) / 2);
+    // A pinch enlarges the book where it is held (#55): the book itself grows by `grow`, the camera and the
+    // page stay as they are. The card keeps its size on screen and its distance from the book.
+    const z = u.zoom || 1, grow = 1 + (z - 1) * Math.min(1, Math.max(0, fly));
     if (u.card) {
-      u.card.scale.setScalar(k);   // the same size under the pointer: only its frame and underline change (Alexis)
-      if (side) u.card.position.set(b.thickness / 2 - 0.015 * k, -b.height / 2 + CARD_H * k / 2, -(b.width / 2 + gap + cw * k / 2));
-      else u.card.position.set(b.thickness / 2 - 0.015 * k, -b.height / 2 - gap - CARD_H * k / 2, 0);
+      const ck = k / grow, cg = gap / grow;
+      u.card.scale.setScalar(ck);   // the same size under the pointer: only its frame and underline change (Alexis)
+      if (side) u.card.position.set(b.thickness / 2 - 0.015 * ck, -b.height / 2 + CARD_H * ck / 2, -(b.width / 2 + cg + cw * ck / 2));
+      else u.card.position.set(b.thickness / 2 - 0.015 * ck, -b.height / 2 - cg - CARD_H * ck / 2, 0);
       // The card is part of the book: it turns with it under a drag (holding it still was tried; Alexis wants one object).
     }
+    // `home` and `ppi` are kept for the pinch: where the book is held and its scale on screen.
+    (u.home || (u.home = new THREE.Vector3())).copy(posePos);
+    u.ppi = ppi;
+    if (z > 1 && u.pan) {
+      posePos.addScaledVector(dir.copy(RIGHT).applyQuaternion(camera.quaternion), u.pan.x);
+      posePos.addScaledVector(dir.copy(UP).applyQuaternion(camera.quaternion), u.pan.y);
+    }
+    m.scale.setScalar(grow);
     // The book faces the camera, turned further by however it has been dragged round (spin).
     poseQuat.copy(camera.quaternion).multiply(u.spin).multiply(turn);
     m.position.set(base.x, base.y, base.z + Math.max(u.offset, out * (b.width + OPEN_CLEAR))).lerp(posePos, fly);
@@ -1721,6 +1736,8 @@ function main(stage, data, assets) {
     opened = m;
     canvas.style.touchAction = m ? 'pan-y' : '';
     if (m) {
+      m.userData.zoom = 1;
+      m.userData.pan = { x: 0, y: 0 };
       m.userData.openTarget = 1;
       openedAt = stage.scrollLeft;
       if (!m.userData.card) {
@@ -1836,6 +1853,69 @@ function main(stage, data, assets) {
     setOpen(m && m !== opened ? m : null);
   });
   document.addEventListener('pointerdown', (ev) => { if (opened && !view.contains(ev.target)) setOpen(null); });
+
+  // A pinch zooms the taken-out book, and only the book (#55): the page keeps its size. The point under the
+  // fingers stays where it is, so a detail can be pinched into; back at its own size the book is centred again.
+  const homeNdc = new THREE.Vector3();
+  function zoomTo(z, clientX, clientY) {
+    if (!opened) return;
+    const u = opened.userData, b = data[u.index], z0 = u.zoom || 1;
+    z = Math.min(ZOOM_MAX, Math.max(1, z));
+    if (z === z0 || !u.home || !u.ppi) return;
+    const r = canvas.getBoundingClientRect();
+    homeNdc.copy(u.home).project(camera);
+    // The pinch's place, in inches right of and above where the book is held.
+    const qx = (clientX - (r.left + (homeNdc.x + 1) / 2 * r.width)) / u.ppi;
+    const qy = ((r.top + (1 - homeNdc.y) / 2 * r.height) - clientY) / u.ppi;
+    const pan = u.pan || (u.pan = { x: 0, y: 0 });
+    // The book may be moved only as far as it has grown, so it can never be pinched out of sight.
+    const mx = (z - 1) * b.width / 2, my = (z - 1) * (b.height + TAB_ROOM) / 2;
+    pan.x = Math.min(mx, Math.max(-mx, qx - (qx - pan.x) * z / z0));
+    pan.y = Math.min(my, Math.max(-my, qy - (qy - pan.y) * z / z0));
+    u.zoom = z;
+    animate();
+  }
+  // A trackpad pinch arrives as a wheel event with ctrlKey set (Chrome, Firefox, Edge); stopping it stops
+  // the browser's own zoom of the page. Taken anywhere on the page while a book is out.
+  document.addEventListener('wheel', (ev) => {
+    if (!opened || !ev.ctrlKey) return;
+    ev.preventDefault();
+    const dy = Math.max(-60, Math.min(60, ev.deltaY * (ev.deltaMode === 1 ? 16 : 1)));
+    zoomTo((opened.userData.zoom || 1) * Math.exp(-dy * 0.01), ev.clientX, ev.clientY);
+  }, { passive: false });
+  // Safari reports the pinch as gesture events instead (trackpad on the Mac, fingers on iOS).
+  let fingers = 0, pinch = null;
+  document.addEventListener('gesturestart', (ev) => {
+    if (!opened) return;
+    ev.preventDefault();
+    if (!fingers) pinch = { zoom: opened.userData.zoom || 1 };
+  }, { passive: false });
+  document.addEventListener('gesturechange', (ev) => {
+    if (!opened) return;
+    ev.preventDefault();
+    if (!fingers && pinch) zoomTo(pinch.zoom * ev.scale, ev.clientX, ev.clientY);
+  }, { passive: false });
+  document.addEventListener('gestureend', (ev) => { if (opened) ev.preventDefault(); if (!fingers) pinch = null; }, { passive: false });
+  // Two fingers on a touch screen: their distance is the zoom, their midpoint the place that stays put.
+  const span = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  canvas.addEventListener('touchstart', (ev) => {
+    fingers = ev.touches.length;
+    if (!opened || fingers !== 2) return;
+    ev.preventDefault();
+    drag = null;
+    dragged = true;   // lifting the fingers doesn't put the book back
+    pinch = { zoom: opened.userData.zoom || 1, span: span(ev.touches) };
+  }, { passive: false });
+  canvas.addEventListener('touchmove', (ev) => {
+    if (!opened || ev.touches.length !== 2 || !pinch || !pinch.span) return;
+    ev.preventDefault();
+    drag = null;
+    const t = ev.touches;
+    zoomTo(pinch.zoom * span(t) / pinch.span, (t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2);
+  }, { passive: false });
+  const touchEnd = (ev) => { fingers = ev.touches.length; if (fingers < 2) pinch = null; };
+  canvas.addEventListener('touchend', touchEnd);
+  canvas.addEventListener('touchcancel', touchEnd);
   // With a book taken out, ← and → put it back and take out its neighbour on the shelf (#44); the shelf
   // scrolls along when the neighbour's place is near the edge of the view or out of it.
   let following = 0;   // until this time the shelf is scrolling by itself, which doesn't put the book back

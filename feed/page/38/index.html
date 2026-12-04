@@ -31,10 +31,143 @@
 <div class="eyebrow"><a href="/">Alexis Rondeau</a></div>
 <h1><a href="/feed/">My newsfeed</a></h1>
 <p class="lede">Everything I post, write, build and read, in the order it happened: dispatches from Twitter, posts and comments from Hacker News, videos from YouTube, my notes, my code on GitHub and the books I read on Kindle, archived here in full so they outlive the platforms.</p>
-<p class="sub">1254 dispatches since January 2012 · page 38 of 51</p>
+<p class="sub">1263 dispatches since January 2012 · page 38 of 51</p>
 </header>
 <div class="wrap">
 <section class="feed">
+<article class="item kind-repo" id="g-langchaininabox">
+<div class="meta"><span class="kind">Repository</span><a class="when" href="/code/langchaininabox/"><time datetime="2023-04-30T10:36:52Z">Sunday, April 30, 2023 · 12:36</time></a></div>
+<h2 class="note-title"><a href="/code/langchaininabox/">LangChainInABox</a></h2>
+<p class="repo-desc">A native macOS app for playing with LangChain that ships with a self-contained, embedded, Apple-notarisable Python 3.11 and up-to-date LangChain libraries</p>
+<div class="stats"><span><b>2</b> stars</span> · <span>Python</span></div>
+<div class="text note-body repo-readme clamped">
+<p><img src="/code/media/gh-634501875-c7ab8c9e7cdad74c.png" alt="v1.1" loading="lazy"></p>
+<p>Hi there, <a href="https://alexisrondeau.me">Alexis</a> here!</p>
+<p>I love <a href="https://jamgpt.app">making</a> 👏🏻 <a href="https://unblah.me/">things</a> 👏🏻 <a href="https://getpudding.app/">that</a> 👏🏻 <a href="https://getstreamline.app/">do</a> 👏🏻 <a href="https://alexisrondeau.me/algorand-ballet/">things</a> 👏🏻.</p>
+<p>This project is a ‘batteries-included’ macOS UI for LangChain. It ships with a self-contained, embedded, Apple-notarisable Python 3.11 and LangChain libraries. It also includes documentation on how to update langchain dependencies over time.</p>
+<p>Why? Access to LangChain should be easy for those who want to change the world.</p>
+<p>I saw my girlfriend fully embrace GPT-4 via <a href="https://jamgpt.app">an app</a> I built for her. Even though it’s “just a UI to GPT-4”, it comes batteries-included. This allowed her to fully focus only on her projects and not the technology.</p>
+<p>The hard, and tedious, part - like installing brew, getting the right Python version, creating the right venv, updating langchain, choosing and learning an IDE - should not a barrier to entry for her.</p>
+<h2>UI Evolution</h2>
+<p>Here you can see the small user-facing increments.</p>
+<h3>The first (working) UI!</h3>
+<p><img src="/code/media/gh-634501875-c7ab8c9e7cdad74c.png" alt="v1.1" loading="lazy"></p>
+<h3>Got LangChain wired up!</h3>
+<p><img src="/code/media/gh-634501875-90cbb758f2bc3516.png" alt="First Success" loading="lazy"></p>
+<h2>Development Notes</h2>
+<p>To build with XCode, please create APIConfig.xcconfig under $ROOT/EmbeddedPythonSpike/Backend with this content</p>
+<pre><code class="language-bash">$ cd $PROJECT_ROOT
+$ touch ./EmbeddedPythonSpike/Backend/APIConfig.xcconfig
+$ echo &quot;OPENAI_API_KEY = your-api-key&quot; &gt; ./EmbeddedPythonSpike/Backend/APIConfig.xcconfig
+</code></pre>
+<h3>How to update LangChain and its dependencies</h3>
+<p>See <a href="https://github.com/akaalias/LangChainInABox/blob/main/python-langchain/README.md">the documentation</a> for details (Not shown in XCode, use Terminal)</p>
+<h2>Distributing the App</h2>
+<p>This project is based on <a href="https://github.com/akaalias/EmbeddedPythonAppTemplate">my template for embedding Python in a signed macOS app</a>, which itself stands on the shoulders of these giants: <a href="https://medium.com/swift2go/embedding-python-interpreter-inside-a-macos-app-and-publish-to-app-store-successfully-309be9fb96a5">Eldar Eliav</a>, <a href="https://medium.com/@eddieespinal">Eddie Espinal</a>, and <a href="https://butternut-ray-869.notion.site/Embedding-Python-in-a-Swift-App-Using-Xcode-Apple-Silicon-and-Intel-59f5a3c832914a96990dfcc0e610c720">this person</a></p>
+<p>So far, I’ve successfully uploaded and got the bundle signed with my Developer ID.</p>
+<p><img src="/code/media/gh-634501875-3e3c0dc3453eb970.png" alt="Notarized with Developer ID" loading="lazy">
+<img src="/code/media/gh-634501875-755aa3f7ebceec01.png" alt="Upload and Sign" loading="lazy"></p>
+</div>
+<div class="more"><a href="/code/langchaininabox/">Read the whole README ›</a></div>
+<div class="src"><a href="/code/langchaininabox/">Permalink</a> · <a href="https://github.com/akaalias/LangChainInABox">View on GitHub ↗</a></div>
+</article>
+<article class="item kind-hn" id="hn-35717704">
+<div class="meta"><span class="kind">Hacker News comment</span><a class="when" href="/feed/hn/35717704/"><time datetime="2023-04-26T18:03:05Z">Wednesday, April 26, 2023 · 20:03</time></a></div>
+<blockquote class="ctx">
+<cite>Comment on <a href="https://news.ycombinator.com/item?id=35714731">Show HN: A bespoke macOS UI for ChatGPT</a></cite>
+</blockquote>
+<div class="text"><p>Alrighty! Just pushed a new release for this.<p>As a sidenote: I&#x27;m so happy about being able to share something really, really &#x27;neat&#x27; with you all.<p>Sure, in many ways, it&#x27;s yet another UI to ChatGPT.<p>But to me it&#x27;s something else: An absolute privilege to have jammed with my dear friend Tobi on something we are both excited about.<p>The real secret, what makes this little, random, opinionated macOS app so special is: It&#x27;s time spent futzing around with a friend.<p>Plus, Ethan Mollick put it into words what I&#x27;ve been trying to say for weeks now (<a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=35712375" rel="nofollow">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=35712375</a>)<p>There are no secret prompts. The secret is practice.<p>Which I believe is exactly what our app is great at.<p>Of course, there are other ways to tickle out those API keys. Be our guest! But as you&#x27;re digging, please let me know what you think of the one about the New York Doll&#x27;s. Or the one about that pale blue dot.<p>Let&#x27;s also start _that_ conversation_ :D</div>
+<div class="src"><a href="/feed/hn/35717704/">Permalink</a> · <a href="https://news.ycombinator.com/item?id=35717704">View on Hacker News ↗</a></div>
+</article>
+<article class="item kind-hn" id="hn-35715370">
+<div class="meta"><span class="kind">Hacker News comment</span><a class="when" href="/feed/hn/35715370/"><time datetime="2023-04-26T15:32:52Z">Wednesday, April 26, 2023 · 17:32</time></a></div>
+<blockquote class="ctx">
+<cite>Comment on <a href="https://news.ycombinator.com/item?id=35714731">Show HN: A bespoke macOS UI for ChatGPT</a></cite>
+</blockquote>
+<div class="text"><p>Thanks! I tested against `strings | grep` the other day, too. I&#x27;m surprised that returns anything today. Will check what&#x27;s up!</div>
+<div class="src"><a href="/feed/hn/35715370/">Permalink</a> · <a href="https://news.ycombinator.com/item?id=35715370">View on Hacker News ↗</a></div>
+</article>
+<article class="item kind-repost" id="t1651166109184262145">
+<div class="meta"><span class="kind">Repost</span><a class="when" href="/feed/t/1651166109184262145/"><time datetime="2023-04-26T10:07:32Z">Wednesday, April 26, 2023 · 12:07</time></a></div>
+<div class="stats"><span><b>1.1K</b> reposts</span></div>
+<div class="other">
+<cite>Reposting <a href="https://x.com/Rainmaker1973">@Rainmaker1973</a></cite>
+<div class="text"><p>This interactive periodic table has a slider that lets you control nearly all physical properties of each element </p>
+<p>[explore: <a href="https://t.co/jrfghFL2xo]">t.co/jrfghFL2xo]</a><br>
+<a href="https://t.co/z3FNSrcAK3">t.co/z3FNSrcAK3</a></p></div>
+</div>
+<div class="src"><a href="/feed/t/1651166109184262145/">Permalink</a> · <a href="https://x.com/i/status/1651166109184262145">View on Twitter ↗</a></div>
+</article>
+<article class="item kind-post" id="t1649009610701824001">
+<div class="meta"><span class="kind">Post</span><a class="when" href="/feed/t/1649009610701824001/"><time datetime="2023-04-20T11:18:22Z">Thursday, April 20, 2023 · 13:18</time></a></div>
+<div class="stats"><span><b>60</b> views</span></div>
+<div class="text"><p><a class="mention" href="https://x.com/aashmngo">@aashmngo</a> <a class="mention" href="https://x.com/upcycledwords">@upcycledwords</a> Agreed! No backspace and no return-key changes the experience a lot. It has helped me learn to love mistakes and  not worry about typing accuracy at all. -<a class="mention" href="https://x.com/upcycledwords">@upcycledwords</a>!–My typos make little fluffy clouds now. Feel free to give it a spin:  <a href="http://getstreamline.app">getstreamline.app</a> is open-source!</p></div>
+<div class="src"><a href="/feed/t/1649009610701824001/">Permalink</a> · <a href="https://x.com/i/status/1649009610701824001">View on Twitter ↗</a></div>
+</article>
+<article class="item kind-reply" id="t1649006576286457865">
+<div class="meta"><span class="kind">Reply</span><a class="when" href="/feed/t/1649006576286457865/"><time datetime="2023-04-20T11:06:19Z">Thursday, April 20, 2023 · 13:06</time></a></div>
+<div class="stats"><span><b>1</b> reply</span> · <span><b>1</b> like</span> · <span><b>24</b> views</span></div>
+<blockquote class="ctx">
+<cite>In reply to <a href="https://x.com/kepano">@kepano</a> · Apr 19, 2023</cite>
+<div class="ctx-text"><p>made a little <a class="mention" href="https://x.com/obsdmd">@obsdmd</a> plugin last night for stream of consciousness writing — it's so calming to write this way</p>
+<p>credit to <a class="mention" href="https://x.com/upcycledwords">@upcycledwords</a> who shared this idea <a href="https://t.co/eVUpzcDtEv">t.co/eVUpzcDtEv</a></p></div>
+<figure class="media"><video src="/feed/media/ref-1648722969076826112-0.mp4" poster="/feed/media/ref-1648722969076826112-0-poster.jpg" width="1752" height="1268" autoplay loop muted playsinline></video></figure>
+</blockquote>
+<div class="text"><p><a class="mention" href="https://x.com/kepano">@kepano</a> <a class="mention" href="https://x.com/obsdmd">@obsdmd</a> <a class="mention" href="https://x.com/upcycledwords">@upcycledwords</a> Nice one! I wound up building a stream-of-consciousness app for my Obsidian (<a href="https://getstreamline.app/">getstreamline.app</a>)  because my version of a plugin still distracted me. Will try yours!</p></div>
+<div class="src"><a href="/feed/t/1649006576286457865/">Permalink</a> · <a href="https://x.com/i/status/1649006576286457865">View on Twitter ↗</a></div>
+</article>
+<article class="item kind-repo" id="g-embeddedpythonapptemplate">
+<div class="meta"><span class="kind">Repository</span><a class="when" href="/code/embeddedpythonapptemplate/"><time datetime="2023-04-20T09:52:31Z">Thursday, April 20, 2023 · 11:52</time></a></div>
+<h2 class="note-title"><a href="/code/embeddedpythonapptemplate/">EmbeddedPythonAppTemplate</a></h2>
+<p class="repo-desc">A personal template project for a Apple-notarizable macOS app</p>
+<div class="stats"><span><b>1</b> fork</span> · <span>Python</span></div>
+<div class="text note-body repo-readme clamped">
+<h2>Template for embedding Python in a signed macOS app</h2>
+<ul>
+<li>Started here <a href="https://medium.com/swift2go/embedding-python-interpreter-inside-a-macos-app-and-publish-to-app-store-successfully-309be9fb96a5">https://medium.com/swift2go/embedding-python-interpreter-inside-a-macos-app-and-publish-to-app-store-successfully-309be9fb96a5</a></li>
+<li>Didn’t understand the run script part</li>
+<li>Found this comment: <a href="https://medium.com/@eddieespinal/great-tutorial-eldar-thank-you-for-sharing-it-a8206d657e3a">https://medium.com/@eddieespinal/great-tutorial-eldar-thank-you-for-sharing-it-a8206d657e3a</a> that recommended this signing code:</li>
+</ul>
+<pre><code class="language-bash">set -e
+
+echo &quot;Signing contents of $CODESIGNING_FOLDER_PATH/Contents/Resources/python-stdlib/lib-dynload as $EXPANDED_CODE_SIGN_IDENTITY_NAME ($EXPANDED_CODE_SIGN_IDENTITY)&quot;
+
+cd &quot;$CODESIGNING_FOLDER_PATH/Contents/Resources/python-stdlib/lib-dynload&quot;
+
+/usr/bin/codesign --force --sign &quot;$EXPANDED_CODE_SIGN_IDENTITY&quot; --options runtime --timestamp=none --preserve-metadata=identifier,entitlements,flags --generate-entitlement-der *.so
+</code></pre>
+<ul>
+<li>Then found this post <a href="https://butternut-ray-869.notion.site/Embedding-Python-in-a-Swift-App-Using-Xcode-Apple-Silicon-and-Intel-59f5a3c832914a96990dfcc0e610c720">https://butternut-ray-869.notion.site/Embedding-Python-in-a-Swift-App-Using-Xcode-Apple-Silicon-and-Intel-59f5a3c832914a96990dfcc0e610c720</a> which ultimately (except the signing script part) worked</li>
+</ul>
+<h2>Successful Test Output</h2>
+<pre><code class="language-log">Python Version: 3.11
+Python Encoding: UTF-8
+Python Path: ['/Users/$HOME/Library/Developer/Xcode/DerivedData/EmbeddedPythonSpike-ehqmlmwnoppyokdrvctjjjowcsrq/Build/Products/Debug/EmbeddedPythonSpike.app/Contents/Resources/python-stdlib', '/Users/$HOME/Library/Developer/Xcode/DerivedData/EmbeddedPythonSpike-ehqmlmwnoppyokdrvctjjjowcsrq/Build/Products/Debug/EmbeddedPythonSpike.app/Contents/Resources/python-stdlib/lib-dynload', '/Users/$HOME/Library/Developer/Xcode/DerivedData/EmbeddedPythonSpike-ehqmlmwnoppyokdrvctjjjowcsrq/Build/Products/Debug/EmbeddedPythonSpike.app/Contents/Resources/python-stdlib/lib/python311.zip', '/Users/$HOME/Library/Developer/Xcode/DerivedData/EmbeddedPythonSpike-ehqmlmwnoppyokdrvctjjjowcsrq/Build/Products/Debug/EmbeddedPythonSpike.app/Contents/Resources/python-stdlib/lib/python3.11', '/Users/$HOME/Library/Developer/Xcode/DerivedData/EmbeddedPythonSpike-ehqmlmwnoppyokdrvctjjjowcsrq/Build/Products/Debug/EmbeddedPythonSpike.app/Contents/Resources/python-stdlib/lib/python3.11/lib-dynload']
+</code></pre>
+<h2>Archiving and Notarization</h2>
+<ul>
+<li>Product &gt; Archive &gt; Distribute App &gt; ‘Distribute as developer’</li>
+<li>Signing files (takes about a minute)</li>
+<li>Upload to Apple</li>
+<li>Waiting…</li>
+<li>Ready to distribute!</li>
+</ul>
+<p><img src="/code/media/gh-630401322-dff0a6ceb740966b.png" alt="Upload" loading="lazy"></p>
+<p><img src="/code/media/gh-630401322-6b800868f4332a21.png" alt="Ready" loading="lazy"></p>
+</div>
+<div class="more"><a href="/code/embeddedpythonapptemplate/">Read the whole README ›</a></div>
+<div class="src"><a href="/code/embeddedpythonapptemplate/">Permalink</a> · <a href="https://github.com/akaalias/EmbeddedPythonAppTemplate">View on GitHub ↗</a></div>
+</article>
+<article class="item kind-book" id="book-B01DWV0ZFS">
+<div class="meta"><span class="kind">Kindle</span><span>Last read April 2023</span></div>
+<div class="book-head"><a href="/books/play-anything-the-pleasure-of-limits-the-uses-of-boredom-and-the-secret-of-games/"><img src="/books/media/isbn-B01DWV0ZFS.jpg" alt=""></a><div><h2 class="note-title"><a href="/books/play-anything-the-pleasure-of-limits-the-uses-of-boredom-and-the-secret-of-games/">Play Anything: The Pleasure of Limits, the Uses of Boredom, and the Secret of Games</a></h2><p class="book-author">Ian Bogost</p><p class="book-counts">76 highlights · 11 notes</p></div></div>
+<div class="src"><a href="/books/play-anything-the-pleasure-of-limits-the-uses-of-boredom-and-the-secret-of-games/">Book page</a> · <a href="https://www.amazon.com/dp/B01DWV0ZFS">View on Amazon ↗</a></div>
+</article>
+<article class="item kind-book" id="book-B01N9PVQE4">
+<div class="meta"><span class="kind">Kindle</span><span>Last read March 2023</span></div>
+<div class="book-head"><a href="/books/how-to-stop-time/"><img src="/books/media/kindle-B01N9PVQE4.jpg" alt=""></a><div><h2 class="note-title"><a href="/books/how-to-stop-time/">How to Stop Time</a></h2><p class="book-author">Matt Haig</p><p class="book-counts">23 highlights</p></div></div>
+<div class="src"><a href="/books/how-to-stop-time/">Book page</a> · <a href="https://www.amazon.com/dp/B01N9PVQE4">View on Amazon ↗</a></div>
+</article>
 <article class="item kind-repo" id="g-examplejamgpthero">
 <div class="meta"><span class="kind">Repository</span><a class="when" href="/code/examplejamgpthero/"><time datetime="2023-03-13T08:07:32Z">Monday, March 13, 2023 · 09:07</time></a></div>
 <h2 class="note-title"><a href="/code/examplejamgpthero/">examplejamgpthero</a></h2>
@@ -210,182 +343,15 @@ Current date: 2023-03-01&lt;|im_end|&gt;<p>&lt;|im_start|&gt;user<p>Hello, who a
 <div class="text"><p>Good call – the two differences are the type of packaging and the version number in the manifest.</div>
 <div class="src"><a href="/feed/hn/34383786/">Permalink</a> · <a href="https://news.ycombinator.com/item?id=34383786">View on Hacker News ↗</a></div>
 </article>
-<article class="item kind-hn" id="hn-34382692">
-<div class="meta"><span class="kind">Hacker News comment</span><a class="when" href="/feed/hn/34382692/"><time datetime="2023-01-14T18:36:15Z">Saturday, January 14, 2023 · 19:36</time></a></div>
-<blockquote class="ctx">
-<cite>Comment on <a href="https://news.ycombinator.com/item?id=34379156">Distributing Mac apps outside the App Store, a quick start guide (2021)</a></cite>
-</blockquote>
-<div class="text"><p>Thank you, I appreciate your pointer!<p>Based on your comment and mike_hearn&#x27;s, Gatekeeper Path Randomization squatted in squarely my blind spot :)</div>
-<div class="src"><a href="/feed/hn/34382692/">Permalink</a> · <a href="https://news.ycombinator.com/item?id=34382692">View on Hacker News ↗</a></div>
-</article>
-<article class="item kind-hn" id="hn-34382075">
-<div class="meta"><span class="kind">Hacker News comment</span><a class="when" href="/feed/hn/34382075/"><time datetime="2023-01-14T17:38:36Z">Saturday, January 14, 2023 · 18:38</time></a></div>
-<blockquote class="ctx">
-<cite>Comment on <a href="https://news.ycombinator.com/item?id=34379156">Distributing Mac apps outside the App Store, a quick start guide (2021)</a></cite>
-</blockquote>
-<div class="text"><p>Thank you for clarifying!<p>In every test, I copied the app to &#x2F;Applications before starting it.<p>For reproducibility, here are the exact steps I took, with .zip[^1] and .dmg[^2] respectively on a test machine:<p>1. Download the archive from github<p>2. Extract&#x2F;mount the archive<p>3. Drag the app to &#x2F;Applications<p>4. Open the app<p>5. Configure a specific file-path for indexing<p>And here&#x27;s the difference I observed:<p>- Zip: Silent failing, no indexing of files, no exceptions, no errors, &quot;app doesn&#x27;t work&quot;<p>- Dmg: Files are indexed as intended, &quot;app works&quot;<p>Is this what you would have expected as well?<p>[1]: Streamline.zip from <a href="https:&#x2F;&#x2F;github.com&#x2F;akaalias&#x2F;getstreamline&#x2F;releases&#x2F;tag&#x2F;v3.5.2" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;akaalias&#x2F;getstreamline&#x2F;releases&#x2F;tag&#x2F;v3.5....</a><p>[2]: Streamline.dmg from <a href="https:&#x2F;&#x2F;github.com&#x2F;akaalias&#x2F;getstreamline&#x2F;releases&#x2F;tag&#x2F;v3.5.3" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;akaalias&#x2F;getstreamline&#x2F;releases&#x2F;tag&#x2F;v3.5....</a></div>
-<div class="src"><a href="/feed/hn/34382075/">Permalink</a> · <a href="https://news.ycombinator.com/item?id=34382075">View on Hacker News ↗</a></div>
-</article>
-<article class="item kind-hn" id="hn-34380945">
-<div class="meta"><span class="kind">Hacker News comment</span><a class="when" href="/feed/hn/34380945/"><time datetime="2023-01-14T15:21:01Z">Saturday, January 14, 2023 · 16:21</time></a></div>
-<blockquote class="ctx">
-<cite>Comment on <a href="https://news.ycombinator.com/item?id=34379156">Distributing Mac apps outside the App Store, a quick start guide (2021)</a></cite>
-</blockquote>
-<div class="text"><p>&gt; To distribute the app as a zip file, the process is simpler: pick the upload option from Xcode after selecting “Developer ID” and it’ll produce a notarized version of your app, which you can then zip up and distribute directly.<p>While possible, I highly recommend going the extra mile of shipping a .dmg from the start if your app requires any extra permissions (file access, network, etc.)<p>macOS turns out to be very, very hesitant to provide file access to apps that were downloaded as zips and will do so SILENTLY.<p>I spent more than three weeks banging my head against this. Here&#x27;s the full run-down with all the details:  <a href="https:&#x2F;&#x2F;forum.obsidian.md&#x2F;t&#x2F;streamline-a-stream-of-consciousness-writer-for-obsidian&#x2F;50108&#x2F;18" rel="nofollow">https:&#x2F;&#x2F;forum.obsidian.md&#x2F;t&#x2F;streamline-a-stream-of-conscious...</a> if you&#x27;re interested.</div>
-<div class="src"><a href="/feed/hn/34380945/">Permalink</a> · <a href="https://news.ycombinator.com/item?id=34380945">View on Hacker News ↗</a></div>
-</article>
-<article class="item kind-book" id="book-B00P42WY5S">
-<div class="meta"><span class="kind">Kindle</span><span>Last read January 2023</span></div>
-<div class="book-head"><a href="/books/green-hills-of-africa-the-hemingway-library-edition/"><img src="/books/media/isbn-B00P42WY5S.jpg" alt=""></a><div><h2 class="note-title"><a href="/books/green-hills-of-africa-the-hemingway-library-edition/">Green Hills of Africa: The Hemingway Library Edition</a></h2><p class="book-author">Ernest Hemingway</p><p class="book-counts">12 highlights · 1 note</p></div></div>
-<div class="src"><a href="/books/green-hills-of-africa-the-hemingway-library-edition/">Book page</a> · <a href="https://www.amazon.com/dp/B00P42WY5S">View on Amazon ↗</a></div>
-</article>
-<article class="item kind-hn" id="hn-34067110">
-<div class="meta"><span class="kind">Hacker News</span><a class="when" href="/feed/hn/34067110/"><time datetime="2022-12-20T15:23:08Z">Tuesday, December 20, 2022 · 16:23</time></a></div>
-<div class="text"><p><a href="https://news.ycombinator.com/item?id=34067110">Show HN: Streamline – A stream-of-consciousness writer for Obsidian</a></p></div>
-<div class="text"><p>Hey HN, Alexis here!<p>I&#x27;ve been a long-time journal-writer and Obsidian enthusiast for years.<p>I want to share an app with you that built and now use every day.<p>Streamline^1 is a free and open-source^2 native macOS app for people like myself who…<p>- Take lots of notes in Obsidian and<p>- Love journaling&#x2F;stream-of-consciousness writing on pen-and-paper<p>I built it because I wanted<p>- The safe space of journaling and<p>- Easily link to all my my notes in my vault while in “stream-of-consciousness mode” and<p>- Avoid getting distracted from having too many rabbit-holes from being inside Obsidian<p>I&#x27;m quiet nervous because there is soooo^2 much to say, but it&#x27;s probably easiest is to just SHOW you.<p>There&#x27;s a quick demo video at https:&#x2F;&#x2F;getstreamline.app that you can watch.<p>So: If you’re one of the two other people who know what I’m talking about, give it a spin and let me know how it goes!<p>Cheers!<p>Alexis<p>PS: There is also a full FAQ section for questions you may have at the bottom.
-PPS: If you&#x27;re really curious, I wrote down the &quot;loooooong story&quot; here^4<p>[^1]: https:&#x2F;&#x2F;getstreamline.app&#x2F;<p>[^2]: https:&#x2F;&#x2F;github.com&#x2F;akaalias&#x2F;Streamline<p>[^3]: Like: &quot;Why this really, really isn&#x27;t yet another markdown editor, Why it is a &quot;writer&quot; not an &quot;editor&quot; etc. etc.<p>[^4]: https:&#x2F;&#x2F;github.com&#x2F;akaalias&#x2F;getstreamline&#x2F;blob&#x2F;main&#x2F;README.md</div>
-<div class="src"><a href="/feed/hn/34067110/">Permalink</a> · <a href="https://news.ycombinator.com/item?id=34067110">Discuss on Hacker News ↗</a></div>
-</article>
-<article class="item kind-hn" id="hn-33815004">
-<div class="meta"><span class="kind">Hacker News comment</span><a class="when" href="/feed/hn/33815004/"><time datetime="2022-12-01T11:38:49Z">Thursday, December 1, 2022 · 12:38</time></a></div>
-<blockquote class="ctx">
-<cite>Comment on <a href="https://news.ycombinator.com/item?id=33799512">Inkbase: Programmable Ink</a></cite>
-</blockquote>
-<div class="text"><p>Oh, I love this.<p>Since you have a whole section on learning:<p>One thing I&#x27;ve noticed is that, at least on physical whiteboards, most people I&#x27;ve worked with weren&#x27;t comfortable with their handwriting and drawing skills. Even when everyone agrees that &quot;rougher is better.&quot;<p>For them I used to do a quick hands-on workshop back at Pivotal Labs. It was called &quot;Whiteboard Hacking&quot; (please don&#x27;t judge ;) for which I also published a free small manual.<p>The manual with a bunch of exercises is still here for anyone who feels overly critical of their handwriting and drawing skills: <a href="https:&#x2F;&#x2F;publish.obsidian.md&#x2F;alexisrondeau&#x2F;Attachments&#x2F;Whiteboard-Hacking-Manual.pdf" rel="nofollow">https:&#x2F;&#x2F;publish.obsidian.md&#x2F;alexisrondeau&#x2F;Attachments&#x2F;Whiteb...</a> .</div>
-<div class="src"><a href="/feed/hn/33815004/">Permalink</a> · <a href="https://news.ycombinator.com/item?id=33815004">View on Hacker News ↗</a></div>
-</article>
-<article class="item kind-hn" id="hn-33575687">
-<div class="meta"><span class="kind">Hacker News comment</span><a class="when" href="/feed/hn/33575687/"><time datetime="2022-11-12T18:35:02Z">Saturday, November 12, 2022 · 19:35</time></a></div>
-<blockquote class="ctx">
-<cite>Comment on <a href="https://news.ycombinator.com/item?id=33570274">FTX faces potential hack, sees mysterious outflows totaling more than $600M</a></cite>
-</blockquote>
-<div class="text"><p>Related to seeing mysterious outflows on ETH.<p>I built a little tool that tracks the transaction networks of several top tokens.<p>If anything: Highly entertaining, I see a LOT of weird stuff.<p>It&#x27;s called Pudding (because that&#x27;s where the proof is) at <a href="https:&#x2F;&#x2F;alexisrondeau.me&#x2F;pudding&#x2F;" rel="nofollow">https:&#x2F;&#x2F;alexisrondeau.me&#x2F;pudding&#x2F;</a></div>
-<div class="src"><a href="/feed/hn/33575687/">Permalink</a> · <a href="https://news.ycombinator.com/item?id=33575687">View on Hacker News ↗</a></div>
-</article>
-<article class="item kind-repo" id="g-getstreamline">
-<div class="meta"><span class="kind">Repository</span><a class="when" href="/code/getstreamline/"><time datetime="2022-11-12T10:28:19Z">Saturday, November 12, 2022 · 11:28</time></a></div>
-<h2 class="note-title"><a href="/code/getstreamline/">getstreamline</a></h2>
-<p class="repo-desc">Streamline is a stream-of-consciousness writer for Obsidian</p>
-<div class="stats"><span><b>16</b> stars</span> · <span>HTML</span></div>
-<div class="text note-body repo-readme clamped">
-<h2>Cool Alternatives</h2>
-<ul>
-<li><a href="https://github.com/kepano">@kepano</a>’s <a href="https://github.com/kepano/obsidian-serenity">Obsidian Serenity</a> for Obsidian</li>
-<li><a href="https://www.aliciaguo.com/">Alicia Guo</a>’s Demo <a href="https://twitter.com/upcycledwords/status/1648427766151532545">on Twitter</a></li>
-<li><a href="https://ia.net/writer">iA Writer</a></li>
-<li><a href="https://apps.apple.com/us/app/flowstate/id1060276201">FlowState</a></li>
-<li><a href="https://typora.io/">Typora</a></li>
-</ul>
-<h2>Streamline Demo and Download</h2>
-<p>Watch the demo and get Streamline for macOS here:
-<a href="https://alexisrondeau.me/getstreamline/?wvideo=f1xos22k50"><img src="https://github.com/akaalias/getstreamline/blob/main//code/media/gh-565095791-e5202f60327a39b3.png" alt="Demo" loading="lazy"></a></p>
-<h2>Background</h2>
-<p><img src="/code/media/gh-565095791-74c70f917beffbdd.png" alt="Streamline Demo" loading="lazy"></p>
-<p>👋🏻 <strong>HELLO</strong> and welcome!!</p>
-<p>Alexis here, great to have you.</p>
-<p>I take copious notes with Obsidian and journal daily.</p>
-<p>If you do, too, maybe the following sounds familiar :)</p>
-<h2>A FUCKING CONUNDRUM</h2>
-<p>I LOVE journaling with pen and paper in the morning.</p>
-<p>Journaling gives me a safe space where <strong>I let my heart speak</strong>.</p>
-<p>This makes me feel safe.</p>
-<p>I also LOVE note-taking with Obsidian.</p>
-<p>It gives me an exciting space where <strong>I let my mind wander</strong>.</p>
-<p>That makes me feel like a million bucks.</p>
-<p>But…</p>
-<p>Here’s the RUB.</p>
-<h3>Problem #1: Peace without a future</h3>
-<p>When I journal with pen and paper, <strong>I can’t link to Obsidian</strong>.</p>
-<p><strong>There is no easy way to link to a note</strong> in Obsidian without losing the peace and quiet that I cherish.</p>
-<p>So, none of my heart-felt writings will be ever leverage the 6,018 notes in Obsidian because they’re stuck on paper???</p>
-<p>Fuck.</p>
-<h3>Problem #2: Writing as exciting as pink noise</h3>
-<p>And when I try to journal in Obsidian, <strong>it’s extremely hard to focus</strong>.</p>
-<p>Either…</p>
-<p>My <strong>mind wanders off to far</strong> by following one of the 6,018 rabbit-holes I’ve stored in my vault.</p>
-<p>OR <strong>my inner editor criticises my spelling</strong> as I type, ensuring no creativity is left.</p>
-<p>So, my notes in Obsidian will perpetually lack real depth and a heart-felt spontaneity that makes them sparkle???</p>
-<p>FUCK!</p>
-<h1>Streamline is a stream-of-consciousness writer for Obsidian users</h1>
-<p>So I built Streamline.</p>
-<p>It’s a <em>writer</em> that helps me:</p>
-<p>…<strong>Enter</strong> that quiet journaling space.</p>
-<p>…AND <strong>Link</strong> to my notes easily without getting pulled away.</p>
-<p>…AND <strong>Let go</strong> of my inner editor by removing most normal editor features.</p>
-<h3>A completely new journaling flow</h3>
-<p>Instead of journaling by hand, I now do a quick, relaxed Streamline session.</p>
-<p>Usually right after I log in to my laptop.</p>
-<p>The built-in unobtrusive search lets me insert links to Obsidian quickly.</p>
-<p>Then I save it as a markdown note to my vault.</p>
-<p>It’s really simple.</p>
-<p>It works.</p>
-<p>And it feels right.</p>
-<p>—</p>
-<p>So… If <em>you</em> struggle with what I’m talking about.</p>
-<p>Know that you’re NOT crazy and you’re NOT alone.</p>
-<p>Instead: Give your heart a chance to speak AND your mind a place to wander!</p>
-<p>Also, Streamline is free and open-source.</p>
-<p>Click on the link below to download it now!</p>
-<p><a href="https://github.com/akaalias/getstreamline/releases/latest/download/Streamline.dmg">🎁 Download Streamline for macOS 12+</a></p>
-<h2>What you’ll get</h2>
-<p><img src="/code/media/gh-565095791-ccc92593a9e52193.png" alt="Annotated Note" loading="lazy"></p>
-<h3>Learn to listen to your heart</h3>
-<p>If you’ve never done stream-of-consciousness writing before, it can seem daunting and confusing.</p>
-<p>All you need to do is write one word that’s on your mind right now.</p>
-<p>There is no hurry. You can type as slow or fast as you like.</p>
-<p>With a bit of practice, you’ll be able to hear that quiet inner voice.</p>
-<p>You’ll see.</p>
-<p>Your heart has some really important things to say.</p>
-<h3>Learn to love your mistakes</h3>
-<p>Streamline is a writer, not an editor.</p>
-<p>It only moves <em>forward</em>.</p>
-<p>When you make a tYpO, there is no DELETE key.</p>
-<p>You can’t change the mistake.</p>
-<p>What you can do is continue moving forward regardless.</p>
-<p>With a little practice, you’ll start focusing on your flow.</p>
-<p>(No worries, you can save your writing to markdown and give it the old editor treatment later.)</p>
-<h3>Learn to link a lot</h3>
-<p>As you’re writing you can link to a note in Obsidian easily:</p>
-<ul>
-<li><strong>Enter</strong> linking mode by typing <code>[[</code></li>
-<li><strong>Exit</strong> the linking mode with ESC</li>
-<li><strong>Choose</strong> a link with your UP and DOWN arrow keys</li>
-<li><strong>Insert</strong> the link into your stream with RETURN</li>
-</ul>
-<p>It takes less than a minute to learn</p>
-<p>Once you use it the results are remarkable:</p>
-<p>I pepper more links into my journal notes than I do with Obsidian proper.</p>
-<h2>What you’ll miss</h2>
-<p>Again, Streamline is a writer, not an editor.</p>
-<p>It intentionally only <em>moves forward</em>.</p>
-<ul>
-<li>There is <strong>no backspace</strong> to delete a mistake</li>
-<li>There are <strong>no paragraphs</strong> to get off-track</li>
-<li>There is <strong>no markdown syntax highlighting</strong> to distract</li>
-<li>There is <strong>no copy-and-paste</strong> or any other shortcuts</li>
-</ul>
-<p>Streamline is free and <a href="https://github.com/akaalias/Streamline">open-source</a>!</p>
-<p><a href="https://github.com/akaalias/getstreamline/releases/latest/download/Streamline.dmg">🎁 Download Streamline for macOS 12+</a></p>
-</div>
-<div class="more"><a href="/code/getstreamline/">Read the whole README ›</a></div>
-<div class="src"><a href="/code/getstreamline/">Permalink</a> · <a href="https://github.com/akaalias/getstreamline">View on GitHub ↗</a> · <a href="https://alexisrondeau.me/getstreamline/">Website ↗</a></div>
-</article>
-<article class="item kind-hn" id="hn-33495367">
-<div class="meta"><span class="kind">Hacker News comment</span><a class="when" href="/feed/hn/33495367/"><time datetime="2022-11-06T18:06:49Z">Sunday, November 6, 2022 · 19:06</time></a></div>
-<blockquote class="ctx">
-<cite>Comment on <a href="https://news.ycombinator.com/item?id=33492114">Ask HN: How do you navigate Seasonal Affective Disorder?</a></cite>
-</blockquote>
-<div class="text"><p>After moving from New York to Berlin, the impact of SAD hit me hard.<p>So, my short answer is: I am absolutely in love with my Luminette 3[^1]. I use it every day in the morning.<p>In my opinion, even though it&#x27;s &quot;just a piece of plastic with a few LEDs&quot; (it is), I believe it&#x27;s actually underpriced at 230€ because of its supreme UX compared to all other effective options.[^2]<p>[^1]: <a href="https:&#x2F;&#x2F;www.myluminette.com&#x2F;" rel="nofollow">https:&#x2F;&#x2F;www.myluminette.com&#x2F;</a><p>[^2]: <a href="https:&#x2F;&#x2F;publish.obsidian.md&#x2F;alexisrondeau&#x2F;%E2%AD%90%EF%B8%8F+Happier+Through+Bright+Light+(Experiment)" rel="nofollow">https:&#x2F;&#x2F;publish.obsidian.md&#x2F;alexisrondeau&#x2F;%E2%AD%90%EF%B8%8F...</a></div>
-<div class="src"><a href="/feed/hn/33495367/">Permalink</a> · <a href="https://news.ycombinator.com/item?id=33495367">View on Hacker News ↗</a></div>
-</article>
 </section>
 <nav class="pager"><a href="/feed/page/37/">‹ Newer</a><span class="n">Page 38 of 51</span><a href="/feed/page/39/">Older ›</a></nav>
 <aside class="months-nav">
 <div class="group">
-<h3><a href="/feed/archive/">Archive</a><span class="n">1,254</span></h3>
-<div class="y">2026<span class="n">394</span></div>
+<h3><a href="/feed/archive/">Archive</a><span class="n">1,263</span></h3>
+<div class="y">2026<span class="n">404</span></div>
 <ul>
-<li><a href="/feed/archive/2026/11/">November</a> <span class="n">8</span></li>
+<li><a href="/feed/archive/2026/12/">December</a> <span class="n">4</span></li>
+<li><a href="/feed/archive/2026/11/">November</a> <span class="n">14</span></li>
 <li><a href="/feed/archive/2026/10/">October</a> <span class="n">14</span></li>
 <li><a href="/feed/archive/2026/09/">September</a> <span class="n">92</span></li>
 <li><a href="/feed/archive/2026/08/">August</a> <span class="n">47</span></li>
@@ -397,7 +363,7 @@ PPS: If you&#x27;re really curious, I wrote down the &quot;loooooong story&quot;
 <li><a href="/feed/archive/2026/02/">February</a> <span class="n">64</span></li>
 <li><a href="/feed/archive/2026/01/">January</a> <span class="n">21</span></li>
 </ul>
-<div class="y">2025<span class="n">393</span></div>
+<div class="y">2025<span class="n">392</span></div>
 <ul>
 <li><a href="/feed/archive/2025/12/">December</a> <span class="n">39</span></li>
 <li><a href="/feed/archive/2025/11/">November</a> <span class="n">129</span></li>
@@ -407,7 +373,7 @@ PPS: If you&#x27;re really curious, I wrote down the &quot;loooooong story&quot;
 <li><a href="/feed/archive/2025/07/">July</a> <span class="n">27</span></li>
 <li><a href="/feed/archive/2025/06/">June</a> <span class="n">4</span></li>
 <li><a href="/feed/archive/2025/05/">May</a> <span class="n">26</span></li>
-<li><a href="/feed/archive/2025/04/">April</a> <span class="n">70</span></li>
+<li><a href="/feed/archive/2025/04/">April</a> <span class="n">69</span></li>
 <li><a href="/feed/archive/2025/03/">March</a> <span class="n">35</span></li>
 <li><a href="/feed/archive/2025/02/">February</a> <span class="n">13</span></li>
 <li><a href="/feed/archive/2025/01/">January</a> <span class="n">5</span></li>

@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://alexisrondeau.me/</loc><lastmod>2026-11-16</lastmod></url>
-<url><loc>https://alexisrondeau.me/feed/</loc><lastmod>2026-11-11</lastmod></url>
+<url><loc>https://alexisrondeau.me/feed/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://alexisrondeau.me/feed/t/2128440352340156740/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://alexisrondeau.me/feed/t/2125495657825718456/</loc><lastmod>2026-11-25</lastmod></url>
+<url><loc>https://alexisrondeau.me/feed/t/2125494032310673834/</loc><lastmod>2026-11-25</lastmod></url>
+<url><loc>https://alexisrondeau.me/feed/t/2124774234522280301/</loc><lastmod>2026-11-23</lastmod></url>
+<url><loc>https://alexisrondeau.me/feed/t/2120830829710524913/</loc><lastmod>2026-11-12</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2114746695414149323/</loc><lastmod>2026-10-26</lastmod></url>
 <url><loc>https://alexisrondeau.me/notes/can-an-autonomous-research-loop-find-the-secret-of-kryptos-k4/</loc><lastmod>2026-11-16</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2110294020794519787/</loc><lastmod>2026-10-14</lastmod></url>
@@ -39,6 +44,7 @@
 <url><loc>https://alexisrondeau.me/feed/t/2092636753102360953/</loc><lastmod>2026-08-26</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2092630123086291194/</loc><lastmod>2026-08-26</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2091509020200701970/</loc><lastmod>2026-08-23</lastmod></url>
+<url><loc>https://alexisrondeau.me/feed/t/2091497861779210751/</loc><lastmod>2026-08-23</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2091496135424627037/</loc><lastmod>2026-08-23</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2091492531611562035/</loc><lastmod>2026-08-23</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2091489908309315999/</loc><lastmod>2026-08-23</lastmod></url>
@@ -66,8 +72,11 @@
 <url><loc>https://alexisrondeau.me/feed/t/2067217137496637620/</loc><lastmod>2026-06-17</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2064984908674535826/</loc><lastmod>2026-06-11</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2064982462036410475/</loc><lastmod>2026-06-11</lastmod></url>
+<url><loc>https://alexisrondeau.me/feed/t/2064069025794347513/</loc><lastmod>2026-06-08</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2064053072905568687/</loc><lastmod>2026-06-08</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2064050779594301926/</loc><lastmod>2026-06-08</lastmod></url>
+<url><loc>https://alexisrondeau.me/feed/t/2064048188659466638/</loc><lastmod>2026-06-08</lastmod></url>
+<url><loc>https://alexisrondeau.me/feed/t/2064047540136206609/</loc><lastmod>2026-06-08</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2064046008162467857/</loc><lastmod>2026-06-08</lastmod></url>
 <url><loc>https://alexisrondeau.me/notes/we-don-t-write-the-rules-we-just-discover-them-with-ai-how-an-autonomous-agent-s/</loc><lastmod>2026-11-16</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2060998461055471881/</loc><lastmod>2026-05-31</lastmod></url>
@@ -82,6 +91,10 @@
 <url><loc>https://alexisrondeau.me/feed/t/2042579103333618074/</loc><lastmod>2026-04-10</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2042522905364316492/</loc><lastmod>2026-04-10</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2042519831593836859/</loc><lastmod>2026-04-10</lastmod></url>
+<url><loc>https://alexisrondeau.me/feed/t/2042245117075935486/</loc><lastmod>2026-04-09</lastmod></url>
+<url><loc>https://alexisrondeau.me/feed/t/2042244447119823233/</loc><lastmod>2026-04-09</lastmod></url>
+<url><loc>https://alexisrondeau.me/feed/t/2042243462326559106/</loc><lastmod>2026-04-09</lastmod></url>
+<url><loc>https://alexisrondeau.me/feed/t/2042237568180178973/</loc><lastmod>2026-04-09</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2042232182068887855/</loc><lastmod>2026-04-09</lastmod></url>
 <url><loc>https://alexisrondeau.me/code/jamgpt-homepage/</loc><lastmod>2026-04-01</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2036007643349741803/</loc><lastmod>2026-03-23</lastmod></url>
@@ -90,8 +103,10 @@
 <url><loc>https://alexisrondeau.me/feed/t/2032787511651573988/</loc><lastmod>2026-03-14</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2032455941845577992/</loc><lastmod>2026-03-13</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2032454038369845556/</loc><lastmod>2026-03-13</lastmod></url>
+<url><loc>https://alexisrondeau.me/feed/t/2032374734306844740/</loc><lastmod>2026-03-13</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2032372410427518996/</loc><lastmod>2026-03-13</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2032014663022428508/</loc><lastmod>2026-03-12</lastmod></url>
+<url><loc>https://alexisrondeau.me/feed/t/2029911717501649084/</loc><lastmod>2026-03-06</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2029910477673779206/</loc><lastmod>2026-03-06</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2029904587520430409/</loc><lastmod>2026-03-06</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2029592175260897771/</loc><lastmod>2026-03-05</lastmod></url>
@@ -127,6 +142,7 @@
 <url><loc>https://alexisrondeau.me/feed/t/2017194193441997147/</loc><lastmod>2026-01-30</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2016469777833705948/</loc><lastmod>2026-01-28</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2016465719836205463/</loc><lastmod>2026-01-28</lastmod></url>
+<url><loc>https://alexisrondeau.me/feed/t/2016462111749165451/</loc><lastmod>2026-01-28</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2016448360874471429/</loc><lastmod>2026-01-28</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2013987579918434776/</loc><lastmod>2026-01-21</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/hn/46704263/</loc><lastmod>2026-01-21</lastmod></url>
@@ -182,6 +198,7 @@
 <url><loc>https://alexisrondeau.me/feed/t/1989275209547874602/</loc><lastmod>2025-11-14</lastmod></url>
 <url><loc>https://alexisrondeau.me/notes/pudding/</loc><lastmod>2026-09-29</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/1988905009820418434/</loc><lastmod>2025-11-13</lastmod></url>
+<url><loc>https://alexisrondeau.me/feed/t/1988583115233857557/</loc><lastmod>2025-11-12</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/1988551025565855824/</loc><lastmod>2025-11-12</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/hn/45581264/</loc><lastmod>2025-10-14</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/1975538211964502521/</loc><lastmod>2025-10-07</lastmod></url>
@@ -191,6 +208,7 @@
 <url><loc>https://alexisrondeau.me/feed/t/1963983599109128233/</loc><lastmod>2025-09-05</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/1961358326249259044/</loc><lastmod>2025-08-29</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/1958175117898346550/</loc><lastmod>2025-08-20</lastmod></url>
+<url><loc>https://alexisrondeau.me/feed/t/1951399252732617174/</loc><lastmod>2025-08-01</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/1950479911551963329/</loc><lastmod>2025-07-30</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/1950476274545430828/</loc><lastmod>2025-07-30</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/1949831451488231724/</loc><lastmod>2025-07-28</lastmod></url>
@@ -253,7 +271,6 @@
 <url><loc>https://alexisrondeau.me/notes/lean-experiment-board/</loc><lastmod>2025-04-01</lastmod></url>
 <url><loc>https://alexisrondeau.me/notes/meine-grossten-starken-my-strongest-talents/</loc><lastmod>2025-04-01</lastmod></url>
 <url><loc>https://alexisrondeau.me/notes/quickdown/</loc><lastmod>2025-04-01</lastmod></url>
-<url><loc>https://alexisrondeau.me/feed/t/1905538238082674937/</loc><lastmod>2025-03-28</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/1900432087548908011/</loc><lastmod>2025-03-14</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/1900427627829338165/</loc><lastmod>2025-03-14</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/1896175225924092359/</loc><lastmod>2025-03-02</lastmod></url>
@@ -278,6 +295,7 @@
 <url><loc>https://alexisrondeau.me/feed/t/1654558826937618432/</loc><lastmod>2023-05-05</lastmod></url>
 <url><loc>https://alexisrondeau.me/code/langchaininabox/</loc><lastmod>2023-05-01</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/hn/35717704/</loc><lastmod>2023-04-26</lastmod></url>
+<url><loc>https://alexisrondeau.me/feed/t/1649009610701824001/</loc><lastmod>2023-04-20</lastmod></url>
 <url><loc>https://alexisrondeau.me/code/embeddedpythonapptemplate/</loc><lastmod>2023-05-01</lastmod></url>
 <url><loc>https://alexisrondeau.me/code/examplejamgpthero/</loc><lastmod>2023-03-13</lastmod></url>
 <url><loc>https://alexisrondeau.me/code/sparkleupdatetest/</loc><lastmod>2023-03-11</lastmod></url>
@@ -538,7 +556,7 @@
 <url><loc>https://alexisrondeau.me/code/emacs-d/</loc><lastmod>2013-08-06</lastmod></url>
 <url><loc>https://alexisrondeau.me/code/lisping/</loc><lastmod>2013-08-06</lastmod></url>
 <url><loc>https://alexisrondeau.me/code/getyourkliks/</loc><lastmod>2014-10-14</lastmod></url>
-<url><loc>https://alexisrondeau.me/feed/archive/</loc><lastmod>2026-11-11</lastmod></url>
+<url><loc>https://alexisrondeau.me/feed/archive/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://alexisrondeau.me/bookmarks/</loc><lastmod>2026-11-11</lastmod></url>
 <url><loc>https://alexisrondeau.me/about/</loc><lastmod>2026-10-19</lastmod></url>
 <url><loc>https://alexisrondeau.me/k4/</loc></url>
@@ -552,5 +570,5 @@
 <url><loc>https://alexisrondeau.me/getstreamline/</loc></url>
 <url><loc>https://alexisrondeau.me/pudding/</loc></url>
 <url><loc>https://alexisrondeau.me/algorand-ballet/</loc></url>
-<url><loc>https://alexisrondeau.me/books/</loc><lastmod>2026-11-11</lastmod></url>
+<url><loc>https://alexisrondeau.me/books/</loc><lastmod>2026-12-03</lastmod></url>
 </urlset>
