@@ -1432,6 +1432,7 @@ function main(stage, data, assets, solo = false) {
     });
   }
 
+  let wide = { left: 0, full: 0 };
   // The bay: one row of books on one shelf, as long as the books need.
   function layout() {
     const W = view.clientWidth;
@@ -1450,8 +1451,11 @@ function main(stage, data, assets, solo = false) {
     H = rows * ROW_H;
     const Hpx = Math.round(H * SPPI);
     // The canvas reaches BELOW under the shelf (#44), so a book turned in the hand isn't cut off at the board.
-    renderer.setSize(W, Hpx + BELOW + 2 * VIEW_EXTRA);
-    renderer.domElement.style.left = stage.offsetLeft - host.offsetLeft + 'px';
+    // On a book's own page the canvas is also as WIDE as the window (#69): the stage keeps its place in it,
+    // and a book that is zoomed, turned or open reaches out under the sidebar and the margins.
+    wide = solo ? { left: stage.getBoundingClientRect().left, full: document.documentElement.clientWidth } : { left: 0, full: W };
+    renderer.setSize(wide.full, Hpx + BELOW + 2 * VIEW_EXTRA);
+    renderer.domElement.style.left = (solo ? -host.getBoundingClientRect().left : stage.offsetLeft - host.offsetLeft) + 'px';
     renderer.domElement.style.top = stage.offsetTop - host.offsetTop - VIEW_EXTRA + 'px';
     view.style.height = Hpx + BELOW + 'px';
     track.style.width = Math.ceil(unit * SPPI) + 'px';
@@ -1496,7 +1500,7 @@ function main(stage, data, assets, solo = false) {
     dist = (H / 2) / Math.tan(fov / 2);
     camera.aspect = W / Hpx;
     // The shelf is framed exactly as before; the view is only continued downwards into the open space.
-    camera.setViewOffset(W, Hpx, 0, -VIEW_EXTRA, W, Hpx + BELOW + 2 * VIEW_EXTRA);
+    camera.setViewOffset(W, Hpx, -wide.left, -VIEW_EXTRA, wide.full, Hpx + BELOW + 2 * VIEW_EXTRA);
     // A near plane at 1 in left the depth buffer too coarse at this distance: the spine and cover edges z-fought
     // (dashed seams). Nothing is closer than about dist - 3 in, so a near plane at 40% of the distance is safe.
     camera.near = dist * 0.4;
