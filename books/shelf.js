@@ -20,6 +20,7 @@ const OPEN_MS = 900;      // the trip out of the shelf, milliseconds (the same b
 const OPEN_CLEAR = 1.2;   // inches of air between the shelf's spines and the book before it turns
 const OPEN_FILL = 0.95;   // the taken-out book and its tabs fill this share of what can be seen of the shelf
 const TAB_ROOM = 0.75;    // inches kept free above the book for its sticky tabs
+const VIEW_EXTRA = 400;    // screen pixels the canvas reaches above and below the stage, behind the page's content (#59)
 const BELOW_PX = 110;      // open space under the shelf, screen pixels: room for a book that is being turned
 const BOARD_T = 0.4;       // the visible thickness of the shelf board, inches
 const SPINE_CLEAR = 0.8;    // inches (2 cm) next to the spine that stay free of sticky tabs
@@ -1133,7 +1134,18 @@ function main(stage, data, assets, solo = false) {
   renderer.shadowMap.enabled = true;
   renderer.localClippingEnabled = true;   // a book lying open is its own body drawn in two halves (#58)
   renderer.shadowMap.type = THREE.PCFShadowMap;   // with shadow.radius below: soft edges
-  view.appendChild(renderer.domElement);
+  // The canvas is taller than the stage and lies BEHIND the page's content (#59): it reaches VIEW_EXTRA above
+  // and below, so a book that is zoomed or turned is not cut off at the stage's edges; the page's text is
+  // drawn over it there. It hangs on a holder of no height just before the stage.
+  const host = document.createElement('div');
+  host.className = 'shelf-canvas';
+  host.style.cssText = 'position:relative;height:0;z-index:-1;';
+  renderer.domElement.style.cssText = 'display:block;position:absolute;';
+  host.appendChild(renderer.domElement);
+  stage.parentNode.insertBefore(host, stage);
+  // <body> paints its own paper colour over anything behind the content. <html> has the same colour, so the
+  // body's is taken off on this page and the canvas shows between the two.
+  document.body.style.background = 'transparent';
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -1423,7 +1435,9 @@ function main(stage, data, assets, solo = false) {
     H = rows * ROW_H;
     const Hpx = Math.round(H * SPPI);
     // The canvas reaches BELOW under the shelf (#44), so a book turned in the hand isn't cut off at the board.
-    renderer.setSize(W, Hpx + BELOW);
+    renderer.setSize(W, Hpx + BELOW + 2 * VIEW_EXTRA);
+    renderer.domElement.style.left = stage.offsetLeft - host.offsetLeft + 'px';
+    renderer.domElement.style.top = stage.offsetTop - host.offsetTop - VIEW_EXTRA + 'px';
     view.style.height = Hpx + BELOW + 'px';
     track.style.width = Math.ceil(unit * SPPI) + 'px';
 
@@ -1467,7 +1481,7 @@ function main(stage, data, assets, solo = false) {
     dist = (H / 2) / Math.tan(fov / 2);
     camera.aspect = W / Hpx;
     // The shelf is framed exactly as before; the view is only continued downwards into the open space.
-    camera.setViewOffset(W, Hpx, 0, 0, W, Hpx + BELOW);
+    camera.setViewOffset(W, Hpx, 0, -VIEW_EXTRA, W, Hpx + BELOW + 2 * VIEW_EXTRA);
     // A near plane at 1 in left the depth buffer too coarse at this distance: the spine and cover edges z-fought
     // (dashed seams). Nothing is closer than about dist - 3 in, so a near plane at 40% of the distance is safe.
     camera.near = dist * 0.4;
@@ -1504,7 +1518,6 @@ function main(stage, data, assets, solo = false) {
     camera.position.set(cx, H / 2 + TOP_DOWN * dist, dist);
     camera.lookAt(cx, H / 2, -DEPTH / 2);
     lightView(cx, W);
-    measureSeen();
     for (const m of meshes) if (m.userData.open) place(m);   // a taken-out book is held in front of the camera
     placeYearMarks(W);   // year markers follow their books, and stick sideways
     render();
@@ -1545,25 +1558,10 @@ function main(stage, data, assets, solo = false) {
   const dq = new THREE.Quaternion(), dq2 = new THREE.Quaternion();
   const turn = new THREE.Quaternion().setFromAxisAngle(UP, -Math.PI / 2 + OPEN_TURN);
 
-  // The part of the canvas that can be seen: below the page's sticky nav, above the window's bottom edge.
-  // The taken-out book is centred in it and sized to it, so the nav never cuts its top off.
-  // cy: the centre of that part, in the camera's -1…1 from bottom to top; share: its part of the height.
+  // The taken-out book is held in the middle of the shelf at one size. (It used to be fitted to the part of
+  // the shelf in view below the sticky nav, growing and shrinking as the page scrolled: taken out on Alexis's
+  // word, 2026-12-04, now that the canvas reaches past the stage, #59.)
   const seen = { cy: 0, share: 1 };
-  function measureSeen() {
-    if (solo) return;   // a book on its own page stays in the middle of its own stage
-    const r = canvas.getBoundingClientRect();
-    const shelfH = r.height - BELOW;   // the shelf itself: the space under it is for turning, the book isn't fitted into it
-    if (shelfH <= 0) return;
-    let top = Math.max(r.top, 0);
-    const nav = document.querySelector('nav.topnav');
-    if (nav && getComputedStyle(nav).position === 'sticky') top = Math.max(top, nav.getBoundingClientRect().bottom);
-    const bottom = Math.min(r.top + shelfH, window.innerHeight);
-    // With the shelf mostly out of sight the book keeps a sensible size, at the edge that is still in view.
-    const h = Math.max(bottom - top, shelfH * 0.4);
-    const mid = Math.min(Math.max((top + bottom) / 2, r.top + h / 2), r.top + shelfH - h / 2);
-    seen.share = h / shelfH;
-    seen.cy = 1 - 2 * (mid - r.top) / shelfH;
-  }
 
   function place(m) {
     const u = m.userData, base = u.base;
@@ -1941,7 +1939,7 @@ function main(stage, data, assets, solo = false) {
     if (m === opened || (solo && opened)) return;
     if (opened) { dropSpread(opened); opened.userData.openTarget = 0; }   // a book goes back shut
     opened = m;
-    canvas.style.touchAction = m ? 'pan-y' : '';
+    pad.style.touchAction = m ? 'pan-y' : '';
     if (m) {
       m.userData.zoom = 1;
       m.userData.pan = { x: 0, y: 0 };
@@ -2138,6 +2136,7 @@ function main(stage, data, assets, solo = false) {
   ray.layers.enable(1);
   const ndc = new THREE.Vector2();
   const canvas = renderer.domElement;
+  const pad = stage;   // the canvas lies behind the page (#59): the stage, in front of it, takes the pointer
 
   let onCard = false;   // the last pick landed on a book's card
   let under = [];       // everything the last pick's ray went through, nearest first
@@ -2177,29 +2176,29 @@ function main(stage, data, assets, solo = false) {
   // A drag on the taken-out book turns it in the hand (#44): sideways about the view's upright, up and
   // down about its level, freely, so the tabs, the spine and the back can all be looked at.
   let drag = null, dragged = false;
-  canvas.addEventListener('pointerdown', (ev) => {
+  pad.addEventListener('pointerdown', (ev) => {
     dragged = false;
     if (!opened || ev.button > 0 || pick(ev) !== opened || onCard) return;
     drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, moved: 0 };
-    canvas.setPointerCapture(ev.pointerId);
+    pad.setPointerCapture(ev.pointerId);
     ev.preventDefault();
   });
   const endDrag = (ev) => {
     if (!drag || ev.pointerId !== drag.id) return;
     drag = null;
-    canvas.style.cursor = '';
+    pad.style.cursor = '';
   };
-  canvas.addEventListener('pointerup', endDrag);
-  canvas.addEventListener('pointercancel', endDrag);
+  pad.addEventListener('pointerup', endDrag);
+  pad.addEventListener('pointercancel', endDrag);
 
-  canvas.addEventListener('pointermove', (ev) => {
+  pad.addEventListener('pointermove', (ev) => {
     if (drag && ev.pointerId === drag.id) {
       const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
       drag.x = ev.clientX; drag.y = ev.clientY;
       drag.moved += Math.abs(dx) + Math.abs(dy);
       if (drag.moved > 4 && opened) {
         dragged = true;   // the click that ends a drag doesn't put the book back
-        canvas.style.cursor = 'grabbing';
+        pad.style.cursor = 'grabbing';
         dq.setFromAxisAngle(UP, dx * 0.006).multiply(dq2.setFromAxisAngle(RIGHT, dy * 0.006));
         opened.userData.spin.premultiply(dq).normalize();
         animate();   // the frame loop places the book and lets its tabs sway
@@ -2217,11 +2216,11 @@ function main(stage, data, assets, solo = false) {
     heat(card && m === opened);
     // The taken-out book can be grabbed; its card and the books on the shelf are clicked.
     const onTab = m === opened && under[0] && under[0].object.userData.flag && under[0].object.userData.flag.owner === opened;
-    canvas.style.cursor = !m ? '' : m === opened && !card && !onTab ? 'grab' : 'pointer';
+    pad.style.cursor = !m ? '' : m === opened && !card && !onTab ? 'grab' : 'pointer';
     animate();
   });
-  canvas.addEventListener('pointerleave', () => { if (!drag) { hover(null, {}); heat(false); canvas.style.cursor = ''; } });
-  canvas.addEventListener('click', (ev) => {
+  pad.addEventListener('pointerleave', () => { if (!drag) { hover(null, {}); heat(false); pad.style.cursor = ''; } });
+  pad.addEventListener('click', (ev) => {
     if (dragged) { dragged = false; return; }
     // A click takes the book out of the shelf (#44); a click on it again, or anywhere else, puts it back.
     // A click on its card opens the book's page in a new tab, so the shelf stays where it is.
@@ -2236,7 +2235,7 @@ function main(stage, data, assets, solo = false) {
     }
     setOpen(m && m !== opened ? m : null);
   });
-  document.addEventListener('pointerdown', (ev) => { if (opened && !view.contains(ev.target)) setOpen(null); });
+  document.addEventListener('pointerdown', (ev) => { if (opened && !stage.contains(ev.target)) setOpen(null); });
 
   // A pinch zooms the taken-out book, and only the book (#55): the page keeps its size. The point under the
   // fingers stays where it is, so a detail can be pinched into; back at its own size the book is centred again.
@@ -2262,7 +2261,7 @@ function main(stage, data, assets, solo = false) {
   // A trackpad pinch arrives as a wheel event with ctrlKey set (Chrome, Firefox, Edge); stopping it stops
   // the browser's own zoom of the page. Taken anywhere on the page while a book is out.
   document.addEventListener('wheel', (ev) => {
-    if (!opened || !ev.ctrlKey || (solo && !view.contains(ev.target))) return;
+    if (!opened || !ev.ctrlKey || (solo && !stage.contains(ev.target))) return;
     ev.preventDefault();
     const dy = Math.max(-60, Math.min(60, ev.deltaY * (ev.deltaMode === 1 ? 16 : 1)));
     zoomTo((opened.userData.zoom || 1) * Math.exp(-dy * 0.01), ev.clientX, ev.clientY);
@@ -2270,19 +2269,19 @@ function main(stage, data, assets, solo = false) {
   // Safari reports the pinch as gesture events instead (trackpad on the Mac, fingers on iOS).
   let fingers = 0, pinch = null;
   document.addEventListener('gesturestart', (ev) => {
-    if (!opened || (solo && !view.contains(ev.target))) return;
+    if (!opened || (solo && !stage.contains(ev.target))) return;
     ev.preventDefault();
     if (!fingers) pinch = { zoom: opened.userData.zoom || 1 };
   }, { passive: false });
   document.addEventListener('gesturechange', (ev) => {
-    if (!opened || (solo && !view.contains(ev.target))) return;
+    if (!opened || (solo && !stage.contains(ev.target))) return;
     ev.preventDefault();
     if (!fingers && pinch) zoomTo(pinch.zoom * ev.scale, ev.clientX, ev.clientY);
   }, { passive: false });
   document.addEventListener('gestureend', (ev) => { if (opened) ev.preventDefault(); if (!fingers) pinch = null; }, { passive: false });
   // Two fingers on a touch screen: their distance is the zoom, their midpoint the place that stays put.
   const span = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
-  canvas.addEventListener('touchstart', (ev) => {
+  pad.addEventListener('touchstart', (ev) => {
     fingers = ev.touches.length;
     if (!opened || fingers !== 2) return;
     ev.preventDefault();
@@ -2290,7 +2289,7 @@ function main(stage, data, assets, solo = false) {
     dragged = true;   // lifting the fingers doesn't put the book back
     pinch = { zoom: opened.userData.zoom || 1, span: span(ev.touches) };
   }, { passive: false });
-  canvas.addEventListener('touchmove', (ev) => {
+  pad.addEventListener('touchmove', (ev) => {
     if (!opened || ev.touches.length !== 2 || !pinch || !pinch.span) return;
     ev.preventDefault();
     drag = null;
@@ -2298,8 +2297,8 @@ function main(stage, data, assets, solo = false) {
     zoomTo(pinch.zoom * span(t) / pinch.span, (t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2);
   }, { passive: false });
   const touchEnd = (ev) => { fingers = ev.touches.length; if (fingers < 2) pinch = null; };
-  canvas.addEventListener('touchend', touchEnd);
-  canvas.addEventListener('touchcancel', touchEnd);
+  pad.addEventListener('touchend', touchEnd);
+  pad.addEventListener('touchcancel', touchEnd);
   // With a book taken out, ← and → put it back and take out its neighbour on the shelf (#44); the shelf
   // scrolls along when the neighbour's place is near the edge of the view or out of it.
   let following = 0;   // until this time the shelf is scrolling by itself, which doesn't put the book back
@@ -2339,8 +2338,6 @@ function main(stage, data, assets, solo = false) {
     else if (opened && Math.abs(stage.scrollLeft - openedAt) > 24) setOpen(null);
     updateView();
   }, { passive: true });
-  // The page scrolling under the nav changes what can be seen of the shelf: the book follows.
-  window.addEventListener('scroll', () => { if (opened) updateView(); }, { passive: true });
 
   let raf = 0;
   const onResize = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(layout); };
