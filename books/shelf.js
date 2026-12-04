@@ -1581,6 +1581,7 @@ function main(stage, data, assets, solo = false) {
   // How a book arrives on its own page (#67): one of these, picked at random on each load. `turns` about its
   // upright axis, `flips` end over end, `roll` (radians) about the line of sight, `small` its size at the
   // start, `from` where it starts (view heights right and up of its place), `bow` a sideways curve on the way.
+  const clamp01 = (x) => Math.max(0, Math.min(1, x)), seg = (t, a, b) => clamp01((t - a) / (b - a)), sm = (x) => x * x * (3 - 2 * x);
   const INTROS = [
     { name: 'swirl',     ms: 1500, turns: 1.25, flips: 0,    roll: 0.5,  small: 0.25, from: [0, 0],      bow: 0 },
     { name: 'pirouette', ms: 1700, turns: 2.25, flips: 0,    roll: 0,    small: 0.55, from: [0, -0.25],  bow: 0 },
@@ -1589,8 +1590,32 @@ function main(stage, data, assets, solo = false) {
     { name: 'slide',     ms: 1400, turns: 0.5,  flips: 0,    roll: -0.6, small: 0.6,  from: [-0.9, -0.1], bow: 0.06 },
     { name: 'corkscrew', ms: 1800, turns: 1,    flips: 0,    roll: 3.1,  small: 0.2,  from: [0, -0.45],  bow: 0.1 },
     { name: 'far',       ms: 1900, turns: 0.5,  flips: 0.25, roll: -0.4, small: 0.08, from: [0.2, 0.2],  bow: 0 },
+    // The book as a character (#68, Alexis: "like Disney would"): see `acting` in place().
+    { name: 'shy', ms: 4800, act: (t) => {
+      // Peeks round the edge, pulls back, peeks again a little further, then comes in with small steps and bows.
+      const peek1 = sm(seg(t, 0.05, 0.18)) - sm(seg(t, 0.26, 0.34)), peek2 = sm(seg(t, 0.42, 0.54)), come = sm(seg(t, 0.6, 0.88));
+      const bow = Math.sin(Math.PI * seg(t, 0.86, 1)), steps = come > 0 && come < 1 ? Math.sin(come * 5 * Math.PI) : 0;
+      return { x: (1 - 0.3 * peek1 - 0.42 * peek2) * (1 - come), y: Math.abs(steps) * 0.025,
+        roll: 0.26 * (peek1 + peek2) * (1 - come) + steps * 0.06, yaw: -0.55 * (1 - come), tip: 0.3 * bow, sy: 1 - 0.06 * bow, rest: sm(seg(t, 0.8, 1)) };
+    } },
+    // RIGID ONLY: the book never squashes or stretches (Alexis did not like that in march, sneak, double-take
+    // and hops; hello, wobble, backwards and second thoughts were rigid and not liked either. All gone).
+    { name: 'drunk', ms: 5800, act: (t) => {
+      // Staggers in from the left: two steps on, one back, swaying off the beat; goes past its place, leans
+      // much too far, catches itself, sways the other way, shuffles back, hiccups, and stands (more or less).
+      const go = seg(t, 0, 0.58), e = 1 - sm(seg(t, 0.54, 0.64));
+      const p = go + 0.075 * Math.sin(go * 4 * Math.PI);
+      const over = sm(seg(t, 0.6, 0.69)) - sm(seg(t, 0.71, 0.77)), counter = sm(seg(t, 0.74, 0.8)) - sm(seg(t, 0.82, 0.89));
+      const hic = Math.sin(Math.PI * seg(t, 0.9, 0.935));
+      return { x: -1 + p * 1.12 + 0.03 * over - 0.12 * sm(seg(t, 0.76, 0.89)),
+        y: Math.abs(Math.sin(go * 6 * Math.PI)) * 0.018 * e + hic * 0.03,
+        roll: (Math.sin(go * 3.3 * Math.PI) * 0.24 + Math.sin(go * 7.1 * Math.PI + 1) * 0.08) * e - 0.5 * over + 0.2 * counter + 0.05 * hic,
+        yaw: 0.55 * (1 - sm(seg(t, 0.6, 0.76))) + Math.sin(go * 5 * Math.PI) * 0.22 * e, tip: 0.1 * Math.sin(go * 2.3 * Math.PI) * e - 0.12 * over,
+        rest: sm(seg(t, 0.88, 1)) };
+    } },
   ];
   const FWD = new THREE.Vector3(0, 0, 1);
+  const IDLE = 0.022;   // radians: how far the landed book drifts in the hand
   const REST_LEAN = 0.26, REST_TIP = -0.32, REST_YAW = 0.12;   // how the book on its own page comes to rest (radians)
   function place(m) {
     const u = m.userData, base = u.base;
@@ -1663,19 +1688,43 @@ function main(stage, data, assets, solo = false) {
     }
     // Swirling in (#67): the book arrives small, spinning about its upright axis and rolled a little, and
     // comes to rest facing the reader; fast at first, slow at the end.
-    const arrive = u.intro != null && u.intro < 1 ? 1 - Math.pow(1 - u.intro, 3) : 1;
-    const I = u.introKind, left = 1 - arrive;
-    m.scale.setScalar(grow * (arrive < 1 ? I.small + (1 - I.small) * arrive : 1));
-    // The book faces the camera, turned further by however it has been dragged round (spin).
-    poseQuat.copy(camera.quaternion);
-    if (arrive < 1) {
-      poseQuat.multiply(dq.setFromAxisAngle(FWD, left * I.roll)).multiply(dq.setFromAxisAngle(RIGHT, left * I.flips * 2 * Math.PI)).multiply(dq.setFromAxisAngle(UP, -left * I.turns * 2 * Math.PI));
-      // It comes from somewhere: `from` is in view heights, right and up of where it will rest; on a curve, not a straight line.
-      const span = d * tan, bow = Math.sin(Math.PI * arrive) * I.bow * span;
-      posePos.addScaledVector(dir.copy(RIGHT).applyQuaternion(camera.quaternion), left * left * I.from[0] * span + bow);
-      posePos.addScaledVector(dir.copy(UP).applyQuaternion(camera.quaternion), left * left * I.from[1] * span);
+    const I = u.introKind, acting = !!(I && I.act && u.intro != null && u.intro < 1);
+    if (acting) {
+      // The book as a character (#68): it walks, sneaks, hops in on its bottom edge. The act gives, for each
+      // moment, where it is (x: 0 its place, 1 just out of sight to the right; y in view heights), how it
+      // leans (roll), which way it looks (yaw: 0 at us), a bow (tip), its squash and stretch along its height
+      // (sy, the width makes up for it), and how far it has settled into its resting pose (rest).
+      const a = I.act(u.intro), sy = a.sy || 1, sx = 1 / Math.sqrt(sy), span = d * tan;
+      m.scale.set(grow * sx, grow * sy, grow * sx);
+      poseQuat.copy(camera.quaternion).multiply(dq.setFromAxisAngle(FWD, a.roll || 0)).multiply(dq.setFromAxisAngle(RIGHT, a.tip || 0))
+        .multiply(dq.setFromAxisAngle(UP, a.yaw || 0)).multiply(dq.identity().slerp(u.spin, a.rest || 0)).multiply(turn);
+      posePos.addScaledVector(dir.copy(RIGHT).applyQuaternion(camera.quaternion), (a.x || 0) * (Wpx / 2 / ppi + b.width));
+      // Squashed, it stays on its feet: the bottom edge keeps its height.
+      posePos.addScaledVector(dir.copy(UP).applyQuaternion(camera.quaternion), (a.y || 0) * span + (sy - 1) * b.height * grow / 2);
+    } else {
+      const arrive = u.intro != null && u.intro < 1 ? 1 - Math.pow(1 - u.intro, 3) : 1;
+      const left = 1 - arrive;
+      m.scale.setScalar(grow * (arrive < 1 ? I.small + (1 - I.small) * arrive : 1));
+      // The book faces the camera, turned further by however it has been dragged round (spin).
+      poseQuat.copy(camera.quaternion);
+      if (arrive < 1) {
+        poseQuat.multiply(dq.setFromAxisAngle(FWD, left * I.roll)).multiply(dq.setFromAxisAngle(RIGHT, left * I.flips * 2 * Math.PI)).multiply(dq.setFromAxisAngle(UP, -left * I.turns * 2 * Math.PI));
+        // It comes from somewhere: `from` is in view heights, right and up of where it will rest; on a curve, not a straight line.
+        const span = d * tan, bow = Math.sin(Math.PI * arrive) * I.bow * span;
+        posePos.addScaledVector(dir.copy(RIGHT).applyQuaternion(camera.quaternion), left * left * I.from[0] * span + bow);
+        posePos.addScaledVector(dir.copy(UP).applyQuaternion(camera.quaternion), left * left * I.from[1] * span);
+      }
+      // Landed, it is never quite still (Alexis: "not so static suddenly"): held in a hand, it drifts a
+      // little about all three axes at unrelated paces and rides up and down a hair. Not while it lies open.
+      if (u.idle) {
+        const k = Math.min(1, u.idle / 2), amp = k * k * (3 - 2 * k) * (1 - sp), ti = u.idle;
+        poseQuat.multiply(dq.setFromAxisAngle(UP, IDLE * 1.6 * amp * Math.sin(ti * 0.47)))
+          .multiply(dq.setFromAxisAngle(RIGHT, IDLE * amp * Math.sin(ti * 0.61 + 1)))
+          .multiply(dq.setFromAxisAngle(FWD, IDLE * 0.6 * amp * Math.sin(ti * 0.83 + 2)));
+        posePos.addScaledVector(dir.copy(UP).applyQuaternion(camera.quaternion), amp * Math.sin(ti * 0.71) * 0.004 * d * tan);
+      }
+      poseQuat.multiply(u.spin).multiply(turn);
     }
-    poseQuat.multiply(u.spin).multiply(turn);
     if (sp) poseQuat.multiply(dq.setFromAxisAngle(UP, -OPEN_TURN * sp));   // open, it lies square to the viewer
     m.position.set(base.x, base.y, base.z + Math.max(u.offset, out * (b.width + OPEN_CLEAR))).lerp(posePos, fly);
     m.quaternion.identity().slerp(poseQuat, fly);
@@ -1904,6 +1953,10 @@ function main(stage, data, assets, solo = false) {
     return brushed.size > 0;
   }
 
+  // The book on its own page keeps moving a little once it has landed, so frames are drawn all the time
+  // there: only while the stage is in view (a hidden tab gets no frames anyway).
+  let onScreen = true;
+  if (solo && 'IntersectionObserver' in window) new IntersectionObserver((es) => { onScreen = es[es.length - 1].isIntersecting; if (onScreen) animate(); }).observe(stage);
   let last = 0;
   function tick(now) {
     const dt = last ? Math.min(50, now - last) : 16;
@@ -1914,6 +1967,7 @@ function main(stage, data, assets, solo = false) {
       if (!u.base) continue;
       // A book on its own page swirls in when the page opens (#67).
       if (u.intro != null && u.intro < 1) { u.intro = reduceMotion ? 1 : Math.min(1, u.intro + dt / u.introKind.ms); moving = true; }
+      else if (solo && u.open && u.intro != null && !reduceMotion && onScreen) { u.idle = (u.idle || 0) + dt / 1000; moving = true; }
       // The hover slide is a spring: it starts gently and settles softly.
       const d = u.target - u.offset, v = u.speed || 0;
       if (Math.abs(d) > 0.004 || Math.abs(v) > 0.02) {
@@ -2564,7 +2618,8 @@ function main(stage, data, assets, solo = false) {
   backText();
   // A book's page opened with #tab=N in its address shows the book open at its Nth highlight (#58).
   const want = solo && /[#&]tab=(\d+)/.exec(location.hash);
-  if (want && opened && opened.userData.flags[+want[1]]) openAt(opened, opened.userData.flags[+want[1]]);
+  // (Once it has arrived: a book that opens while it is still walking in is two things at once.)
+  if (want && opened && opened.userData.flags[+want[1]]) setTimeout(() => openAt(opened, opened.userData.flags[+want[1]]), reduceMotion ? 0 : opened.userData.introKind.ms);
   stage.dataset.ready = 'true';
   performance.mark('shelf:ready');
   requestAnimationFrame(() => requestAnimationFrame(() => performance.mark('shelf:drawn')));
