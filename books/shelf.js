@@ -1656,7 +1656,6 @@ function main(stage, data, assets, solo = false) {
         for (const mat of noteCard.material.slice(0, 2)) mat.opacity = show;
       }
       m.updateMatrixWorld(true);
-      for (const h of u.spread.parts) h.planes.forEach((pl, k) => pl.copy(h.local[k]).applyMatrix4(h.hold.matrixWorld));
     }
   }
 
@@ -1974,6 +1973,97 @@ function main(stage, data, assets, solo = false) {
   // `from`: the page the book is open at now, when it is leafed over to `split` (#58): the pages between the
   // two are a third part, which turns over from one side to the other while the hinge moves from the old
   // page to the new one. Without `from` the book has two parts.
+  // The open halves BEND a little, as a paperback's do (#63): from the gutter each rises to a crest about a
+  // third of the way out and falls back towards the outer edge. Everything of a half (body, cover, edges, page)
+  // is moved by the same amount towards the reader in the vertex shader, as a function of how far it is from
+  // the gutter, so the slab keeps its thickness. The cut at the open page is made in the shader too, on where
+  // a point was BEFORE the bend (three's flat clipping planes would slice the curve off).
+  const BEND = 0.022;        // the crest's height, as a share of the book's width
+  const BEND_SLICES = 16;    // the body is cut into this many strips from spine to outer edge, so it can curve
+  const bendShape = (d) => { const c = Math.max(0, Math.min(1, d)); return 6.75 * c * (1 - c) * (1 - c); };
+  // A geometry with every triangle cut along `n` lines of equal z (in the book's frame), all attributes kept.
+  function sliced(geo, matrix, width) {
+    const key = 'sliced' + BEND_SLICES;
+    if (geo.userData[key]) return geo.userData[key];
+    const src = geo.index ? geo.toNonIndexed() : geo;
+    const names = Object.keys(src.attributes), sizes = names.map((k) => src.attributes[k].itemSize);
+    const stride = sizes.reduce((a, c) => a + c, 0), count = src.attributes.position.count;
+    if (count > 60000) return (geo.userData[key] = geo);   // fine already (the raised lettering)
+    const e = matrix.elements, zOf = (v) => e[2] * v[0] + e[6] * v[1] + e[10] * v[2] + e[14];
+    const pOff = sizes.slice(0, names.indexOf('position')).reduce((a, c) => a + c, 0);
+    const read = (i) => { const v = new Float32Array(stride + 3); let o = 0; names.forEach((k, a) => { const arr = src.attributes[k].array; for (let c = 0; c < sizes[a]; c++) v[o++] = arr[i * sizes[a] + c]; }); return v; };
+    const zv = (v) => zOf([v[pOff], v[pOff + 1], v[pOff + 2]]);
+    const mix = (a, c, t) => { const v = new Float32Array(stride + 3); for (let i = 0; i < stride; i++) v[i] = a[i] + (c[i] - a[i]) * t; return v; };
+    const lines = []; for (let k = 1; k < BEND_SLICES; k++) lines.push(-width / 2 + width * k / BEND_SLICES);
+    const out = [], groups = [];
+    const one = (tri) => {
+      let polys = [tri];
+      const zs = tri.map(zv), lo = Math.min(...zs), hi = Math.max(...zs);
+      for (const z of lines) {
+        if (z <= lo + 1e-6 || z >= hi - 1e-6) continue;
+        const next = [];
+        for (const poly of polys) {
+          const below = [], above = [];
+          for (let i = 0; i < poly.length; i++) {
+            const a = poly[i], c = poly[(i + 1) % poly.length], za = zv(a), zc = zv(c);
+            if (za <= z) below.push(a); if (za >= z) above.push(a);
+            if ((za < z && zc > z) || (za > z && zc < z)) { const x = mix(a, c, (z - za) / (zc - za)); below.push(x); above.push(x); }
+          }
+          if (below.length >= 3) next.push(below);
+          if (above.length >= 3) next.push(above);
+        }
+        polys = next;
+      }
+      for (const poly of polys) for (let i = 1; i + 1 < poly.length; i++) out.push(poly[0], poly[i], poly[i + 1]);
+    };
+    const spans = src.groups.length ? src.groups : [{ start: 0, count, materialIndex: 0 }];
+    for (const g of spans) {
+      const start = out.length;
+      for (let i = g.start; i + 2 < g.start + g.count; i += 3) one([read(i), read(i + 1), read(i + 2)]);
+      groups.push([start, out.length - start, g.materialIndex]);
+    }
+    const res = new THREE.BufferGeometry();
+    let o = 0;
+    names.forEach((k, a) => {
+      const arr = new Float32Array(out.length * sizes[a]);
+      out.forEach((v, i) => { for (let c = 0; c < sizes[a]; c++) arr[i * sizes[a] + c] = v[o + c]; });
+      res.setAttribute(k, new THREE.BufferAttribute(arr, sizes[a]));
+      o += sizes[a];
+    });
+    if (src.groups.length) for (const g of groups) res.addGroup(g[0], g[1], g[2]);
+    res.userData = Object.assign({}, geo.userData, { [key]: null });
+    if (src !== geo) src.dispose();
+    return (geo.userData[key] = res);
+  }
+  // A material that bends with its half and is cut at the open page. `h`: the half; `matrix`: the mesh's place
+  // in the book.
+  function bendMaterial(c, h, matrix, width) {
+    const toBook = matrix.clone(), fromBook = matrix.clone().invert();
+    c.onBeforeCompile = (sh) => {
+      Object.assign(sh.uniforms, { uBend: h.bend, uCuts: h.cuts, uHalfW: { value: width / 2 }, uToBook: { value: toBook }, uFromBook: { value: fromBook } });
+      const head = 'uniform float uBend; uniform float uHalfW; uniform mat4 uToBook; uniform mat4 uFromBook; varying float vBookX;\n';
+      const base = `vec4 bendP = uToBook * vec4(position, 1.0);
+        float bendD = clamp((uHalfW - bendP.z) / (2.0 * uHalfW), 0.0, 1.0);
+        vBookX = bendP.x;
+        bendP.x += uBend * 6.75 * bendD * (1.0 - bendD) * (1.0 - bendD);`;
+      let vs = sh.vertexShader.replace('void main() {', head + 'void main() {');
+      if (vs.includes('#include <beginnormal_vertex>')) {
+        vs = vs.replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
+        ${base}
+        vec3 bendN = mat3(uToBook) * objectNormal;
+        bendN.z -= -uBend * 6.75 * (1.0 - bendD) * (1.0 - 3.0 * bendD) / (2.0 * uHalfW) * bendN.x;
+        objectNormal = normalize(mat3(uFromBook) * bendN);`)
+          .replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed = (uFromBook * bendP).xyz;');
+      } else vs = vs.replace('#include <begin_vertex>', `#include <begin_vertex>
+        ${base}
+        transformed = (uFromBook * bendP).xyz;`);
+      sh.vertexShader = vs;
+      sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'uniform vec4 uCuts; varying float vBookX;\nvoid main() {')
+        .replace('#include <clipping_planes_fragment>', 'if (uCuts.x * (vBookX - uCuts.y) < 0.0 || uCuts.z * (vBookX - uCuts.w) < 0.0) discard;\n#include <clipping_planes_fragment>');
+    };
+    c.customProgramCacheKey = () => 'bend';
+    return c;
+  }
   function buildSpread(m, split, from = null, mark = null, markFrom = null) {
     const u = m.userData, b = data[u.index];
     const leafing = from !== null && Math.abs(from - split) > 0.012;
@@ -1981,28 +2071,43 @@ function main(stage, data, assets, solo = false) {
     const part = (cuts) => {   // cuts: [sign, at] pairs, the part keeps sign * (x - at) > 0
       const pivot = new THREE.Group(), hold = new THREE.Group();
       pivot.add(hold);
-      return { pivot, hold, local: cuts.map(([sg, at]) => new THREE.Plane(new THREE.Vector3(sg, 0, 0), -sg * at)), planes: cuts.map(() => new THREE.Plane()), mats: [] };
+      const c2 = cuts[1] || [0, 0];
+      return { pivot, hold, local: [], planes: [], mats: [], bend: { value: 0 }, cuts: { value: new THREE.Vector4(cuts[0][0], cuts[0][1], c2[0], c2[1]) } };
     };
     const F = part([[1, hi]]), B = part([[-1, lo]]);   // F: the front cover and the pages before; B: the rest
     const M = leafing ? part([[1, lo], [-1, hi]]) : null;   // the pages being turned over
     const parts = M ? [F, M, B] : [F, B];
-    const cut = (mat, h) => { const c = mat.clone(); c.clippingPlanes = h.planes; c.clipShadows = true; h.mats.push(c); return c; };
+    let place = null;   // the mesh being cut: its place in the book
+    const cut = (mat, h) => { const c = bendMaterial(mat.clone(), h, place, b.width); h.mats.push(c); return c; };
     const cutAll = (mat, h) => (Array.isArray(mat) ? mat.map((x) => cut(x, h)) : cut(mat, h));
+    // Shadows are cast by the same bent, cut shape.
+    const shade = (mesh, h) => {
+      const dm = bendMaterial(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }), h, place, b.width);
+      h.mats.push(dm);
+      mesh.customDepthMaterial = dm;
+    };
     const moved = [], twins = [];
     for (const o of m.children.slice()) {
       if (o === u.card || o === u.foot) continue;
-      if (o.userData.flag) { (o.position.x > hi ? F : o.position.x > lo && M ? M : B).hold.add(o); moved.push(o); continue; }
+      if (o.userData.flag) { o.userData.x0 = o.position.x; (o.position.x > hi ? F : o.position.x > lo && M ? M : B).hold.add(o); moved.push(o); continue; }
       if (!o.isMesh) continue;
+      o.updateMatrix();
+      place = o.matrix;
+      const fine = sliced(o.geometry, o.matrix, b.width);
       for (const h of parts) {
         if (h === B) continue;
-        const twin = new THREE.Mesh(o.geometry, cutAll(o.material, h));
+        const twin = new THREE.Mesh(fine, cutAll(o.material, h));
+        shade(twin, h);
         twin.position.copy(o.position); twin.quaternion.copy(o.quaternion); twin.scale.copy(o.scale);
         twin.castShadow = o.castShadow; twin.receiveShadow = o.receiveShadow;
         h.hold.add(twin);
         twins.push(twin);
       }
       o.userData.whole = o.material;
+      o.userData.wholeGeo = o.geometry;
       o.material = cutAll(o.material, B);
+      o.geometry = fine;
+      shade(o, B);
       B.hold.add(o);
       moved.push(o);
     }
@@ -2021,7 +2126,7 @@ function main(stage, data, assets, solo = false) {
     let markTop = 0.5;
     const sheet = (h, x, left) => {
       // Each page runs a little PAST the gutter (there it lies behind the other page), so the two meet with no gap.
-      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(b.width - 0.01 + GUTTER_LAP, b.height - 0.02),
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(b.width - 0.01 + GUTTER_LAP, b.height - 0.02, 24, 1),
         new THREE.MeshStandardMaterial({ map: tex(spreadPage(b, numberAt(x, left), left, left ? null : markAt(x))), roughness: 0.92, envMapIntensity: 0.3 }));
       if (!left && x === split && mesh.material.map.image.markTop != null) markTop = mesh.material.map.image.markTop;
       // Paper facing the reader is bright: lit by the scene alone the page came out tan and the print hard to read.
@@ -2030,6 +2135,8 @@ function main(stage, data, assets, solo = false) {
       mesh.rotation.y = left ? -Math.PI / 2 : Math.PI / 2;
       mesh.position.set(x + (left ? 0.003 : -0.003), 0, (0.01 + GUTTER_LAP) / 2);
       mesh.receiveShadow = true;
+      mesh.updateMatrix();
+      bendMaterial(mesh.material, { bend: h.bend, cuts: { value: new THREE.Vector4() } }, mesh.matrix, b.width);
       h.hold.add(mesh);
       sheets.push(mesh);
     };
@@ -2069,6 +2176,14 @@ function main(stage, data, assets, solo = false) {
     s.F.pivot.rotation.y = aF;
     s.B.pivot.rotation.y = aB;
     if (s.M) s.M.pivot.rotation.y = s.leaf.deeper ? aB + (aF - aB) * q : aF + (aB - aF) * q;
+    // The bend (#63): each half's page swells towards the reader; pages being turned go flat on the way over.
+    const crest = BEND * b.width * Math.min(1, e);
+    s.F.bend.value = -crest;
+    s.B.bend.value = crest;
+    if (s.M) s.M.bend.value = crest * (s.leaf.deeper ? 1 - 2 * q : 2 * q - 1);
+    for (const h of s.parts) for (const o of h.hold.children) {
+      if (o.userData.flag) o.position.x = o.userData.x0 + h.bend.value * bendShape((b.width / 2 - o.position.z) / b.width);   // the tabs go with their page
+    }
     if (s.fill) s.fill.visible = !s.leaf && e > 0.985;   // only once the halves have closed round it
   }
   // Shut for good: the body is whole again and the halves are gone.
@@ -2076,7 +2191,8 @@ function main(stage, data, assets, solo = false) {
     const u = m.userData, s = u.spread;
     if (!s) return;
     for (const o of s.moved) {
-      if (o.userData.whole) { o.material = o.userData.whole; o.userData.whole = null; }
+      if (o.userData.whole) { o.material = o.userData.whole; o.userData.whole = null; o.geometry = o.userData.wholeGeo; o.userData.wholeGeo = null; o.customDepthMaterial = undefined; }
+      if (o.userData.flag && o.userData.x0 != null) { o.position.x = o.userData.x0; o.userData.x0 = null; }
       m.add(o);
     }
     for (const h of s.parts) { for (const mat of h.mats) mat.dispose(); m.remove(h.pivot); }
@@ -2107,7 +2223,7 @@ function main(stage, data, assets, solo = false) {
       if (m !== opened) return;   // put back in the meantime
       const u = m.userData, b = data[u.index];
       const lim = Math.max(0, b.thickness / 2 - 0.04);
-      const split = Math.max(-lim, Math.min(lim, flag.tab.position.x + 0.012));   // just in front of the tab's page
+      const split = Math.max(-lim, Math.min(lim, (flag.tab.userData.x0 != null ? flag.tab.userData.x0 : flag.tab.position.x) + 0.012));   // just in front of the tab's page
       const mark = marks[flag.k] || null;
       settle(m);
       if (u.spread && (Math.abs(u.spread.split - split) > 1e-4 || u.spread.mark !== mark)) {
