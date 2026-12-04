@@ -993,6 +993,106 @@ function pageCanvas() {
   return c;
 }
 
+// A page of the book lying open (#58): lines of SCRAMBLED text, never the author's words (the same rule as
+// the unannotated highlights on a book's page). Seeded by the book and the page, so a page always looks the same.
+const PAGE_PPI = 120;
+// `mark`: the highlight this page carries ({ t, plain, n }): its words are set into the scrambled text at
+// some place of the page's own, in full only where the site may show them (the data decides, not this
+// script), and marked as Alexis marks a book, in pencil: one line is underlined, more get a line down the
+// left of the text from the first line to the last.
+function spreadPage(b, number, left, mark = null) {
+  const w = Math.round(b.width * PAGE_PPI), h = Math.round(b.height * PAGE_PPI);
+  const c = canvasOf(w, h), x = c.getContext('2d'), rnd = seeded(b.id + ':page:' + number + (left ? 'l' : 'r'));
+  const tint = ['#fffef8', '#fcf7e8', '#f7efda', '#f1e6cb'][Math.round(wearOf(b) < WEAR_FROM ? 0 : wearOf(b) * 3)];
+  x.fillStyle = tint;
+  x.fillRect(0, 0, w, h);
+  // The gutter: the page curves down into the spine, so it darkens there.
+  const g = x.createLinearGradient(left ? w : 0, 0, left ? w * 0.72 : w * 0.28, 0);
+  g.addColorStop(0, 'rgba(60,45,25,0.42)'); g.addColorStop(0.25, 'rgba(60,45,25,0.12)'); g.addColorStop(1, 'rgba(60,45,25,0)');
+  x.fillStyle = g;
+  x.fillRect(0, 0, w, h);
+  const word = () => {
+    let n = 2 + Math.floor(rnd() * 7), out = '';
+    while (n--) out += 'etaoinshrdlucmfwypvbgk'[Math.floor(rnd() * rnd() * 22)];
+    return out;
+  };
+  const fs = Math.max(11, Math.round(Math.min(b.width * 0.027, b.height * 0.019) * PAGE_PPI)), lh = Math.round(fs * 1.5);
+  const inner = Math.round(0.7 * PAGE_PPI), outer = Math.round(0.5 * PAGE_PPI), top = Math.round(0.75 * PAGE_PPI), bottom = Math.round(0.7 * PAGE_PPI);
+  const x0 = left ? outer : inner, x1 = w - (left ? inner : outer);
+  x.fillStyle = '#2b2620';
+  x.textBaseline = 'alphabetic';
+  // Running head and page number.
+  x.font = `italic ${Math.round(fs * 0.82)}px Georgia, "Times New Roman", serif`;
+  x.textAlign = left ? 'left' : 'right';
+  if (number !== '') x.fillText(String(number), left ? x0 : x1, top - lh);
+  x.textAlign = 'center';
+  x.fillText(word() + ' ' + word(), (x0 + x1) / 2, top - lh);
+  // Justified paragraphs, the highlight's words among them.
+  x.font = `${fs}px Georgia, "Times New Roman", serif`;
+  x.textAlign = 'left';
+  const space = x.measureText(' ').width;
+  const lines = Math.max(1, Math.floor((h - bottom - top) / lh));
+  const own = mark && mark.t ? String(mark.t).split(/\s+/).filter(Boolean) : [];
+  const need = own.length ? Math.ceil(x.measureText(own.join(' ')).width / (x1 - x0)) + 1 : 0;
+  const first = own.length ? Math.floor(rnd() * Math.max(1, lines - need)) : -1;   // the line the highlight begins on
+  const lead = 1 + Math.floor(rnd() * 4);   // words of that line before it begins
+  let next = 0, indent = rnd() < 0.5;
+  const marked = [];   // the stretch of each line that is highlight: { y, from, to }
+  for (let line = 0; line < lines; line++) {
+    const y = top + (line + 1) * lh, start = x0 + (indent ? fs * 1.4 : 0), room = x1 - start;
+    const words = [];
+    let used = 0, last = false;
+    for (;;) {
+      const mine = line >= first && first >= 0 && next < own.length && (line > first || words.length >= lead);
+      const wd = mine ? own[next] : word() + (rnd() < 0.08 ? ',' : rnd() < 0.07 ? '.' : '');
+      const ww = x.measureText(wd).width;
+      if (words.length && used + space + ww > room) break;
+      used += ww + (words.length ? space : 0);
+      words.push([wd, ww, mine]);
+      if (mine) next++;
+      // A paragraph ends now and then, never inside the highlight.
+      if (!mine && !(next > 0 && next < own.length) && used > room * 0.3 && rnd() < 0.016) { last = true; break; }
+    }
+    const gap = last || words.length < 2 ? space : space + (room - used) / (words.length - 1);
+    let cx = start, from = null, to = null;
+    for (const [wd, ww, mine] of words) {
+      x.fillText(wd, cx, y);
+      if (mine) { if (from === null) from = cx; to = cx + ww; }
+      cx += ww + gap;
+    }
+    if (from !== null) marked.push({ y, from, to });
+    indent = last;
+  }
+  // The pencil (2HB): soft grey, not quite straight, a little uneven in weight.
+  const pencil = (ax, ay, bx, by) => {
+    const len = Math.hypot(bx - ax, by - ay), steps = Math.max(2, Math.round(len / (fs * 1.2)));
+    const nx = -(by - ay) / len, ny = (bx - ax) / len, bow = (rnd() - 0.5) * fs * 0.22;
+    for (const [alpha, width] of [[0.55, fs * 0.17], [0.5, fs * 0.09]]) {
+      x.strokeStyle = `rgba(72,72,76,${alpha})`;
+      x.lineWidth = width;
+      x.lineCap = 'round';
+      x.lineJoin = 'round';
+      x.beginPath();
+      for (let k = 0; k <= steps; k++) {
+        const q = k / steps, off = Math.sin(q * Math.PI) * bow + (rnd() - 0.5) * fs * 0.07;
+        const px = ax + (bx - ax) * q + nx * off, py = ay + (by - ay) * q + ny * off;
+        if (k) x.lineTo(px, py); else x.moveTo(px, py);
+      }
+      x.stroke();
+    }
+  };
+  if (marked.length) c.markTop = (marked[0].y - fs * 0.95) / h;   // where the highlight begins, down the page: its note stands level with it
+  // Every line of the highlight is underlined, each stroke drawn on its own (Alexis, trying it on several
+  // lines too). MARGIN_LINE brings back the line down the left of the text for highlights of several lines.
+  const MARGIN_LINE = false;
+  for (const m of marked) pencil(m.from - fs * 0.1, m.y + fs * (0.24 + rnd() * 0.05), m.to + fs * 0.15, m.y + fs * (0.24 + rnd() * 0.05));
+  if (MARGIN_LINE && marked.length > 1) {
+    const mx = x0 - fs * 0.85;
+    pencil(mx, marked[0].y - fs * 0.85, mx + (rnd() - 0.5) * fs * 0.3, marked[marked.length - 1].y + fs * 0.3);
+  }
+  return c;
+}
+
 function tex(canvas, srgb = true) {
   const t = new THREE.CanvasTexture(canvas);
   if (srgb) t.colorSpace = THREE.SRGBColorSpace;
@@ -1005,7 +1105,12 @@ const SHELF_H = 11.5;     // floor board top to the bay's open top, inches
 const FLOOR_T = 1.6;      // the bottom board, thicker than a plank, inches
 const TOP_DOWN = 0.2;     // a slight top-down view, as a fraction of the camera's distance, so the page edges show
 
-function main(stage, data, assets) {
+// `solo` (#57): a book's own page shows that ONE book, held as a book taken off the shelf is (same body,
+// cover, tabs, wear; a drag turns it, a pinch on it zooms it), with no board, no card, and no putting back.
+function main(stage, data, assets, solo = false) {
+  const BELOW = solo ? 0 : BELOW_PX;
+  const soloH = stage.clientHeight || 420;   // the stage's height is set by the page (CSS)
+  const SPPI = solo ? soloH / (SHELF_H + FLOOR_T) : SCREEN_PPI;   // screen pixels per inch of shelf
   const probe = document.createElement('canvas');
   if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) return;
 
@@ -1026,6 +1131,7 @@ function main(stage, data, assets) {
   // No tone mapping: ACES desaturated every cover, so spines read darker and greyer than the book.
   renderer.toneMapping = THREE.NoToneMapping;
   renderer.shadowMap.enabled = true;
+  renderer.localClippingEnabled = true;   // a book lying open is its own body drawn in two halves (#58)
   renderer.shadowMap.type = THREE.PCFShadowMap;   // with shadow.radius below: soft edges
   view.appendChild(renderer.domElement);
 
@@ -1213,6 +1319,7 @@ function main(stage, data, assets) {
     const tabs = b.highlights || 0;   // exactly one tab per highlight
     const rnd = seeded(b.id);
     const tabColors = [0xf4d35e, 0xe76f8a, 0x7fb3d5, 0x9bc53d, 0xf29e4c];
+    const noted = new Set(b.noted || []);   // tabs on a highlight that has my note: white (Alexis)
     const flags = [];
     for (let k = 0; k < tabs; k++) {
       // Each tab differs: thickness, width and how far it sticks out all vary. They are page flags,
@@ -1227,7 +1334,11 @@ function main(stage, data, assets) {
       const geo = atSide ? new THREE.BoxGeometry(tabT, tabD, tabH).translate(0, 0, -tabH * 0.35) : new THREE.BoxGeometry(tabT, tabH, tabD).translate(0, tabH * 0.35, 0);
       const tab = new THREE.Mesh(geo,
         new THREE.MeshStandardMaterial({ color: tabColors[Math.floor(rnd() * tabColors.length)], roughness: 0.5, envMapIntensity: 0.4 }));
-      const tx = (rnd() - 0.5) * Math.max(0, b.thickness - 0.1);
+      if (noted.has(k)) tab.material.color.setHex(0xffffff);
+      // Across the page block a tab sits where its highlight is in the book (#58: `tabs`, thousandths from the
+      // front cover, which is the +x face); without that, anywhere.
+      const anywhere = rnd();
+      const tx = (b.tabs && b.tabs[k] != null ? 0.5 - b.tabs[k] / 1000 : anywhere - 0.5) * Math.max(0, b.thickness - 0.1);
       if (atSide) tab.position.set(tx, (rnd() - 0.5) * Math.max(0, b.height - tabD), -b.width / 2);
       else {
         // Not within SPINE_CLEAR of the spine: a paperback doesn't open far enough to stick a flag there.
@@ -1237,7 +1348,7 @@ function main(stage, data, assets) {
       tab.rotation.x = (rnd() - 0.5) * 0.2;
       tab.castShadow = true;
       group.add(tab);
-      const flag = { tab, atSide, owner: group, give: (0.6 + rnd() * 0.8) * (tabH / 0.55), sw: 0, a: 0, v: 0 };   // longer tabs bend further
+      const flag = { k, tab, atSide, owner: group, give: (0.6 + rnd() * 0.8) * (tabH / 0.55), sw: 0, a: 0, v: 0 };   // longer tabs bend further
       tab.userData.flag = flag;
       flags.push(flag);
     }
@@ -1310,11 +1421,11 @@ function main(stage, data, assets) {
     unit = total - gap + 2 * PAD;
     const rows = 1;
     H = rows * ROW_H;
-    const Hpx = Math.round(H * SCREEN_PPI);
-    // The canvas reaches BELOW_PX under the shelf (#44), so a book turned in the hand isn't cut off at the board.
-    renderer.setSize(W, Hpx + BELOW_PX);
-    view.style.height = Hpx + BELOW_PX + 'px';
-    track.style.width = Math.ceil(unit * SCREEN_PPI) + 'px';
+    const Hpx = Math.round(H * SPPI);
+    // The canvas reaches BELOW under the shelf (#44), so a book turned in the hand isn't cut off at the board.
+    renderer.setSize(W, Hpx + BELOW);
+    view.style.height = Hpx + BELOW + 'px';
+    track.style.width = Math.ceil(unit * SPPI) + 'px';
 
     yearMarks.forEach((m) => m.el.remove());
     yearMarks = [];
@@ -1332,14 +1443,14 @@ function main(stage, data, assets) {
     // The board reaches 2.5 in past the books' front edge, so the books sit well back from it.
     const BOARD_FRONT = 2.5;
     // Only the board's top BOARD_T is built: with the open space under the shelf its whole front edge is in view.
-    add(new THREE.BoxGeometry(unit, BOARD_T, DEPTH + BOARD_FRONT), paint, 0, FLOOR_T - BOARD_T / 2, (BOARD_FRONT - DEPTH) / 2);
+    if (!solo) add(new THREE.BoxGeometry(unit, BOARD_T, DEPTH + BOARD_FRONT), paint, 0, FLOOR_T - BOARD_T / 2, (BOARD_FRONT - DEPTH) / 2);
 
     let cursor = -unit / 2 + PAD;
     data.forEach((b, i) => {
       const m = meshes[i];
       if (i > 0 && yStarts.has(i)) cursor += YEAR_GAP;
       const x = cursor;
-      if (yStarts.has(i)) yearMarks.push({ x: x + b.thickness / 2, el: yearLabel(b.year) });
+      if (!solo && yStarts.has(i)) yearMarks.push({ x: x + b.thickness / 2, el: yearLabel(b.year) });
       const boardTop = FLOOR_T;
       m.userData.index = i;
       // A marker card stands forward of the books, so you see its letter; a book sits behind the front edge.
@@ -1356,7 +1467,7 @@ function main(stage, data, assets) {
     dist = (H / 2) / Math.tan(fov / 2);
     camera.aspect = W / Hpx;
     // The shelf is framed exactly as before; the view is only continued downwards into the open space.
-    camera.setViewOffset(W, Hpx, 0, 0, W, Hpx + BELOW_PX);
+    camera.setViewOffset(W, Hpx, 0, 0, W, Hpx + BELOW);
     // A near plane at 1 in left the depth buffer too coarse at this distance: the spine and cover edges z-fought
     // (dashed seams). Nothing is closer than about dist - 3 in, so a near plane at 40% of the distance is safe.
     camera.near = dist * 0.4;
@@ -1371,7 +1482,7 @@ function main(stage, data, assets) {
   // shadows are fine and don't shimmer.
   const SUN = new THREE.Vector3(-0.5, 0.78, 0.5).normalize();
   function lightView(cx, W) {
-    const half = W / SCREEN_PPI / 2 + 12;
+    const half = W / SPPI / 2 + 12;
     const texel = 2 * half / sun.shadow.mapSize.x;
     const x = Math.round(cx / texel) * texel;
     sun.target.position.set(x, H / 2, -DEPTH / 2);
@@ -1389,7 +1500,7 @@ function main(stage, data, assets) {
   // The view follows the horizontal scroll, from a fixed slight top-down angle.
   function updateView() {
     const W = view.clientWidth;
-    const cx = -unit / 2 + (stage.scrollLeft + W / 2) / SCREEN_PPI;
+    const cx = -unit / 2 + (stage.scrollLeft + W / 2) / SPPI;
     camera.position.set(cx, H / 2 + TOP_DOWN * dist, dist);
     camera.lookAt(cx, H / 2, -DEPTH / 2);
     lightView(cx, W);
@@ -1439,8 +1550,9 @@ function main(stage, data, assets) {
   // cy: the centre of that part, in the camera's -1…1 from bottom to top; share: its part of the height.
   const seen = { cy: 0, share: 1 };
   function measureSeen() {
+    if (solo) return;   // a book on its own page stays in the middle of its own stage
     const r = canvas.getBoundingClientRect();
-    const shelfH = r.height - BELOW_PX;   // the shelf itself: the space under it is for turning, the book isn't fitted into it
+    const shelfH = r.height - BELOW;   // the shelf itself: the space under it is for turning, the book isn't fitted into it
     if (shelfH <= 0) return;
     let top = Math.max(r.top, 0);
     const nav = document.querySelector('nav.topnav');
@@ -1479,12 +1591,14 @@ function main(stage, data, assets) {
     // beside it (bottom right, like a label) or, where the view is too narrow for that, underneath.
     // The card keeps one size on screen whatever the book's, so its text stays readable.
     const tan = 2 * Math.tan(camera.fov * Math.PI / 360);
-    const Hpx = H * SCREEN_PPI, Wpx = Hpx * camera.aspect, GAP_PX = 16;
+    const Hpx = H * SPPI, Wpx = Hpx * camera.aspect, GAP_PX = 16;
     const availPx = OPEN_FILL * seen.share * Hpx;
-    const cw = u.card ? u.card.userData.w : 3;
+    const cw = solo ? 0 : u.card ? u.card.userData.w : 3;
     const cardPx = Math.min(CARD_SCREEN, 0.9 * Wpx / cw);            // screen pixels per inch of card
     let ppi = availPx / (TAB_ROOM + b.height);                        // screen pixels per inch of book
-    const side = (b.width + SIDE_ROOM) * ppi + GAP_PX / 2 + cw * cardPx <= 0.94 * Wpx;
+    const side = solo || (b.width + SIDE_ROOM) * ppi + GAP_PX / 2 + cw * cardPx <= 0.94 * Wpx;
+    // On its own page the book keeps air round it: its side tabs stand out to the right, and it is turned in this space.
+    if (solo) ppi = Math.min(0.9 * ppi, 0.94 * Wpx / (b.width + 2 * TAB_ROOM));
     if (!side) ppi = Math.max(20, Math.min((availPx - GAP_PX - CARD_H * cardPx) / (TAB_ROOM + b.height), 0.9 * Wpx / (b.width + SIDE_ROOM)));
     // The distance that gives that scale, never nearer than the near plane allows.
     const d = Math.max(dist * 0.5, Hpx / (ppi * tan));
@@ -1496,10 +1610,16 @@ function main(stage, data, assets) {
     posePos.addScaledVector(dir.copy(UP).applyQuaternion(camera.quaternion),
       seen.cy * d * tan / 2 + (side ? -TAB_ROOM : gap + CARD_H * k - TAB_ROOM) / 2);
     // Book and card are centred as a pair.
-    if (side) posePos.addScaledVector(dir.copy(RIGHT).applyQuaternion(camera.quaternion), -(gap + cw * k) / 2);
+    if (side && !solo) posePos.addScaledVector(dir.copy(RIGHT).applyQuaternion(camera.quaternion), -(gap + cw * k) / 2);
     // A pinch enlarges the book where it is held (#55): the book itself grows by `grow`, the camera and the
     // page stay as they are. The card keeps its size on screen and its distance from the book.
-    const z = u.zoom || 1, grow = 1 + (z - 1) * Math.min(1, Math.max(0, fly));
+    // Lying open (#58), the book is twice as wide: it is held a little smaller where the view is too narrow for that.
+    const sp = u.spread ? Math.min(1, u.spread.p) : 0;
+    // My note's card stands beside the right-hand page: the book makes room for it.
+    const noteCard = u.spread && u.spread.note;
+    const notePx = noteCard ? Math.max(0, noteCard.userData.w * cardPx - NOTE_OVER * ppi) : 0;
+    const openFit = Math.min(1, Math.max(0.4, (0.94 * Wpx - notePx) / ((2 * b.width + 2 * TAB_ROOM) * ppi)));
+    const z = u.zoom || 1, grow = (1 + (z - 1) * Math.min(1, Math.max(0, fly))) * (1 + (openFit - 1) * sp);
     if (u.card) {
       const ck = k / grow, cg = gap / grow;
       u.card.scale.setScalar(ck);   // the same size under the pointer: only its frame and underline change (Alexis)
@@ -1517,13 +1637,29 @@ function main(stage, data, assets) {
     m.scale.setScalar(grow);
     // The book faces the camera, turned further by however it has been dragged round (spin).
     poseQuat.copy(camera.quaternion).multiply(u.spin).multiply(turn);
+    if (sp) poseQuat.multiply(dq.setFromAxisAngle(UP, -OPEN_TURN * sp));   // open, it lies square to the viewer
     m.position.set(base.x, base.y, base.z + Math.max(u.offset, out * (b.width + OPEN_CLEAR))).lerp(posePos, fly);
     m.quaternion.identity().slerp(poseQuat, fly);
     // On the way the book is lifted in a shallow arc and tips a little, as a hand would carry it.
     m.position.y += arc * LIFT;
     camera.getWorldDirection(dir);
     m.quaternion.premultiply(dq2.setFromAxisAngle(dir, arc * TIP));
-    if (u.card) for (const mat of u.card.material) mat.opacity = Math.min(1, fly);   // the card appears as the book turns
+    if (u.card) for (const mat of u.card.material) mat.opacity = Math.min(1, fly) * (1 - sp);   // the card appears as the book turns, and makes room for the open book
+    if (u.spread) {
+      // The gutter, not the closed book's middle, is held where the book was.
+      m.position.addScaledVector(dir.set(0, 0, 1).applyQuaternion(m.quaternion), (-b.width / 2 * grow + notePx / ppi / 2) * sp);
+      if (noteCard) {
+        const ck = k / grow, nu = noteCard.userData;
+        noteCard.scale.setScalar(ck);
+        // Its top is level with the highlight's first line; it floats NOTE_LIFT in front of the page and reaches
+        // NOTE_OVER in over the page's outer margin, towards the highlight (Alexis).
+        noteCard.position.set(u.spread.split + NOTE_LIFT, nu.top - nu.h * ck / 2, -(b.width / 2 - NOTE_OVER + nu.w * ck / 2));
+        const show = sp * (u.spread.leaf ? Math.max(0, Math.min(1, u.spread.leaf.q)) : 1);
+        for (const mat of noteCard.material.slice(0, 2)) mat.opacity = show;
+      }
+      m.updateMatrixWorld(true);
+      for (const h of u.spread.parts) h.planes.forEach((pl, k) => pl.copy(h.local[k]).applyMatrix4(h.hold.matrixWorld));
+    }
   }
 
   // The card that comes out with a book (#44): a paper card under the cover, in the book's own space, so it
@@ -1586,6 +1722,54 @@ function main(stage, data, assets) {
     const card = new THREE.Mesh(new THREE.BoxGeometry(0.03, CARD_H, wIn), [face, paper, paper, paper, paper, paper]);
     card.userData = { isCard: true, w: wIn, hot: false, paint };
     return card;
+  }
+  // My note on a highlight (#58): a card like the one that comes out with a book (same paper, same face),
+  // beside the open book's right-hand page, where that card stands while the book is shut.
+  const NOTE_LIFT = 0.4, NOTE_OVER = 0.38;   // inches: how far the note floats in front of the page, and reaches in over its outer margin
+  const NOTE_W = 2.7, NOTE_LINES = 14;   // narrow: on a book's own page the open book gives up width for it
+  function makeNote(mark) {
+    const probe = canvasOf(8, 8).getContext('2d');
+    const size = 0.17, lh = size * 1.42, pad = 0.26, label = 0.115;
+    probe.font = `italic ${size * CARD_PPI}px ${pageFont}`;
+    const lines = [];
+    for (const para of String(mark.note).split(/\n+/)) {
+      let line = '';
+      for (const wd of para.split(/\s+/).filter(Boolean)) {
+        const tryLine = line ? line + ' ' + wd : wd;
+        if (line && probe.measureText(tryLine).width > (NOTE_W - 2 * pad) * CARD_PPI) { lines.push(line); line = wd; } else line = tryLine;
+      }
+      if (line) lines.push(line);
+    }
+    if (lines.length > NOTE_LINES) { lines.length = NOTE_LINES; lines[NOTE_LINES - 1] = lines[NOTE_LINES - 1].replace(/\W*\w*$/, '') + ' …'; }
+    const hIn = pad + label * 1.2 + 0.12 + lines.length * lh + (mark.n ? 0.1 + 0.135 * 1.2 : 0) + pad;
+    const c = canvasOf(Math.round(NOTE_W * CARD_PPI), Math.round(hIn * CARD_PPI)), x = c.getContext('2d');
+    x.fillStyle = '#fffdf7';
+    x.fillRect(0, 0, c.width, c.height);
+    x.textAlign = 'left';
+    x.textBaseline = 'alphabetic';
+    let y = pad + label;
+    x.fillStyle = accent;
+    x.font = `600 ${label * CARD_PPI}px ${pageFont}`;
+    try { x.letterSpacing = `${0.012 * CARD_PPI}px`; } catch (e) { /* older browsers: no tracking */ }
+    x.fillText('MY NOTE', pad * CARD_PPI, y * CARD_PPI);
+    try { x.letterSpacing = '0px'; } catch (e) { /* as above */ }
+    y += 0.12 + label * 0.2;
+    x.fillStyle = '#1d1b17';
+    x.font = `italic ${size * CARD_PPI}px ${pageFont}`;
+    for (const line of lines) { y += lh; x.fillText(line, pad * CARD_PPI, (y - lh * 0.22) * CARD_PPI); }
+    if (mark.n) {
+      x.fillStyle = '#7a756a';
+      x.font = `${0.135 * CARD_PPI}px ${pageFont}`;
+      x.fillText((/^\d+$/.test(mark.n) ? 'Location ' : '') + mark.n, pad * CARD_PPI, (y + 0.1 + 0.135) * CARD_PPI);
+    }
+    const t = tex(c);
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    const paper = new THREE.MeshStandardMaterial({ color: 0xf6f2e6, roughness: 0.9, envMapIntensity: 0.4, transparent: true, opacity: 0 });
+    const face = new THREE.MeshStandardMaterial({ map: t, color: 0x999999, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.62, roughness: 0.9, envMapIntensity: 0.4, transparent: true, opacity: 0 });
+    const note = new THREE.Mesh(new THREE.BoxGeometry(0.03, hIn, NOTE_W), [face, paper, paper, paper, paper, paper]);
+    note.userData = { isNote: true, w: NOTE_W, h: hIn };
+    note.castShadow = true;   // it floats: its shadow falls on the page
+    return note;
   }
   function dropRelief(m) {
     const r = m.userData.relief;
@@ -1712,7 +1896,30 @@ function main(stage, data, assets) {
           if (u.open < 0) { u.open = 0; u.openV = 0; }   // home: a book doesn't go through the back of its slot
           if (Math.abs(u.openTarget - u.open) < 0.0012 && Math.abs(u.openV) < 0.015) { u.open = u.openTarget; u.openV = 0; }
         }
-        if (!u.open) { dropCard(m); dropRelief(m); u.spin.identity(); }   // back in its slot: the card is gone, the book stands straight
+        if (!u.open) { dropSpread(m); dropCard(m); dropRelief(m); u.spin.identity(); }   // back in its slot: the card is gone, the book stands straight
+        moving = true;
+      }
+      if (u.spread && (u.spread.p !== u.spread.target || u.spread.v)) {
+        const s = u.spread, ts = dt / 1000;
+        if (reduceMotion) { s.p = s.target; s.v = 0; }
+        else {
+          s.v += (SPREAD_W * SPREAD_W * (s.target - s.p) - 2 * SPREAD_Z * SPREAD_W * s.v) * ts;
+          s.p += s.v * ts;
+          if (s.p < 0) { s.p = 0; s.v = 0; }
+          if (Math.abs(s.target - s.p) < 0.0015 && Math.abs(s.v) < 0.02) { s.p = s.target; s.v = 0; }
+        }
+        turnSpread(m);
+        if (!s.p && !s.target) dropSpread(m);
+        moving = true;
+      }
+      if (u.spread && u.spread.leaf) {
+        const l = u.spread.leaf, ts = dt / 1000;
+        if (reduceMotion) l.q = 1;
+        else {
+          l.v += (LEAF_W * LEAF_W * (1 - l.q) - 2 * LEAF_W * l.v) * ts;   // no overshoot: pages don't bounce
+          l.q += l.v * ts;
+        }
+        if (l.q > 0.997) settle(m); else turnSpread(m);
         moving = true;
       }
       place(m);
@@ -1731,8 +1938,8 @@ function main(stage, data, assets) {
   // The taken-out book. While one is out, a sideways touch turns it and an up-down touch still scrolls the page.
   let opened = null, openedAt = 0;
   function setOpen(m) {
-    if (m === opened) return;
-    if (opened) opened.userData.openTarget = 0;
+    if (m === opened || (solo && opened)) return;
+    if (opened) { dropSpread(opened); opened.userData.openTarget = 0; }   // a book goes back shut
     opened = m;
     canvas.style.touchAction = m ? 'pan-y' : '';
     if (m) {
@@ -1740,7 +1947,7 @@ function main(stage, data, assets) {
       m.userData.pan = { x: 0, y: 0 };
       m.userData.openTarget = 1;
       openedAt = stage.scrollLeft;
-      if (!m.userData.card) {
+      if (!solo && !m.userData.card) {
         m.userData.card = makeCard(data[m.userData.index]);
         m.add(m.userData.card);
         m.userData.card.layers.set(m.userData.front ? 1 : 0);
@@ -1755,6 +1962,175 @@ function main(stage, data, assets) {
       }
     }
     animate();
+  }
+
+  // The book opened at a sticky tab (#58). The book's own body is drawn twice, each time cut off at the page
+  // the tab marks (clipping planes), so cover, wear, page edges and tabs are the same objects as when it is
+  // shut. The two halves hang on a hinge along the spine at that page: the front half swings round to the
+  // left, and a page of scrambled text closes each cut. (The spine itself folds in between the halves; a
+  // paperback's spine that stays whole behind the pages is not built.)
+  const SPREAD_V = 0.12;   // radians each half stays short of lying flat
+  const GUTTER_LAP = 0.03;  // inches a page runs on past the gutter
+  const LEAF_W = 6;         // how briskly pages are turned over to another tab
+  const SPREAD_W = 8.5, SPREAD_Z = 0.82;   // the opening's spring
+  // `from`: the page the book is open at now, when it is leafed over to `split` (#58): the pages between the
+  // two are a third part, which turns over from one side to the other while the hinge moves from the old
+  // page to the new one. Without `from` the book has two parts.
+  function buildSpread(m, split, from = null, mark = null, markFrom = null) {
+    const u = m.userData, b = data[u.index];
+    const leafing = from !== null && Math.abs(from - split) > 0.012;
+    const lo = leafing ? Math.min(from, split) : split, hi = leafing ? Math.max(from, split) : split;
+    const part = (cuts) => {   // cuts: [sign, at] pairs, the part keeps sign * (x - at) > 0
+      const pivot = new THREE.Group(), hold = new THREE.Group();
+      pivot.add(hold);
+      return { pivot, hold, local: cuts.map(([sg, at]) => new THREE.Plane(new THREE.Vector3(sg, 0, 0), -sg * at)), planes: cuts.map(() => new THREE.Plane()), mats: [] };
+    };
+    const F = part([[1, hi]]), B = part([[-1, lo]]);   // F: the front cover and the pages before; B: the rest
+    const M = leafing ? part([[1, lo], [-1, hi]]) : null;   // the pages being turned over
+    const parts = M ? [F, M, B] : [F, B];
+    const cut = (mat, h) => { const c = mat.clone(); c.clippingPlanes = h.planes; c.clipShadows = true; h.mats.push(c); return c; };
+    const cutAll = (mat, h) => (Array.isArray(mat) ? mat.map((x) => cut(x, h)) : cut(mat, h));
+    const moved = [], twins = [];
+    for (const o of m.children.slice()) {
+      if (o === u.card || o === u.foot) continue;
+      if (o.userData.flag) { (o.position.x > hi ? F : o.position.x > lo && M ? M : B).hold.add(o); moved.push(o); continue; }
+      if (!o.isMesh) continue;
+      for (const h of parts) {
+        if (h === B) continue;
+        const twin = new THREE.Mesh(o.geometry, cutAll(o.material, h));
+        twin.position.copy(o.position); twin.quaternion.copy(o.quaternion); twin.scale.copy(o.scale);
+        twin.castShadow = o.castShadow; twin.receiveShadow = o.receiveShadow;
+        h.hold.add(twin);
+        twins.push(twin);
+      }
+      o.userData.whole = o.material;
+      o.material = cutAll(o.material, B);
+      B.hold.add(o);
+      moved.push(o);
+    }
+    // The pages that face the reader. A tab's page is the right-hand one.
+    // The right-hand page is the tab's: it carries the highlight and its number, the Kindle location (or
+    // the page); the left-hand page is the one before. Without the highlight's data, a number by position.
+    const pageAt = (x) => Math.max(2, Math.round((b.thickness / 2 - x) / b.thickness * (b.pages || 300) / 2) * 2);
+    const markAt = (x) => (x === split ? mark : markFrom);
+    const numberAt = (x, left) => {
+      const mk = markAt(x);
+      if (!mk || mk.n == null) return pageAt(x) + (left ? 0 : 1);
+      if (!left) return mk.n;
+      return /^\d+$/.test(mk.n) && +mk.n > 1 ? String(+mk.n - 1) : '';
+    };
+    const sheets = [];
+    let markTop = 0.5;
+    const sheet = (h, x, left) => {
+      // Each page runs a little PAST the gutter (there it lies behind the other page), so the two meet with no gap.
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(b.width - 0.01 + GUTTER_LAP, b.height - 0.02),
+        new THREE.MeshStandardMaterial({ map: tex(spreadPage(b, numberAt(x, left), left, left ? null : markAt(x))), roughness: 0.92, envMapIntensity: 0.3 }));
+      if (!left && x === split && mesh.material.map.image.markTop != null) markTop = mesh.material.map.image.markTop;
+      // Paper facing the reader is bright: lit by the scene alone the page came out tan and the print hard to read.
+      mesh.material.emissive.setHex(0x4a4a4a);
+      mesh.material.emissiveMap = mesh.material.map;
+      mesh.rotation.y = left ? -Math.PI / 2 : Math.PI / 2;
+      mesh.position.set(x + (left ? 0.003 : -0.003), 0, (0.01 + GUTTER_LAP) / 2);
+      mesh.receiveShadow = true;
+      h.hold.add(mesh);
+      sheets.push(mesh);
+    };
+    sheet(F, hi, true);
+    sheet(B, lo, false);
+    if (M) { sheet(M, hi, false); sheet(M, lo, true); }
+    // Behind the gutter the two halves stand apart in a narrow wedge (they stay short of flat), and the
+    // spine's rounding and creases leave notches: a block of paper fills it, so nothing shows through
+    // between the pages from the front, the top or the bottom (Alexis).
+    const deep = Math.min(b.thickness / 2 + split, b.thickness / 2 - split, 0.6) - 0.012;
+    let fill = null;
+    if (deep > 0.01) {
+      fill = new THREE.Mesh(new THREE.BoxGeometry(deep, b.height + 0.006, 2 * (deep * Math.tan(SPREAD_V) + 0.07)),
+        new THREE.MeshStandardMaterial({ color: 0xd8ccb0, roughness: 0.95, envMapIntensity: 0.2 }));
+      fill.position.set(split - 0.008 - deep / 2, 0, b.width / 2);
+      fill.visible = false;
+      m.add(fill);
+    }
+    // My note hangs on the right-hand half, so it floats over that page however the half lies.
+    const note = mark && mark.note ? makeNote(mark) : null;
+    if (note) { note.userData.top = (0.5 - markTop) * (b.height - 0.02); B.hold.add(note); }
+    for (const h of parts) m.add(h.pivot);
+    m.traverse((o) => o.layers.set(u.front ? 1 : 0));
+    u.spread = { split, mark, note, parts, F, B, M, moved, twins, sheets, fill, p: 0, v: 0, target: 1,
+      leaf: M ? { from, q: 0, v: 0, deeper: split < from } : null };
+    turnSpread(m);
+  }
+  function turnSpread(m) {
+    const s = m.userData.spread, b = data[m.userData.index], e = Math.max(0, Math.min(1.03, s.p));
+    const aF = -(Math.PI - SPREAD_V) * e, aB = -SPREAD_V * e;   // both halves rise towards the reader from the gutter: a shallow valley
+    const q = s.leaf ? ease(Math.max(0, Math.min(1, s.leaf.q))) : 1;
+    const hx = s.leaf ? s.leaf.from + (s.split - s.leaf.from) * q : s.split;   // the hinge: along the spine, at the open page
+    for (const h of s.parts) {
+      h.pivot.position.set(hx, 0, b.width / 2);
+      h.hold.position.set(-hx, 0, -b.width / 2);
+    }
+    s.F.pivot.rotation.y = aF;
+    s.B.pivot.rotation.y = aB;
+    if (s.M) s.M.pivot.rotation.y = s.leaf.deeper ? aB + (aF - aB) * q : aF + (aB - aF) * q;
+    if (s.fill) s.fill.visible = !s.leaf && e > 0.985;   // only once the halves have closed round it
+  }
+  // Shut for good: the body is whole again and the halves are gone.
+  function dropSpread(m) {
+    const u = m.userData, s = u.spread;
+    if (!s) return;
+    for (const o of s.moved) {
+      if (o.userData.whole) { o.material = o.userData.whole; o.userData.whole = null; }
+      m.add(o);
+    }
+    for (const h of s.parts) { for (const mat of h.mats) mat.dispose(); m.remove(h.pivot); }
+    for (const sh of s.sheets) { sh.geometry.dispose(); sh.material.map.dispose(); sh.material.dispose(); }
+    if (s.fill) { m.remove(s.fill); s.fill.geometry.dispose(); s.fill.material.dispose(); }
+    if (s.note) { s.note.removeFromParent(); s.note.geometry.dispose(); s.note.material[0].map.dispose(); for (const mat of s.note.material.slice(0, 2)) mat.dispose(); }
+    u.spread = null;
+    m.traverse((o) => o.layers.set(u.front ? 1 : 0));
+  }
+  // The pages have been turned over: the book is in two parts again, open at the new page.
+  function settle(m) {
+    const s = m.userData.spread;
+    if (!s || !s.leaf) return;
+    const { split, mark, p, v, target } = s;
+    dropSpread(m);
+    buildSpread(m, split, null, mark);
+    Object.assign(m.userData.spread, { p, v, target });
+    turnSpread(m);
+  }
+  // What each tab's page prints (#58): the book's hl.json, fetched once, when a tab is first clicked.
+  function marksOf(m) {
+    const u = m.userData, b = data[u.index];
+    if (!u.marks) u.marks = fetch(b.href + 'hl.json').then((r) => (r.ok ? r.json() : [])).catch(() => []);
+    return u.marks;
+  }
+  function openAt(m, flag) {
+    marksOf(m).then((marks) => {
+      if (m !== opened) return;   // put back in the meantime
+      const u = m.userData, b = data[u.index];
+      const lim = Math.max(0, b.thickness / 2 - 0.04);
+      const split = Math.max(-lim, Math.min(lim, flag.tab.position.x + 0.012));   // just in front of the tab's page
+      const mark = marks[flag.k] || null;
+      settle(m);
+      if (u.spread && (Math.abs(u.spread.split - split) > 1e-4 || u.spread.mark !== mark)) {
+        // Open already, at another page: the pages between are turned over, as a hand would (Alexis); a book
+        // that is still opening simply opens at the new page.
+        const { p, split: from, mark: markFrom } = u.spread;
+        dropSpread(m);
+        buildSpread(m, split, p > 0.98 ? from : null, mark, markFrom);
+        u.spread.p = p;
+        turnSpread(m);
+      } else if (!u.spread) buildSpread(m, split, null, mark);
+      u.spread.target = 1;
+      animate();
+    });
+  }
+  function shut(m) {
+    if (!m || !m.userData.spread || !m.userData.spread.target) return false;
+    settle(m);
+    m.userData.spread.target = 0;
+    animate();
+    return true;
   }
 
   // Pointer: hover pulls a book half out; a click takes it out of the shelf.
@@ -1840,7 +2216,8 @@ function main(stage, data, assets) {
     hover(m, ev);
     heat(card && m === opened);
     // The taken-out book can be grabbed; its card and the books on the shelf are clicked.
-    canvas.style.cursor = !m ? '' : m === opened && !(card && m === opened) ? 'grab' : 'pointer';
+    const onTab = m === opened && under[0] && under[0].object.userData.flag && under[0].object.userData.flag.owner === opened;
+    canvas.style.cursor = !m ? '' : m === opened && !card && !onTab ? 'grab' : 'pointer';
     animate();
   });
   canvas.addEventListener('pointerleave', () => { if (!drag) { hover(null, {}); heat(false); canvas.style.cursor = ''; } });
@@ -1850,6 +2227,13 @@ function main(stage, data, assets) {
     // A click on its card opens the book's page in a new tab, so the shelf stays where it is.
     const m = pick(ev);
     if (m && m === opened && onCard) { window.open(data[m.userData.index].href, '_blank', 'noopener'); return; }
+    // A click on one of its sticky tabs opens the book there (#58); a click on the open book shuts it.
+    if (m && m === opened) {
+      const flag = under[0] && under[0].object.userData.flag;
+      if (flag && flag.owner === opened) { openAt(opened, flag); return; }
+      if (under[0] && under[0].object.userData.isNote) return;   // the note is read, not clicked
+      if (shut(opened)) return;
+    }
     setOpen(m && m !== opened ? m : null);
   });
   document.addEventListener('pointerdown', (ev) => { if (opened && !view.contains(ev.target)) setOpen(null); });
@@ -1878,7 +2262,7 @@ function main(stage, data, assets) {
   // A trackpad pinch arrives as a wheel event with ctrlKey set (Chrome, Firefox, Edge); stopping it stops
   // the browser's own zoom of the page. Taken anywhere on the page while a book is out.
   document.addEventListener('wheel', (ev) => {
-    if (!opened || !ev.ctrlKey) return;
+    if (!opened || !ev.ctrlKey || (solo && !view.contains(ev.target))) return;
     ev.preventDefault();
     const dy = Math.max(-60, Math.min(60, ev.deltaY * (ev.deltaMode === 1 ? 16 : 1)));
     zoomTo((opened.userData.zoom || 1) * Math.exp(-dy * 0.01), ev.clientX, ev.clientY);
@@ -1886,12 +2270,12 @@ function main(stage, data, assets) {
   // Safari reports the pinch as gesture events instead (trackpad on the Mac, fingers on iOS).
   let fingers = 0, pinch = null;
   document.addEventListener('gesturestart', (ev) => {
-    if (!opened) return;
+    if (!opened || (solo && !view.contains(ev.target))) return;
     ev.preventDefault();
     if (!fingers) pinch = { zoom: opened.userData.zoom || 1 };
   }, { passive: false });
   document.addEventListener('gesturechange', (ev) => {
-    if (!opened) return;
+    if (!opened || (solo && !view.contains(ev.target))) return;
     ev.preventDefault();
     if (!fingers && pinch) zoomTo(pinch.zoom * ev.scale, ev.clientX, ev.clientY);
   }, { passive: false });
@@ -1939,14 +2323,14 @@ function main(stage, data, assets) {
     const m = meshes[i];
     if (!m) return;
     setOpen(m);
-    const W = view.clientWidth, slot = (m.userData.base.x + unit / 2) * SCREEN_PPI - stage.scrollLeft;
+    const W = view.clientWidth, slot = (m.userData.base.x + unit / 2) * SPPI - stage.scrollLeft;
     if (slot < W * 0.2 || slot > W * 0.8) {
       glide(slot + stage.scrollLeft - W / 2);
     }
   }
   document.addEventListener('keydown', (ev) => {
     if (!opened || ev.metaKey || ev.ctrlKey || ev.altKey) return;
-    if (ev.key === 'Escape') setOpen(null);
+    if (ev.key === 'Escape') { if (!shut(opened)) setOpen(null); }
     else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') { ev.preventDefault(); step(ev.key === 'ArrowLeft' ? -1 : 1); }
   });
   stage.addEventListener('scroll', () => {
@@ -1961,7 +2345,11 @@ function main(stage, data, assets) {
   let raf = 0;
   const onResize = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(layout); };
   new ResizeObserver(onResize).observe(stage);
+  if (solo && meshes[0] && meshes[0].userData.isBook) { setOpen(meshes[0]); meshes[0].userData.open = 1; }   // in the hand from the first frame
   layout();
+  // A book's page opened with #tab=N in its address shows the book open at its Nth highlight (#58).
+  const want = solo && /[#&]tab=(\d+)/.exec(location.hash);
+  if (want && opened && opened.userData.flags[+want[1]]) openAt(opened, opened.userData.flags[+want[1]]);
   stage.dataset.ready = 'true';
 }
 
@@ -1972,17 +2360,20 @@ function start() {
   const data = JSON.parse(el.textContent);
   if (!data.length) return;
   measureSeries(data);
+  const solo = stage.dataset.solo !== undefined;   // a book's own page (#57)
   // The shelf is drawn once every cover is in (or after 20 s), so nothing is swapped in on screen later.
   const loading = document.createElement('div');
-  loading.className = 'shelf-loading';
-  stage.appendChild(loading);
+  if (!solo) {
+    loading.className = 'shelf-loading';
+    stage.appendChild(loading);
+  }
   preload(data, loading).then((assets) => {
     try {
-      main(stage, data, assets);
+      main(stage, data, assets, solo);
     } catch (err) {
-      // No WebGL: the list under the shelf still has every book.
+      // No WebGL: the list under the shelf still has every book (a book's page still has its cover picture).
       console.warn('bookshelf: 3D view unavailable', err);
-      stage.replaceChildren();
+      if (!solo) stage.replaceChildren();
     }
     loading.remove();
   });

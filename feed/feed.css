@@ -118,6 +118,11 @@ ul.books .t{font-size:19px;color:var(--accent);text-decoration:none;} ul.books .
 ul.books .a{font-size:16px;color:var(--ink);} ul.books .m{font-size:14px;color:var(--muted);}
 .book-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:26px;}
 .book-head img{width:110px;height:auto;flex:none;box-shadow:0 1px 4px rgba(0,0,0,.2);}
+/* A book's own page (#57): the book in 3D, drawn by shelf.js in this stage, as wide as the content, under the header; the thumbnail goes once the book is drawn. */
+.book-3d{position:relative;width:100%;height:480px;overflow:hidden;}
+.book-3d canvas{display:block;}
+.book-head:has(~ .book-3d[data-ready]) img{display:none;}
+@media (max-width:600px){.book-3d{height:400px;}}
 /* The bookshelf (#39): a 3D shelf drawn by shelf.js; the list under it is the same books as text. */
 .shelf-page{position:relative;}
 /* The shelf's height is reserved from the first paint (13.1 in at 50 px per inch plus 110 px of open space under the board, as shelf.js draws it),
