@@ -125,7 +125,7 @@ ul.books .a{font-size:16px;color:var(--ink);} ul.books .m{font-size:14px;color:v
 .over-book{background:#fffff8;box-shadow:0 0 0 .22em #fffff8;-webkit-box-decoration-break:clone;box-decoration-break:clone;}
 /* The thumbnail is hidden from the first paint where the 3D book will stand (it flashed before the book arrived); it comes back, and the stage goes, only if the 3D view fails. */
 .book-head:has(~ .book-3d:not([data-failed])) img{display:none;}
-.book-3d[data-failed]{display:none;}
+.book-3d[data-failed],.shelf-stage[data-failed]{display:none;}
 @media (max-width:600px){.book-3d{height:400px;}}
 /* The bookshelf (#39): a 3D shelf drawn by shelf.js; the list under it is the same books as text. */
 .shelf-page{position:relative;}

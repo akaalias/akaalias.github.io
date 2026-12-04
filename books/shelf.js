@@ -1113,7 +1113,7 @@ function main(stage, data, assets, solo = false) {
   const soloH = stage.clientHeight || 420;   // the stage's height is set by the page (CSS)
   const SPPI = solo ? soloH / (SHELF_H + FLOOR_T) : SCREEN_PPI;   // screen pixels per inch of shelf
   const probe = document.createElement('canvas');
-  if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) return;
+  if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) throw new Error('no WebGL');   // start() shows the page without 3D
 
   // The stage scrolls sideways; a sticky view keeps the canvas in sight while the track sets the length.
   const view = document.createElement('div');
@@ -2651,8 +2651,9 @@ function start() {
     } catch (err) {
       // No WebGL: the list under the shelf still has every book (a book's page still has its cover picture).
       console.warn('bookshelf: 3D view unavailable', err);
-      if (!solo) stage.replaceChildren();
-      else stage.dataset.failed = 'true';   // the page shows the cover picture instead
+      // data-failed (feed.css): the shelf's stage is taken away; a book's page shows its cover picture instead.
+      if (!solo) { stage.replaceChildren(); for (const y of document.querySelectorAll('.shelf-years, .shelf-canvas')) y.hidden = true; }
+      stage.dataset.failed = 'true';
     }
     loading.remove();
   });
