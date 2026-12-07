@@ -23,7 +23,7 @@ const TIP = -0.09;         // radians it tips at the middle of its way
 const OPEN_CLEAR = 1.2;   // inches of air between the shelf's spines and the book before it turns
 const OPEN_FILL = 0.95;   // the taken-out book and its tabs fill this share of what can be seen of the shelf
 const TAB_ROOM = 0.75;    // inches kept free above the book for its sticky tabs
-const VIEW_EXTRA = 400;    // screen pixels the canvas reaches above and below the stage, behind the page's content (#59)
+const VIEW_EXTRA = 400;    // screen pixels the canvas reaches above and below the stage, over the page's content (#59, #76)
 const BELOW_PX = 110;      // open space under the shelf, screen pixels: room for a book that is being turned
 const BOARD_T = 0.4;       // the visible thickness of the shelf board, inches
 const SPINE_CLEAR = 0.8;    // inches (2 cm) next to the spine that stay free of sticky tabs
@@ -1128,26 +1128,26 @@ function main(stage, data, assets, solo = false) {
 
   // An opaque canvas painted in the page's paper colour: a transparent canvas composited its antialiased
   // edges against the page and left dark, dashed fringes along the spines and covers.
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-  renderer.setClearColor(0xfffff8, 1);
+  // The canvas is see-through where nothing is drawn (#76): it lies over the page's content.
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setClearColor(0xfffff8, 0);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   // No tone mapping: ACES desaturated every cover, so spines read darker and greyer than the book.
   renderer.toneMapping = THREE.NoToneMapping;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;   // with shadow.radius below: soft edges
-  // The canvas is taller than the stage and lies BEHIND the page's content (#59): it reaches VIEW_EXTRA above
-  // and below, so a book that is zoomed or turned is not cut off at the stage's edges; the page's text is
-  // drawn over it there. It hangs on a holder of no height just before the stage.
+  // The canvas is taller than the stage and lies OVER the page's content (#76; behind it in #59): it reaches
+  // VIEW_EXTRA above and below, so a book that is zoomed or turned is not cut off at the stage's edges and
+  // stands in front of the text there. It is see-through around the book and takes no pointer events: the
+  // page's links under it work, the stage takes the pointer for the book. It hangs on a holder of no height
+  // just before the stage, under the sticky nav (z-index 20) and the year markers (5).
   const host = document.createElement('div');
   host.className = 'shelf-canvas';
-  host.style.cssText = 'position:relative;height:0;z-index:-1;';
+  host.style.cssText = 'position:relative;height:0;z-index:4;pointer-events:none;';
   renderer.domElement.style.cssText = 'display:block;position:absolute;';
   host.appendChild(renderer.domElement);
   stage.parentNode.insertBefore(host, stage);
-  // <body> paints its own paper colour over anything behind the content. <html> has the same colour, so the
-  // body's is taken off on this page and the canvas shows between the two.
-  document.body.style.background = 'transparent';
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -2368,7 +2368,7 @@ function main(stage, data, assets, solo = false) {
   ray.layers.enable(1);
   const ndc = new THREE.Vector2();
   const canvas = renderer.domElement;
-  const pad = stage;   // the canvas lies behind the page (#59): the stage, in front of it, takes the pointer
+  const pad = stage;   // the canvas takes no pointer events (#76): the stage, under it, takes the pointer
 
   let onCard = false;   // the last pick landed on a book's card
   let under = [];       // everything the last pick's ray went through, nearest first
@@ -2592,7 +2592,7 @@ function main(stage, data, assets, solo = false) {
   // What three.js cannot bring back by itself: the paper colour behind the scene (it came back black) and the
   // room the books reflect, which was drawn into a texture that went with the context.
   canvas.addEventListener('webglcontextrestored', () => {
-    renderer.setClearColor(0xfffff8, 1);
+    renderer.setClearColor(0xfffff8, 0);
     scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
     renderer.shadowMap.needsUpdate = true;
     calm = false;
@@ -2627,37 +2627,22 @@ function main(stage, data, assets, solo = false) {
     requestAnimationFrame(buildRest);
   };
   requestAnimationFrame(buildRest);
-  // Text the canvas can reach behind (#60): each run of text gets a paper-coloured background of its own
-  // (`span.over-book`, feed.css), so it stays readable with a book under it. Only the text, never its block
-  // (Alexis); text that already stands on a background of its own (the nav, the pinned shelf) is left alone.
-  const backText = () => {
-    const sr = stage.getBoundingClientRect();
-    const from = sr.top - VIEW_EXTRA, to = sr.bottom + VIEW_EXTRA;
-    const plain = (el) => {
-      for (let e = el; e && e !== document.body; e = e.parentElement) {
-        const cs = getComputedStyle(e);
-        if (cs.backgroundImage !== 'none' || !/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor)) return false;
-      }
-      return true;
-    };
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    const nodes = [];
-    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-      const el = n.parentElement;
-      if (!n.nodeValue.trim() || !el || el.closest('script, style, nav.topnav, .shelf-years, .over-book') || stage.contains(el)) continue;
-      const r = el.getBoundingClientRect();
-      if (!r.height || r.bottom < from || r.top > to) continue;
-      nodes.push(n);
-    }
-    for (const n of nodes) {
-      if (!plain(n.parentElement)) continue;
-      const span = document.createElement('span');
-      span.className = 'over-book';
-      n.parentNode.insertBefore(span, n);
-      span.appendChild(n);
-    }
+  // A link of the page that the book covers takes no click (#76): only links that can be seen work. Whether
+  // the book is drawn over the point is read from the frame itself (drawn again first: the drawing buffer is
+  // gone once a frame has been shown).
+  const covered = (cx, cy) => {
+    const r = canvas.getBoundingClientRect();
+    if (cx < r.left || cx >= r.right || cy < r.top || cy >= r.bottom) return false;
+    const was = calm; calm = false; render(); calm = was;
+    const gl = renderer.getContext(), k = canvas.width / r.width, px = new Uint8Array(4);
+    gl.readPixels(Math.floor((cx - r.left) * k), Math.floor((r.bottom - cy) * k), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    return px[3] > 127;
   };
-  backText();
+  document.addEventListener('click', (ev) => {
+    const a = ev.target.closest && ev.target.closest('a, button');
+    if (!a || stage.contains(a) || a.closest('nav.topnav, .shelf-years')) return;
+    if (covered(ev.clientX, ev.clientY)) { ev.preventDefault(); ev.stopPropagation(); }
+  }, true);
   // A book's page opened with #tab=N in its address shows the book open at its Nth highlight (#58).
   const want = solo && /[#&]tab=(\d+)/.exec(location.hash);
   // (Once it has arrived: a book that opens while it is still walking in is two things at once.)

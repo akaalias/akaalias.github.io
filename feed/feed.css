@@ -121,8 +121,6 @@ ul.books .a{font-size:16px;color:var(--ink);} ul.books .m{font-size:14px;color:v
 /* A book's own page (#57): the book in 3D, drawn by shelf.js in this stage, as wide as the content, under the header; the thumbnail goes once the book is drawn. */
 .book-3d{position:relative;width:100%;height:640px;margin-bottom:150px;overflow:hidden;}
 .book-3d canvas{display:block;}
-/* Text the 3D canvas can reach behind (#60): the text itself stands on paper, line by line; set by shelf.js. */
-.over-book{background:#fffff8;box-shadow:0 0 0 .22em #fffff8;-webkit-box-decoration-break:clone;box-decoration-break:clone;}
 /* The thumbnail is hidden from the first paint where the 3D book will stand (it flashed before the book arrived); it comes back, and the stage goes, only if the 3D view fails. */
 .book-head:has(~ .book-3d:not([data-failed])) img{display:none;}
 .book-3d[data-failed],.shelf-stage[data-failed]{display:none;}
