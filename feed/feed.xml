@@ -19,10 +19,11 @@
 &lt;div class=&quot;text note-body&quot;&gt;
 &lt;p&gt;I’ve loved reading since I was a child, and for years everything I read on Kindle ended up as a flat list of highlights. I wanted the books back. So &lt;a href=&quot;https://alexisrondeau.me/books/&quot;&gt;my bookshelf&lt;/a&gt; is now a real shelf, drawn in 3D in the browser: 201 books, 9,368 highlights, and each book is something you can pick up.&lt;/p&gt;
 &lt;p&gt;Take a book off the shelf, turn it around, and open it at one of its sticky tabs. Every tab is a highlight: the passage is underlined in pencil, the way I mark real books, with my note beside it. The more I highlighted a book, the more used it looks. And every book has a page of its own, with all its highlights below.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;bookshelf-shots/bookshelf-walkthrough.mp4&quot; alt=&quot;A walk through the bookshelf: taking Ulysses off the shelf, opening it at its sticky tabs, and its own page&quot; loading=&quot;lazy&quot;&gt;&lt;/p&gt;
+&lt;div class=&quot;clip&quot;&gt;&lt;video src=&quot;/notes/media/bookshelf-walkthrough.mp4&quot; poster=&quot;/notes/media/bookshelf-walkthrough-poster.jpg&quot; aria-label=&quot;A walk through the bookshelf: taking Ulysses off the shelf, opening it at its sticky tabs, and its own page&quot; muted loop playsinline preload=&quot;none&quot;&gt;&lt;/video&gt;&lt;/div&gt;
+
 &lt;p&gt;Only passages with my own note are printed in full. Everything else is scrambled, because those words belong to the author.&lt;/p&gt;
 &lt;p&gt;&lt;a href=&quot;https://alexisrondeau.me/books/&quot;&gt;Go to the bookshelf →&lt;/a&gt;&lt;/p&gt;
-&lt;/div&gt;
+&lt;script&gt;(function(){var v=document.querySelectorAll('.clip video');if(!('IntersectionObserver' in window)){v.forEach(function(e){e.controls=true;});return;}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p&amp;&amp;p.catch)p.catch(function(){e.target.controls=true;});}else e.target.pause();});},{threshold:0.35});v.forEach(function(e){o.observe(e);});})();&lt;/script&gt;&lt;/div&gt;
 &lt;div class=&quot;src&quot;&gt;&lt;a href=&quot;/notes/bookshelf-3d/&quot;&gt;Permalink&lt;/a&gt;&lt;/div&gt;
 &lt;/article&gt;
 </content>
