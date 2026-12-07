@@ -5,8 +5,30 @@
 <link href="https://alexisrondeau.me/feed/"/>
 <link rel="self" href="https://alexisrondeau.me/feed/feed.xml"/>
 <id>https://alexisrondeau.me/feed/</id>
-<updated>2026-12-03T23:00:00Z</updated>
+<updated>2026-12-06T23:00:00Z</updated>
 <author><name>Alexis Rondeau</name><uri>https://alexisrondeau.me/</uri></author>
+<entry>
+<title>A bookshelf you can take the books from: my Kindle highlights as a 3D shelf</title>
+<link href="https://alexisrondeau.me/notes/bookshelf-3d/"/>
+<id>https://alexisrondeau.me/notes/bookshelf-3d/</id>
+<published>2026-12-06T23:00:00Z</published>
+<updated>2026-12-06T23:00:00Z</updated>
+<content type="html">&lt;article class=&quot;item kind-note&quot; id=&quot;n-bookshelf-3d&quot;&gt;
+&lt;div class=&quot;meta&quot;&gt;&lt;span class=&quot;kind&quot;&gt;Note&lt;/span&gt;&lt;a class=&quot;when&quot; href=&quot;/notes/bookshelf-3d/&quot;&gt;&lt;time datetime=&quot;2026-12-06T23:00:00Z&quot;&gt;Monday, December 7, 2026 · 00:00&lt;/time&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;h2 class=&quot;note-title&quot;&gt;&lt;a href=&quot;/notes/bookshelf-3d/&quot;&gt;A bookshelf you can take the books from: my Kindle highlights as a 3D shelf&lt;/a&gt;&lt;/h2&gt;
+&lt;div class=&quot;text note-body clamped&quot;&gt;
+&lt;p&gt;I’ve loved reading since I was a child, and for years everything I read on Kindle ended up as a flat list of highlights. I wanted the books back. So &lt;a href=&quot;https://alexisrondeau.me/books/&quot;&gt;my bookshelf&lt;/a&gt; is now a real shelf, drawn in 3D in the browser: 201 books, 9,368 highlights, and each book is something you can pick up.&lt;/p&gt;
+&lt;p&gt;Take a book off the shelf, turn it around, and open it at one of its sticky tabs. Every tab is a highlight: the passage is underlined in pencil, the way I mark real books, with my note beside it. The more I highlighted a book, the more used it looks. And every book has a page of its own, with all its highlights below.&lt;/p&gt;
+&lt;div class=&quot;clip&quot;&gt;&lt;video src=&quot;/notes/media/bookshelf-promo.mp4&quot; poster=&quot;/notes/media/bookshelf-promo-poster.jpg&quot; aria-label=&quot;A walk through the bookshelf: taking Ulysses off the shelf, opening it at its sticky tabs, and its own page&quot; muted loop playsinline preload=&quot;none&quot;&gt;&lt;/video&gt;&lt;/div&gt;
+
+&lt;p&gt;Only passages with my own note are printed in full. Everything else is scrambled, because those words belong to the author.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://alexisrondeau.me/books/&quot;&gt;Go to the bookshelf →&lt;/a&gt;&lt;/p&gt;
+&lt;script&gt;(function(){var v=document.querySelectorAll('.clip video');if(!('IntersectionObserver' in window)){v.forEach(function(e){e.controls=true;});return;}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p&amp;&amp;p.catch)p.catch(function(){e.target.controls=true;});}else e.target.pause();});},{threshold:0.35});v.forEach(function(e){o.observe(e);});})();&lt;/script&gt;&lt;/div&gt;
+&lt;div class=&quot;more&quot;&gt;&lt;a href=&quot;/notes/bookshelf-3d/&quot;&gt;Continue reading ›&lt;/a&gt;&lt;/div&gt;
+&lt;div class=&quot;src&quot;&gt;&lt;a href=&quot;/notes/bookshelf-3d/&quot;&gt;Permalink&lt;/a&gt;&lt;/div&gt;
+&lt;/article&gt;
+</content>
+</entry>
 <entry>
 <title>Ulysses (Penguin Modern Classics)</title>
 <link href="https://alexisrondeau.me/books/ulysses-penguin-modern-classics/"/>
@@ -1290,22 +1312,6 @@ Pre-order: &lt;a href=&quot;https://t.co/SUpqBz1HK8&quot;&gt;t.co/SUpqBz1HK8&lt;
 &lt;/blockquote&gt;
 &lt;div class=&quot;text&quot;&gt;&lt;p&gt;So funny, I didn&amp;#x27;t even expect the page itself to be such a blocker&amp;#x2F;issue!&lt;p&gt;I replied to another sibling: Based on your feedback, I scrapped it all and started over with the actual, unredacted Claude Code transcript plus a personal letter.&lt;p&gt;&lt;a href=&quot;https:&amp;#x2F;&amp;#x2F;alexisrondeau.me&amp;#x2F;mosey-site&amp;#x2F;conversation&amp;#x2F;&quot; rel=&quot;nofollow&quot;&gt;https:&amp;#x2F;&amp;#x2F;alexisrondeau.me&amp;#x2F;mosey-site&amp;#x2F;conversation&amp;#x2F;&lt;/a&gt; (Feel free to skip the letter and the final cut)&lt;p&gt;How does this feel?&lt;/div&gt;
 &lt;div class=&quot;src&quot;&gt;&lt;a href=&quot;/feed/hn/49814898/&quot;&gt;Permalink&lt;/a&gt; · &lt;a href=&quot;https://news.ycombinator.com/item?id=49814898&quot;&gt;View on Hacker News ↗&lt;/a&gt;&lt;/div&gt;
-&lt;/article&gt;
-</content>
-</entry>
-<entry>
-<title>Yup! Sorry to not reply sooner. I took all y'all's feedback in and decided to replace all…</title>
-<link href="https://alexisrondeau.me/feed/hn/49814859/"/>
-<id>https://alexisrondeau.me/feed/hn/49814859/</id>
-<published>2026-09-23T12:08:57Z</published>
-<updated>2026-09-23T12:08:57Z</updated>
-<content type="html">&lt;article class=&quot;item kind-hn&quot; id=&quot;hn-49814859&quot;&gt;
-&lt;div class=&quot;meta&quot;&gt;&lt;span class=&quot;kind&quot;&gt;Hacker News comment&lt;/span&gt;&lt;a class=&quot;when&quot; href=&quot;/feed/hn/49814859/&quot;&gt;&lt;time datetime=&quot;2026-09-23T12:08:57Z&quot;&gt;Wednesday, September 23, 2026 · 14:08&lt;/time&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;blockquote class=&quot;ctx&quot;&gt;
-&lt;cite&gt;Comment on &lt;a href=&quot;https://news.ycombinator.com/item?id=49764791&quot;&gt;AI-generated posters don’t have to be horrible&lt;/a&gt;&lt;/cite&gt;
-&lt;/blockquote&gt;
-&lt;div class=&quot;text&quot;&gt;&lt;p&gt;Yup! Sorry to not reply sooner. I took all y&amp;#x27;all&amp;#x27;s feedback in and decided to replace all of it. You can now read the full, UNREDACTED conversation. Now there&amp;#x27;s zero AI-generated page-filler, just raw input&amp;#x2F;outputs.&lt;p&gt;&lt;a href=&quot;https:&amp;#x2F;&amp;#x2F;alexisrondeau.me&amp;#x2F;mosey-site&amp;#x2F;conversation&amp;#x2F;&quot; rel=&quot;nofollow&quot;&gt;https:&amp;#x2F;&amp;#x2F;alexisrondeau.me&amp;#x2F;mosey-site&amp;#x2F;conversation&amp;#x2F;&lt;/a&gt; - (You can skip the letter and the final cut since you already know all of that)&lt;p&gt;My question still remains: Slop or not?a&lt;/div&gt;
-&lt;div class=&quot;src&quot;&gt;&lt;a href=&quot;/feed/hn/49814859/&quot;&gt;Permalink&lt;/a&gt; · &lt;a href=&quot;https://news.ycombinator.com/item?id=49814859&quot;&gt;View on Hacker News ↗&lt;/a&gt;&lt;/div&gt;
 &lt;/article&gt;
 </content>
 </entry>

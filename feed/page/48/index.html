@@ -31,10 +31,98 @@
 <div class="eyebrow"><a href="/">Alexis Rondeau</a></div>
 <h1><a href="/feed/">My newsfeed</a></h1>
 <p class="lede">Everything I post, write, build and read, in the order it happened: dispatches from Twitter, posts and comments from Hacker News, videos from YouTube, my notes, my code on GitHub and the books I read on Kindle, archived here in full so they outlive the platforms.</p>
-<p class="sub">1263 dispatches since January 2012 · page 48 of 51</p>
+<p class="sub">1264 dispatches since January 2012 · page 48 of 51</p>
 </header>
 <div class="wrap">
 <section class="feed">
+<article class="item kind-note" id="n-calculating-nonces-that-result-in-zero-padded-sha256-hashes">
+<div class="meta"><span class="kind">Note</span><a class="when" href="/notes/calculating-nonces-that-result-in-zero-padded-sha256-hashes/"><time datetime="2017-05-22T22:00:00Z">Tuesday, May 23, 2017 · 00:00</time></a></div>
+<h2 class="note-title"><a href="/notes/calculating-nonces-that-result-in-zero-padded-sha256-hashes/">Calculating Nonces That Result In Zero-Padded SHA256 Hashes</a></h2>
+<div class="text note-body clamped">
+<p><a href="https://travis-ci.org/akaalias/blockchain-toy"><img src="https://travis-ci.org/akaalias/blockchain-toy.svg?branch=master" alt="Build Status" loading="lazy"></a></p>
+<p><a href="https://github.com/akaalias/blockchain-toy">Full Github Repo here</a></p>
+<p>Yesterday I watched <a href="https://github.com/anders94/blockchain-demo">Anders Brownworth’s awesome Blockchain demo</a> and got inspired to follow along in Clojure.</p>
+<p>I <em>had</em> to play around with implementing a toy (read: unoptimized!) algorithm to “mine” for nonces that, when added to the hashing input, produces n zeros at the beginning of the hash:</p>
+<p>I came up with <code>make-nonce-for-zeros-finder</code>, a function which takes the numbers of zeros you want to have at the beginning and a maximum search-depth and returns a function that will calculate the right nonce for your inputs.</p>
+<p>What I personally enjoyed about this little exercise was to express an iterative process in a simple recursive function. And to make a function-maker once I wanted to play around with different types of hashes/nonces I wanted to find.</p>
+<pre><code class="language-clojure">(with-test
+  (defn make-nonce-for-zeros-finder [z-count]
+    (fn
+      ([num data]
+       ((make-nonce-for-zeros-finder z-count) num data 0))
+      ([num data nonce]
+       (cond (= (generate-zeros-string z-count) (subs (generate-hash num data nonce) 0 z-count)) nonce
+             :else (recur num data (inc nonce))))))
+
+  (is (= ((make-nonce-for-zeros-finder 1) nil nil) 39))
+  (is (= ((make-nonce-for-zeros-finder 1) 1 nil) 25))
+  (is (= ((make-nonce-for-zeros-finder 1) 1 1) 11))
+  (is (= ((make-nonce-for-zeros-finder 1) &quot;foo&quot; &quot;bar&quot; 0) 20))
+  (is (= ((make-nonce-for-zeros-finder 2) nil nil) 286))
+  (is (= ((make-nonce-for-zeros-finder 4) nil nil) 88484))
+  (is (= ((make-nonce-for-zeros-finder 4) 1 1) 64840))
+  (is (= ((make-nonce-for-zeros-finder 4) &quot;foo&quot; &quot;bar&quot;) 42515)))
+</code></pre>
+<p>With it, I can quickly create finders for different lengths of zero paddings:</p>
+<pre><code class="language-clojure">(def find-nonce-for-one-zero-padded-hash
+  (make-nonce-for-zeros-finder 1))
+
+(def find-nonce-for-two-zeros-padded-hash
+  (make-nonce-for-zeros-finder 2))
+
+(def find-nonce-for-three-zeros-padded-hash
+  (make-nonce-for-zeros-finder 3))
+
+(def find-nonce-for-four-zeros-padded-hash
+  (make-nonce-for-zeros-finder 4))
+
+(def find-nonce-for-five-zeros-padded-hash
+  (make-nonce-for-zeros-finder 5))
+
+(def find-nonce-for-six-zeros-padded-hash
+  (make-nonce-for-zeros-finder 6))
+
+;; and so on...
+
+</code></pre>
+<p>With these guys set up, we can now calculate the nonce for hashes with 1, 2, 3, 4 and 5 zeros padded. Let’s see how that looks:</p>
+<pre><code class="language-clojure">(find-nonce-for-one-zero-padded-hash &quot;foo&quot; &quot;bar&quot;)
+;; =&gt; 20
+;; takes less than a millisecond
+
+;; we can verify that the hash has one zero at the beginning:
+(generate-hash &quot;foo&quot; &quot;bar&quot; 20)
+;; =&gt; &quot;0fdc57809f5917eba08907d2805e43ce83f4c933a090b4a2b2549923a35e43d7&quot;
+
+(find-nonce-for-two-zeros-padded-hash &quot;foo&quot; &quot;bar&quot;)
+;; =&gt; 102
+;; takes less than a millisecond
+
+;; we can verify that the hash has two zeros at the beginning:
+(generate-hash &quot;foo&quot; &quot;bar&quot; 102)
+;; =&gt; &quot;006668bba91b7e2d5b5357b56600784edb77a72ecf86dc09d515853a841485f6&quot;
+
+(find-nonce-for-three-zeros-padded-hash &quot;foo&quot; &quot;bar&quot;)
+;; =&gt; 4663
+;; takes less than a millisecond
+
+;; we can verify that the hash has three zeros at the beginning:
+(generate-hash &quot;foo&quot; &quot;bar&quot; 4663)
+;; =&gt; &quot;0005d9cd6c13fe6bf56e169fd2a7008003fc3a4c6539f8a1cf7d82975d00210e&quot;
+
+</code></pre>
+<p>And that’s really all there is to it. Once you cross 6 padded zeros, you’ll notice an increase in time it takes to compute.</p>
+<h2>How to test</h2>
+<p>I’ve been a huge fan of the <code>with-test</code> macro. Because of that, you’ll find all test-coverage in core.clj instead of a separate “_test.clj” file.</p>
+<p>To run all tests, use <code>lein test</code></p>
+<h2>Related</h2>
+<ul>
+<li><a class="wikilink" href="/notes/thinking-and-sleeping-better-with-clojure/">Thinking And Sleeping Better With Clojure</a></li>
+</ul>
+</div>
+<div class="more"><a href="/notes/calculating-nonces-that-result-in-zero-padded-sha256-hashes/">Continue reading ›</a></div>
+<div class="src"><a href="/notes/calculating-nonces-that-result-in-zero-padded-sha256-hashes/">Permalink</a></div>
+</article>
 <article class="item kind-note" id="n-the-little-schemer-in-clojure-recap-chapter-6">
 <div class="meta"><span class="kind">Note</span><a class="when" href="/notes/the-little-schemer-in-clojure-recap-chapter-6/"><time datetime="2017-05-10T22:00:00Z">Thursday, May 11, 2017 · 00:00</time></a></div>
 <h2 class="note-title"><a href="/notes/the-little-schemer-in-clojure-recap-chapter-6/">The Little Schemer in Clojure – Recap Chapter 6</a></h2>
@@ -3306,31 +3394,14 @@ your option) any later version.</p>
 </div>
 <div class="src"><a href="/code/quickread/">Permalink</a> · <a href="https://github.com/akaalias/quickread">View on GitHub ↗</a></div>
 </article>
-<article class="item kind-repo" id="g-set-stuff">
-<div class="meta"><span class="kind">Repository</span><a class="when" href="/code/set-stuff/"><time datetime="2015-10-09T01:58:04Z">Friday, October 9, 2015 · 03:58</time></a></div>
-<h2 class="note-title"><a href="/code/set-stuff/">set-stuff</a></h2>
-<p class="repo-desc">A quick throw-away utility to compare two sets of numbers from two files</p>
-<div class="stats"><span>Clojure</span></div>
-<div class="text note-body repo-readme">
-<h1>Get the intersection of the contents of two files</h1>
-<p>I quickly needed to get the intersection of the contents of two files. It took me, including lein and emacs setup, all of 5 minutes to come to a simple solution. No variables, no loops, all standard functions.</p>
-<h2>Usage</h2>
-<pre><code>user&gt; (in-ns 'set-stuff.core)
-set-stuff.core&gt; (intersection-files &quot;my-ids.txt&quot; &quot;found-ids.txt&quot;)
-
-;; =&gt; #{7756496 2997031 5379724 7857667 4182588 3375641 72489 117220 5998390 4698999}
-</code></pre>
-</div>
-<div class="src"><a href="/code/set-stuff/">Permalink</a> · <a href="https://github.com/akaalias/set-stuff">View on GitHub ↗</a></div>
-</article>
 </section>
 <nav class="pager"><a href="/feed/page/47/">‹ Newer</a><span class="n">Page 48 of 51</span><a href="/feed/page/49/">Older ›</a></nav>
 <aside class="months-nav">
 <div class="group">
-<h3><a href="/feed/archive/">Archive</a><span class="n">1,263</span></h3>
-<div class="y">2026<span class="n">404</span></div>
+<h3><a href="/feed/archive/">Archive</a><span class="n">1,264</span></h3>
+<div class="y">2026<span class="n">405</span></div>
 <ul>
-<li><a href="/feed/archive/2026/12/">December</a> <span class="n">4</span></li>
+<li><a href="/feed/archive/2026/12/">December</a> <span class="n">5</span></li>
 <li><a href="/feed/archive/2026/11/">November</a> <span class="n">14</span></li>
 <li><a href="/feed/archive/2026/10/">October</a> <span class="n">14</span></li>
 <li><a href="/feed/archive/2026/09/">September</a> <span class="n">92</span></li>
