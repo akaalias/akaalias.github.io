@@ -29,6 +29,56 @@
 </content>
 </entry>
 <entry>
+<title>Autoresearch: five autonomous research loops and what they found</title>
+<link href="https://alexisrondeau.me/autoresearch/"/>
+<id>https://alexisrondeau.me/autoresearch/</id>
+<published>2026-12-06T23:00:00Z</published>
+<updated>2026-12-06T23:00:00Z</updated>
+<content type="html">&lt;article class=&quot;item kind-note&quot; id=&quot;n-autoresearch&quot;&gt;
+&lt;div class=&quot;meta&quot;&gt;&lt;span class=&quot;kind&quot;&gt;Note&lt;/span&gt;&lt;a class=&quot;when&quot; href=&quot;/autoresearch/&quot;&gt;&lt;time datetime=&quot;2026-12-06T23:00:00Z&quot;&gt;Monday, December 7, 2026 · 00:00&lt;/time&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;h2 class=&quot;note-title&quot;&gt;&lt;a href=&quot;/autoresearch/&quot;&gt;Autoresearch: five autonomous research loops and what they found&lt;/a&gt;&lt;/h2&gt;
+&lt;div class=&quot;text note-body clamped&quot;&gt;
+&lt;p&gt;Autoresearch is research run as a loop by an AI agent: it proposes an experiment, runs it, scores the result, keeps what beats the best so far and writes down what did not, round after round, under rules I set. Since April 2026 I have run five such loops on questions outside model training (UAV navigation without GPS, a quadcopter frame, the Kryptos K4 cipher, kitchen scheduling, a phone-sized language model) and put every experiment of each on the record, including the ones that didn’t work.&lt;/p&gt;
+&lt;h2&gt;The five loops&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Loop&lt;/th&gt;&lt;th&gt;Question&lt;/th&gt;&lt;th&gt;The search&lt;/th&gt;&lt;th&gt;What it found&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;&lt;a href=&quot;https://alexisrondeau.me/ballpark/&quot;&gt;Ballpark&lt;/a&gt;, July 2026&lt;/td&gt;&lt;td&gt;Can a UAV learn a city by heart, with no GPS and no map on board?&lt;/td&gt;&lt;td&gt;109 experiments, $487&lt;/td&gt;&lt;td&gt;Yes. A 31.7 MB file of weights that works on 93.0% of camera frames; 95 of 100 flights arrive within 100 m.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;a href=&quot;https://alexisrondeau.me/airloom/&quot;&gt;Airloom&lt;/a&gt;, July 2026&lt;/td&gt;&lt;td&gt;Can a quadcopter frame be evolved for Wh/km?&lt;/td&gt;&lt;td&gt;1,061 candidate frames over 80 generations, six simulated weather scenarios&lt;/td&gt;&lt;td&gt;A 7-inch frame that flies 16% more efficiently than the stock champion.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;a href=&quot;https://alexisrondeau.me/k4/&quot;&gt;Kryptos K4&lt;/a&gt;, since October 2026&lt;/td&gt;&lt;td&gt;Can an autonomous research loop find the secret of Kryptos K4?&lt;/td&gt;&lt;td&gt;290 experiments so far&lt;/td&gt;&lt;td&gt;Not solved yet. 290 ways that don’t work, each one on the record.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;a href=&quot;https://alexisrondeau.me/llm-heuristic-scientists-workshop/approach.html&quot;&gt;The Heuristic Kitchen&lt;/a&gt;, June 2026&lt;/td&gt;&lt;td&gt;Can an agent discover a kitchen’s scheduling rule instead of me writing it?&lt;/td&gt;&lt;td&gt;125 groundrules, trained on six scenarios and checked on three it had never seen&lt;/td&gt;&lt;td&gt;A champion groundrule, scored by the total wait across every night, with the family tree of all 125 on the page.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;a href=&quot;https://alexisrondeau.me/tada/research/FMDiscovery/dashboard/report.html&quot;&gt;Tada&lt;/a&gt;, April 2026&lt;/td&gt;&lt;td&gt;Can a loop teach a phone-sized language model to ask frontier-quality questions?&lt;/td&gt;&lt;td&gt;96 experiments across eight kinds of lever&lt;/td&gt;&lt;td&gt;Apple’s 3B Foundation Model within about one rubric point of Claude Sonnet 4.6 on every quality dimension.&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2&gt;How I run a loop&lt;/h2&gt;
+&lt;p&gt;I give an AI agent a hard question, a way to measure the answer and a budget, and let it run experiments until it finds something I couldn’t have written by hand. The bedrock is the scientific method: every experiment states a hypothesis, changes something, is scored the same way as all the others, and is kept or dropped. The agent owns the loop. I supervise from outside, and I think of my part as research cybernetics: I set the levers, curate the inspiration and decide when to start a fresh run.&lt;/p&gt;
+&lt;p&gt;The levers that have earned their place:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Auto-pivoting on patience.&lt;/strong&gt; The agent may go only so many rounds without a new best. When the patience is spent it must pivot: drop the current line for a genuinely different one. It is my main guard against rabbit holes.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Runs that build on runs.&lt;/strong&gt; A search isn’t one fixed run. Each new run inherits the champion and climbs from there, while I change the model, the patience and the library around it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A hand-curated library.&lt;/strong&gt; Notes, framings, even a personality handed to the agent before it thinks. It doesn’t fix the answer; it shapes the frame the search starts from.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;My own hardware.&lt;/strong&gt; The proposing model can run locally, so a search can run unmetered, with no rate limits and no quota walls.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;What five loops taught me&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;When a loop stalls, fix the harness, not the loop.&lt;/strong&gt; Ballpark sat on a plateau for 75 experiments. What broke it was a change in constraints, not a cleverer loop.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The failures are the result.&lt;/strong&gt; K4 has no champion yet, and its record of what doesn’t work is the most useful thing it has produced. Every loop keeps its full lineage in the open: &lt;a href=&quot;https://alexisrondeau.me/ballpark/gallery/research-lineage.html&quot;&gt;Ballpark&lt;/a&gt;, &lt;a href=&quot;https://alexisrondeau.me/airloom/lineage.html&quot;&gt;Airloom&lt;/a&gt;, &lt;a href=&quot;https://alexisrondeau.me/k4/lineage&quot;&gt;K4&lt;/a&gt;, &lt;a href=&quot;https://alexisrondeau.me/llm-heuristic-scientists-workshop/research-lineage.html&quot;&gt;the Heuristic Kitchen&lt;/a&gt;, &lt;a href=&quot;https://alexisrondeau.me/tada/research/FMDiscovery/dashboard/lineage.html&quot;&gt;Tada&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A simple step can beat a clever one.&lt;/strong&gt; In Tada, after the fine-tuned adapter, the agent’s next gain came from something much simpler: generate one more option than needed, then throw away the one we can most afford to lose.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The loops evolve too.&lt;/strong&gt; The first changed one variable per experiment and its lineage is a straight line. The second could take a radical turn when progress stalled. The third bred each experiment from two parents, with mutations and immigrants. The fourth combined all three and added pivoting.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Defining the problem is the hard part.&lt;/strong&gt; We have wonderful languages for writing down solutions. I am still looking for the ones that write down problems.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Why outside model training, and why defense&lt;/h2&gt;
+&lt;p&gt;Autoresearch got its name from &lt;a href=&quot;https://github.com/karpathy/autoresearch&quot;&gt;Andrej Karpathy’s autoresearch&lt;/a&gt; of March 2026, where an agent improves the training of a small language model on its own. I use the same idea where the answer is a thing you can hold: a file of weights a UAV carries, a frame cut from five flat templates, a rule a kitchen can follow.&lt;/p&gt;
+&lt;p&gt;Two of the five loops are UAV questions, and that is where I want to take this work: defense R&amp;amp;D, where the constraints are hard, the hardware is cheap and a result has to hold outside the lab. I’m an active member of EDTH, the community behind the European Defense Tech Hackathons, and have been to four of them: Berlin twice, Winterthur and Munich. In Berlin in July 2026 my team built &lt;a href=&quot;https://alexisrondeau.me/notes/human-as-sensor/&quot;&gt;Human as Sensor&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;If you work on questions like these, &lt;a href=&quot;https://www.linkedin.com/in/alexis-rondeau-2099nyc/&quot;&gt;let’s connect on LinkedIn&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;more&quot;&gt;&lt;a href=&quot;/autoresearch/&quot;&gt;Continue reading ›&lt;/a&gt;&lt;/div&gt;
+&lt;div class=&quot;tags&quot;&gt;&lt;a href=&quot;/feed/tag/autoresearch/&quot;&gt;#autoresearch&lt;/a&gt;&lt;/div&gt;
+&lt;div class=&quot;src&quot;&gt;&lt;a href=&quot;/autoresearch/&quot;&gt;Permalink&lt;/a&gt;&lt;/div&gt;
+&lt;/article&gt;
+</content>
+</entry>
+<entry>
 <title>Ulysses (Penguin Modern Classics)</title>
 <link href="https://alexisrondeau.me/books/ulysses-penguin-modern-classics/"/>
 <id>https://alexisrondeau.me/books/ulysses-penguin-modern-classics/</id>
@@ -1295,22 +1345,6 @@ Pre-order: &lt;a href=&quot;https://t.co/SUpqBz1HK8&quot;&gt;t.co/SUpqBz1HK8&lt;
 &lt;span class=&quot;body&quot;&gt;&lt;span class=&quot;site&quot;&gt;Mosey&lt;/span&gt;&lt;span class=&quot;title&quot;&gt;The conversation · Mosey&lt;/span&gt;&lt;span class=&quot;desc&quot;&gt;The film, as it was made: what Alexis typed, and what came out.&lt;/span&gt;&lt;span class=&quot;host&quot;&gt;↗ alexisrondeau.me&lt;/span&gt;&lt;/span&gt;
 &lt;/a&gt;
 &lt;div class=&quot;src&quot;&gt;&lt;a href=&quot;/feed/t/2102734759705084006/&quot;&gt;Permalink&lt;/a&gt; · &lt;a href=&quot;https://x.com/i/status/2102734759705084006&quot;&gt;View on Twitter ↗&lt;/a&gt;&lt;/div&gt;
-&lt;/article&gt;
-</content>
-</entry>
-<entry>
-<title>So funny, I didn't even expect the page itself to be such a blocker/issue! I replied to a…</title>
-<link href="https://alexisrondeau.me/feed/hn/49814898/"/>
-<id>https://alexisrondeau.me/feed/hn/49814898/</id>
-<published>2026-09-23T12:12:09Z</published>
-<updated>2026-09-23T12:12:09Z</updated>
-<content type="html">&lt;article class=&quot;item kind-hn&quot; id=&quot;hn-49814898&quot;&gt;
-&lt;div class=&quot;meta&quot;&gt;&lt;span class=&quot;kind&quot;&gt;Hacker News comment&lt;/span&gt;&lt;a class=&quot;when&quot; href=&quot;/feed/hn/49814898/&quot;&gt;&lt;time datetime=&quot;2026-09-23T12:12:09Z&quot;&gt;Wednesday, September 23, 2026 · 14:12&lt;/time&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;blockquote class=&quot;ctx&quot;&gt;
-&lt;cite&gt;Comment on &lt;a href=&quot;https://news.ycombinator.com/item?id=49764791&quot;&gt;AI-generated posters don’t have to be horrible&lt;/a&gt;&lt;/cite&gt;
-&lt;/blockquote&gt;
-&lt;div class=&quot;text&quot;&gt;&lt;p&gt;So funny, I didn&amp;#x27;t even expect the page itself to be such a blocker&amp;#x2F;issue!&lt;p&gt;I replied to another sibling: Based on your feedback, I scrapped it all and started over with the actual, unredacted Claude Code transcript plus a personal letter.&lt;p&gt;&lt;a href=&quot;https:&amp;#x2F;&amp;#x2F;alexisrondeau.me&amp;#x2F;mosey-site&amp;#x2F;conversation&amp;#x2F;&quot; rel=&quot;nofollow&quot;&gt;https:&amp;#x2F;&amp;#x2F;alexisrondeau.me&amp;#x2F;mosey-site&amp;#x2F;conversation&amp;#x2F;&lt;/a&gt; (Feel free to skip the letter and the final cut)&lt;p&gt;How does this feel?&lt;/div&gt;
-&lt;div class=&quot;src&quot;&gt;&lt;a href=&quot;/feed/hn/49814898/&quot;&gt;Permalink&lt;/a&gt; · &lt;a href=&quot;https://news.ycombinator.com/item?id=49814898&quot;&gt;View on Hacker News ↗&lt;/a&gt;&lt;/div&gt;
 &lt;/article&gt;
 </content>
 </entry>

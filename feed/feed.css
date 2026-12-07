@@ -66,6 +66,8 @@ p.h1{font-weight:400;font-size:42px;line-height:1.12;letter-spacing:-.01em;margi
 .note-body table{border-collapse:collapse;font-size:15px;margin:0 0 14px;}
 .note-body th,.note-body td{border-bottom:1px solid var(--rule);padding:6px 10px;text-align:left;vertical-align:top;}
 .note-body th{font-weight:600;border-bottom:1px solid var(--rule);}
+/* A table on a phone (#81): four columns broke every word. Each row becomes a block, its cells one under the other. */
+@media(max-width:600px){.note-body table,.note-body tbody,.note-body tr,.note-body td{display:block;} .note-body thead{display:none;} .note-body tr{border-bottom:1px solid var(--rule);padding:10px 0;} .note-body td{border:0;padding:2px 0;font-size:16px;line-height:1.45;overflow-wrap:normal;} .note-body td:first-child{font-weight:600;}}
 .note-body a.wikilink{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--rule);}
 .note-body .wikilink.unresolved{color:var(--muted);border-bottom:1px dotted var(--rule);}
 .repo-desc{font-size:19px;font-style:italic;color:var(--muted);margin:0 0 10px;}

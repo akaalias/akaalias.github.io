@@ -31,10 +31,18 @@
 <div class="eyebrow"><a href="/">Alexis Rondeau</a></div>
 <h1><a href="/feed/">My newsfeed</a></h1>
 <p class="lede">Everything I post, write, build and read, in the order it happened: dispatches from Twitter, posts and comments from Hacker News, videos from YouTube, my notes, my code on GitHub and the books I read on Kindle, archived here in full so they outlive the platforms.</p>
-<p class="sub">1264 dispatches since January 2012 · page 18 of 51</p>
+<p class="sub">1265 dispatches since January 2012 · page 18 of 51</p>
 </header>
 <div class="wrap">
 <section class="feed">
+<article class="item kind-hn" id="hn-46216443">
+<div class="meta"><span class="kind">Hacker News comment</span><a class="when" href="/feed/hn/46216443/"><time datetime="2025-12-10T11:10:46Z">Wednesday, December 10, 2025 · 12:10</time></a></div>
+<blockquote class="ctx">
+<cite>Comment on <a href="https://news.ycombinator.com/item?id=46207505">If you're going to vibe code, why not do it in C?</a></cite>
+</blockquote>
+<div class="text"><p>Anecdote: I vibe-coded a thing in C using Claude Code + Opus 4.5 and, wow, the process and the result worked _shockingly_ well.<p>For reference, here are the two heavy-lifting workers:<p>- <a href="https:&#x2F;&#x2F;github.com&#x2F;akaalias&#x2F;bipscan&#x2F;blob&#x2F;main&#x2F;src&#x2F;c&#x2F;find_sequences_worker.c" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;akaalias&#x2F;bipscan&#x2F;blob&#x2F;main&#x2F;src&#x2F;c&#x2F;find_seq...</a><p>- <a href="https:&#x2F;&#x2F;github.com&#x2F;akaalias&#x2F;bipscan&#x2F;blob&#x2F;main&#x2F;src&#x2F;c&#x2F;check_seeds_worker_btc.c" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;akaalias&#x2F;bipscan&#x2F;blob&#x2F;main&#x2F;src&#x2F;c&#x2F;check_se...</a><p>and here&#x27;s a screenshot of the thing running:<p>- <a href="https:&#x2F;&#x2F;x.com&#x2F;SpringStreetNYC&#x2F;status&#x2F;1996951130526425449&#x2F;photo&#x2F;1" rel="nofollow">https:&#x2F;&#x2F;x.com&#x2F;SpringStreetNYC&#x2F;status&#x2F;1996951130526425449&#x2F;pho...</a><p>and here&#x27;s the full story:<p>LOL, I got 100% nerd-sniped by my friend Sönke this week and wound up building a small spaceship.<p>On Monday he&#x27;s like &quot;Hey, what if you found obscure seed phrases embedded in public texts? You&#x27;d only need to remember the name of the book and the paragraph and go from there.&quot;<p>I honestly could care less about crypto(currencies) and I&#x27;m 100% sure this is like cryptanalysis 101. But, yeah, it seemed like an interesting problem anyways.<p>First, I downloaded a few hundred books from Gutenberg, wrote a ruby script and found BIP39 word sequences with a tolerable buffer for filler-words.<p>Then, I was like, okay, gotta now check them against actual addresses. Downloaded a list of funded ETH addresses. Wrote the checker in ruby. Ran it. No hits but this was now definitely weirdly interesting.<p>Because: And what if I downloaded the whole pg19 text corpus to scan! And what if I&#x27;d add BTC addresses! And what if I checked every permutation of the seed phrase!<p>Everything got really slow once I got to processing 12G of raw text for finding sequences and then checking a few million candidates with 44.000+ variations per candidate.<p>So, let&#x27;s rewrite this into C! And since I&#x27;ve got 16 cores, let&#x27;s parallelize this puppy! And since it&#x27;s a MacBook, let&#x27;s use GCD! Optimize all the things!<p>Lol, so NOW this thing is so fucking FAST. Takes four minutes to go through the full pg19 corpus and generates 64,205,390 &quot;interesting&quot; seed phrases. The fully parallelized checker (see Terminal screenshot) processes 460 derived addresses per second.<p>I really don&#x27;t care if I get a match or not. I feel like I started with building a canoo and wound up with a spaceship is in itself just the best thing in the world.</div>
+<div class="src"><a href="/feed/hn/46216443/">Permalink</a> · <a href="https://news.ycombinator.com/item?id=46216443">View on Hacker News ↗</a></div>
+</article>
 <article class="item kind-repo" id="g-bipscan">
 <div class="meta"><span class="kind">Repository</span><a class="when" href="/code/bipscan/"><time datetime="2025-12-10T11:02:45Z">Wednesday, December 10, 2025 · 12:02</time></a></div>
 <h2 class="note-title"><a href="/code/bipscan/">bipscan</a></h2>
@@ -571,29 +579,14 @@ Case in point, here's the homoglyph version of this message:
 <div class="text"><p>I wish there was a simple way to temporarily switch &quot;following-bubbles&quot; on Twitter. I'd love to see what, say, sama or pg see when they open their feed.  Does this exist?</p></div>
 <div class="src"><a href="/feed/t/1994751883831849145/">Permalink</a> · <a href="https://x.com/i/status/1994751883831849145">View on Twitter ↗</a></div>
 </article>
-<article class="item kind-quote" id="t1994743241359724736">
-<div class="meta"><span class="kind">Quote</span><a class="when" href="/feed/t/1994743241359724736/"><time datetime="2025-11-29T12:20:23Z">Saturday, November 29, 2025 · 13:20</time></a></div>
-<div class="stats"><span><b>1</b> repost</span> · <span><b>6</b> likes</span> · <span><b>1.2K</b> views</span></div>
-<div class="text"><p>Just made myself an early Xmas present :)</p></div>
-<blockquote class="ctx">
-<cite>Quoting <a href="https://x.com/s8mb">@s8mb</a> · Nov 21, 2025</cite>
-<div class="ctx-text"><p>The first print issue of Works In Progress is landing on people's doorsteps today!</p>
-<p>Over the next week or so, our thousands of subscribers, everywhere from Alaska to Australia, should be receiving their first copy. We are trying to make the most beautiful physical magazine on the planet, and I am very excited about how we've started.</p>
-<p>This issue has pieces on inflatable space stations (which you can read online today – <a href="https://t.co/kP1F46xUtO">t.co/kP1F46xUtO</a>), the war between the Swiss and Japanese watch industries, the &quot;great downzoning&quot; in the world's cities, and on whether Ancient Greek and Roman statues were really painted as badly as museums claim (perhaps not). And much more.</p>
-<p>I hope you all enjoy it! And if you'd like to get a copy of this edition, you can subscribe here and you'll be sent this most recent copy, along with the rest of your year's subscription as it comes out: <a href="https://t.co/hfTpdnnVjF">t.co/hfTpdnnVjF</a></p></div>
-<figure class="media"><img src="/feed/media/ref-1991869118815822129-0.jpg" width="1600" height="1200" alt="Image from the post" loading="lazy"></figure>
-</blockquote>
-<figure class="media"><img src="/feed/media/1994743241359724736-0.jpg" width="720" height="1600" alt="Image from the post" loading="lazy"></figure>
-<div class="src"><a href="/feed/t/1994743241359724736/">Permalink</a> · <a href="https://x.com/i/status/1994743241359724736">View on Twitter ↗</a></div>
-</article>
 </section>
 <nav class="pager"><a href="/feed/page/17/">‹ Newer</a><span class="n">Page 18 of 51</span><a href="/feed/page/19/">Older ›</a></nav>
 <aside class="months-nav">
 <div class="group">
-<h3><a href="/feed/archive/">Archive</a><span class="n">1,264</span></h3>
-<div class="y">2026<span class="n">405</span></div>
+<h3><a href="/feed/archive/">Archive</a><span class="n">1,265</span></h3>
+<div class="y">2026<span class="n">406</span></div>
 <ul>
-<li><a href="/feed/archive/2026/12/">December</a> <span class="n">5</span></li>
+<li><a href="/feed/archive/2026/12/">December</a> <span class="n">6</span></li>
 <li><a href="/feed/archive/2026/11/">November</a> <span class="n">14</span></li>
 <li><a href="/feed/archive/2026/10/">October</a> <span class="n">14</span></li>
 <li><a href="/feed/archive/2026/09/">September</a> <span class="n">92</span></li>

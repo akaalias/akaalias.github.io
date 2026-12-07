@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>December 2026 — Alexis Rondeau</title>
-<meta name="description" content="Alexis Rondeau's dispatches from December 2026: 5 dispatches.">
+<meta name="description" content="Alexis Rondeau's dispatches from December 2026: 6 dispatches.">
 <link rel="canonical" href="https://alexisrondeau.me/feed/archive/2026/12/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alexis Rondeau">
 <meta property="og:title" content="December 2026">
-<meta property="og:description" content="Alexis Rondeau's dispatches from December 2026: 5 dispatches.">
+<meta property="og:description" content="Alexis Rondeau's dispatches from December 2026: 6 dispatches.">
 <meta property="og:url" content="https://alexisrondeau.me/feed/archive/2026/12/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@SpringStreetNYC">
@@ -29,7 +29,7 @@
 <header class="hero">
 <div class="eyebrow"><a href="/">Alexis Rondeau</a></div>
 <h1><a href="/feed/archive/">Archive</a></h1>
-<p class="sub">December 2026 · 5 dispatches</p>
+<p class="sub">December 2026 · 6 dispatches</p>
 </header>
 <div class="wrap">
 <section class="feed">
@@ -45,6 +45,48 @@
 <p><a href="https://alexisrondeau.me/books/">Go to the bookshelf →</a></p>
 <script>(function(){var v=document.querySelectorAll('.clip video');if(!('IntersectionObserver' in window)){v.forEach(function(e){e.controls=true;});return;}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p&&p.catch)p.catch(function(){e.target.controls=true;});}else e.target.pause();});},{threshold:0.35});v.forEach(function(e){o.observe(e);});})();</script></div>
 <div class="src"><a href="/notes/bookshelf-3d/">Permalink</a></div>
+</article>
+<article class="item kind-note" id="n-autoresearch">
+<div class="meta"><span class="kind">Note</span><a class="when" href="/autoresearch/"><time datetime="2026-12-06T23:00:00Z">Monday, December 7, 2026 · 00:00</time></a></div>
+<h2 class="note-title"><a href="/autoresearch/">Autoresearch: five autonomous research loops and what they found</a></h2>
+<div class="text note-body clamped">
+<p>Autoresearch is research run as a loop by an AI agent: it proposes an experiment, runs it, scores the result, keeps what beats the best so far and writes down what did not, round after round, under rules I set. Since April 2026 I have run five such loops on questions outside model training (UAV navigation without GPS, a quadcopter frame, the Kryptos K4 cipher, kitchen scheduling, a phone-sized language model) and put every experiment of each on the record, including the ones that didn’t work.</p>
+<h2>The five loops</h2>
+<table>
+<thead><tr><th>Loop</th><th>Question</th><th>The search</th><th>What it found</th></tr></thead>
+<tbody>
+<tr><td><a href="https://alexisrondeau.me/ballpark/">Ballpark</a>, July 2026</td><td>Can a UAV learn a city by heart, with no GPS and no map on board?</td><td>109 experiments, $487</td><td>Yes. A 31.7 MB file of weights that works on 93.0% of camera frames; 95 of 100 flights arrive within 100 m.</td></tr>
+<tr><td><a href="https://alexisrondeau.me/airloom/">Airloom</a>, July 2026</td><td>Can a quadcopter frame be evolved for Wh/km?</td><td>1,061 candidate frames over 80 generations, six simulated weather scenarios</td><td>A 7-inch frame that flies 16% more efficiently than the stock champion.</td></tr>
+<tr><td><a href="https://alexisrondeau.me/k4/">Kryptos K4</a>, since October 2026</td><td>Can an autonomous research loop find the secret of Kryptos K4?</td><td>290 experiments so far</td><td>Not solved yet. 290 ways that don’t work, each one on the record.</td></tr>
+<tr><td><a href="https://alexisrondeau.me/llm-heuristic-scientists-workshop/approach.html">The Heuristic Kitchen</a>, June 2026</td><td>Can an agent discover a kitchen’s scheduling rule instead of me writing it?</td><td>125 groundrules, trained on six scenarios and checked on three it had never seen</td><td>A champion groundrule, scored by the total wait across every night, with the family tree of all 125 on the page.</td></tr>
+<tr><td><a href="https://alexisrondeau.me/tada/research/FMDiscovery/dashboard/report.html">Tada</a>, April 2026</td><td>Can a loop teach a phone-sized language model to ask frontier-quality questions?</td><td>96 experiments across eight kinds of lever</td><td>Apple’s 3B Foundation Model within about one rubric point of Claude Sonnet 4.6 on every quality dimension.</td></tr>
+</tbody>
+</table>
+<h2>How I run a loop</h2>
+<p>I give an AI agent a hard question, a way to measure the answer and a budget, and let it run experiments until it finds something I couldn’t have written by hand. The bedrock is the scientific method: every experiment states a hypothesis, changes something, is scored the same way as all the others, and is kept or dropped. The agent owns the loop. I supervise from outside, and I think of my part as research cybernetics: I set the levers, curate the inspiration and decide when to start a fresh run.</p>
+<p>The levers that have earned their place:</p>
+<ul>
+<li><strong>Auto-pivoting on patience.</strong> The agent may go only so many rounds without a new best. When the patience is spent it must pivot: drop the current line for a genuinely different one. It is my main guard against rabbit holes.</li>
+<li><strong>Runs that build on runs.</strong> A search isn’t one fixed run. Each new run inherits the champion and climbs from there, while I change the model, the patience and the library around it.</li>
+<li><strong>A hand-curated library.</strong> Notes, framings, even a personality handed to the agent before it thinks. It doesn’t fix the answer; it shapes the frame the search starts from.</li>
+<li><strong>My own hardware.</strong> The proposing model can run locally, so a search can run unmetered, with no rate limits and no quota walls.</li>
+</ul>
+<h2>What five loops taught me</h2>
+<ul>
+<li><strong>When a loop stalls, fix the harness, not the loop.</strong> Ballpark sat on a plateau for 75 experiments. What broke it was a change in constraints, not a cleverer loop.</li>
+<li><strong>The failures are the result.</strong> K4 has no champion yet, and its record of what doesn’t work is the most useful thing it has produced. Every loop keeps its full lineage in the open: <a href="https://alexisrondeau.me/ballpark/gallery/research-lineage.html">Ballpark</a>, <a href="https://alexisrondeau.me/airloom/lineage.html">Airloom</a>, <a href="https://alexisrondeau.me/k4/lineage">K4</a>, <a href="https://alexisrondeau.me/llm-heuristic-scientists-workshop/research-lineage.html">the Heuristic Kitchen</a>, <a href="https://alexisrondeau.me/tada/research/FMDiscovery/dashboard/lineage.html">Tada</a>.</li>
+<li><strong>A simple step can beat a clever one.</strong> In Tada, after the fine-tuned adapter, the agent’s next gain came from something much simpler: generate one more option than needed, then throw away the one we can most afford to lose.</li>
+<li><strong>The loops evolve too.</strong> The first changed one variable per experiment and its lineage is a straight line. The second could take a radical turn when progress stalled. The third bred each experiment from two parents, with mutations and immigrants. The fourth combined all three and added pivoting.</li>
+<li><strong>Defining the problem is the hard part.</strong> We have wonderful languages for writing down solutions. I am still looking for the ones that write down problems.</li>
+</ul>
+<h2>Why outside model training, and why defense</h2>
+<p>Autoresearch got its name from <a href="https://github.com/karpathy/autoresearch">Andrej Karpathy’s autoresearch</a> of March 2026, where an agent improves the training of a small language model on its own. I use the same idea where the answer is a thing you can hold: a file of weights a UAV carries, a frame cut from five flat templates, a rule a kitchen can follow.</p>
+<p>Two of the five loops are UAV questions, and that is where I want to take this work: defense R&amp;D, where the constraints are hard, the hardware is cheap and a result has to hold outside the lab. I’m an active member of EDTH, the community behind the European Defense Tech Hackathons, and have been to four of them: Berlin twice, Winterthur and Munich. In Berlin in July 2026 my team built <a href="https://alexisrondeau.me/notes/human-as-sensor/">Human as Sensor</a>.</p>
+<p>If you work on questions like these, <a href="https://www.linkedin.com/in/alexis-rondeau-2099nyc/">let’s connect on LinkedIn</a>.</p>
+</div>
+<div class="more"><a href="/autoresearch/">Continue reading ›</a></div>
+<div class="tags"><a href="/feed/tag/autoresearch/">#autoresearch</a></div>
+<div class="src"><a href="/autoresearch/">Permalink</a></div>
 </article>
 <article class="item kind-book" id="book-B00X8ZFG9Y">
 <div class="meta"><span class="kind">Kindle</span><span>Last read December 2026</span></div>
@@ -109,10 +151,10 @@ e.g. bounds for matrix multiplication, integer multiplication, finite Fourier tr
 <nav class="pager"><span></span><a class="n" href="/feed/archive/">All months</a><a href="/feed/archive/2026/11/">November 2026 ›</a></nav>
 <aside class="months-nav">
 <div class="group">
-<h3><a href="/feed/archive/">Archive</a><span class="n">1,264</span></h3>
-<div class="y">2026<span class="n">405</span></div>
+<h3><a href="/feed/archive/">Archive</a><span class="n">1,265</span></h3>
+<div class="y">2026<span class="n">406</span></div>
 <ul>
-<li class="here"><a href="/feed/archive/2026/12/">December</a> <span class="n">5</span></li>
+<li class="here"><a href="/feed/archive/2026/12/">December</a> <span class="n">6</span></li>
 <li><a href="/feed/archive/2026/11/">November</a> <span class="n">14</span></li>
 <li><a href="/feed/archive/2026/10/">October</a> <span class="n">14</span></li>
 <li><a href="/feed/archive/2026/09/">September</a> <span class="n">92</span></li>

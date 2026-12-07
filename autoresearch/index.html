@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoresearch in practice: five autonomous research loops — Alexis Rondeau</title>
+<meta name="description" content="Autoresearch is research run as a loop by an AI agent. Five loops I ran outside model training, from UAV navigation without GPS to Kryptos K4.">
+<link rel="canonical" href="https://alexisrondeau.me/autoresearch/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Alexis Rondeau">
+<meta property="og:title" content="Autoresearch in practice: five autonomous research loops">
+<meta property="og:description" content="Autoresearch is research run as a loop by an AI agent. Five loops I ran outside model training, from UAV navigation without GPS to Kryptos K4.">
+<meta property="og:url" content="https://alexisrondeau.me/autoresearch/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@SpringStreetNYC">
+<meta name="twitter:creator" content="@SpringStreetNYC">
+<meta property="og:image" content="https://alexisrondeau.me/notes/media/alexis-rondeau.jpg">
+<meta property="og:image:alt" content="Alexis Rondeau">
+<meta name="twitter:image" content="https://alexisrondeau.me/notes/media/alexis-rondeau.jpg">
+<link rel="alternate" type="application/atom+xml" title="Alexis Rondeau — Newsfeed" href="https://alexisrondeau.me/feed/feed.xml">
+<link rel="stylesheet" href="/tufte.css">
+<link rel="stylesheet" href="/feed/feed.css">
+<meta property="article:published_time" content="2026-12-06T23:00:00Z">
+<meta property="article:modified_time" content="2026-12-07T13:09:39Z">
+<meta property="article:author" content="Alexis Rondeau">
+<meta property="article:tag" content="autoresearch">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@id":"https://alexisrondeau.me/#person","@type":"Person","name":"Alexis Rondeau","sameAs":["https://x.com/SpringStreetNYC","https://github.com/akaalias","https://www.linkedin.com/in/alexis-rondeau-2099nyc/","https://www.youtube.com/@axsrondeau"],"url":"https://alexisrondeau.me/"},"dateModified":"2026-12-07T13:09:39Z","datePublished":"2026-12-06T23:00:00Z","description":"Autoresearch is research run as a loop by an AI agent. Five loops I ran outside model training, from UAV navigation without GPS to Kryptos K4.","headline":"Autoresearch: five autonomous research loops and what they found","keywords":"autoresearch","mainEntityOfPage":"https://alexisrondeau.me/autoresearch/","url":"https://alexisrondeau.me/autoresearch/"}</script>
+
+</head>
+<body>
+<nav class="topnav"><a href="/">Home</a><a href="/about/">About</a><a href="/feed/">Newsfeed</a><a href="/books/">Bookshelf</a><a href="/bookmarks/">Bookmarks</a><a rel="me" class="cta" href="https://www.linkedin.com/in/alexis-rondeau-2099nyc/">Let's connect on LinkedIn!</a></nav>
+<header class="hero">
+<div class="eyebrow"><a href="/">Alexis Rondeau</a></div>
+<p class="h1"><a href="/feed/">Newsfeed</a></p>
+<p class="sub">Note · Monday, December 7, 2026 · 00:00</p>
+</header>
+<div class="wrap">
+<section class="feed single">
+<article class="item kind-note" id="n-autoresearch">
+<div class="meta"><span class="kind">Note</span><a class="when" href="/autoresearch/"><time datetime="2026-12-06T23:00:00Z">Monday, December 7, 2026 · 00:00</time></a></div>
+<h1 class="note-title"><a href="/autoresearch/">Autoresearch: five autonomous research loops and what they found</a></h1>
+<div class="text note-body">
+<p>Autoresearch is research run as a loop by an AI agent: it proposes an experiment, runs it, scores the result, keeps what beats the best so far and writes down what did not, round after round, under rules I set. Since April 2026 I have run five such loops on questions outside model training (UAV navigation without GPS, a quadcopter frame, the Kryptos K4 cipher, kitchen scheduling, a phone-sized language model) and put every experiment of each on the record, including the ones that didn’t work.</p>
+<h2>The five loops</h2>
+<table>
+<thead><tr><th>Loop</th><th>Question</th><th>The search</th><th>What it found</th></tr></thead>
+<tbody>
+<tr><td><a href="https://alexisrondeau.me/ballpark/">Ballpark</a>, July 2026</td><td>Can a UAV learn a city by heart, with no GPS and no map on board?</td><td>109 experiments, $487</td><td>Yes. A 31.7 MB file of weights that works on 93.0% of camera frames; 95 of 100 flights arrive within 100 m.</td></tr>
+<tr><td><a href="https://alexisrondeau.me/airloom/">Airloom</a>, July 2026</td><td>Can a quadcopter frame be evolved for Wh/km?</td><td>1,061 candidate frames over 80 generations, six simulated weather scenarios</td><td>A 7-inch frame that flies 16% more efficiently than the stock champion.</td></tr>
+<tr><td><a href="https://alexisrondeau.me/k4/">Kryptos K4</a>, since October 2026</td><td>Can an autonomous research loop find the secret of Kryptos K4?</td><td>290 experiments so far</td><td>Not solved yet. 290 ways that don’t work, each one on the record.</td></tr>
+<tr><td><a href="https://alexisrondeau.me/llm-heuristic-scientists-workshop/approach.html">The Heuristic Kitchen</a>, June 2026</td><td>Can an agent discover a kitchen’s scheduling rule instead of me writing it?</td><td>125 groundrules, trained on six scenarios and checked on three it had never seen</td><td>A champion groundrule, scored by the total wait across every night, with the family tree of all 125 on the page.</td></tr>
+<tr><td><a href="https://alexisrondeau.me/tada/research/FMDiscovery/dashboard/report.html">Tada</a>, April 2026</td><td>Can a loop teach a phone-sized language model to ask frontier-quality questions?</td><td>96 experiments across eight kinds of lever</td><td>Apple’s 3B Foundation Model within about one rubric point of Claude Sonnet 4.6 on every quality dimension.</td></tr>
+</tbody>
+</table>
+<h2>How I run a loop</h2>
+<p>I give an AI agent a hard question, a way to measure the answer and a budget, and let it run experiments until it finds something I couldn’t have written by hand. The bedrock is the scientific method: every experiment states a hypothesis, changes something, is scored the same way as all the others, and is kept or dropped. The agent owns the loop. I supervise from outside, and I think of my part as research cybernetics: I set the levers, curate the inspiration and decide when to start a fresh run.</p>
+<p>The levers that have earned their place:</p>
+<ul>
+<li><strong>Auto-pivoting on patience.</strong> The agent may go only so many rounds without a new best. When the patience is spent it must pivot: drop the current line for a genuinely different one. It is my main guard against rabbit holes.</li>
+<li><strong>Runs that build on runs.</strong> A search isn’t one fixed run. Each new run inherits the champion and climbs from there, while I change the model, the patience and the library around it.</li>
+<li><strong>A hand-curated library.</strong> Notes, framings, even a personality handed to the agent before it thinks. It doesn’t fix the answer; it shapes the frame the search starts from.</li>
+<li><strong>My own hardware.</strong> The proposing model can run locally, so a search can run unmetered, with no rate limits and no quota walls.</li>
+</ul>
+<h2>What five loops taught me</h2>
+<ul>
+<li><strong>When a loop stalls, fix the harness, not the loop.</strong> Ballpark sat on a plateau for 75 experiments. What broke it was a change in constraints, not a cleverer loop.</li>
+<li><strong>The failures are the result.</strong> K4 has no champion yet, and its record of what doesn’t work is the most useful thing it has produced. Every loop keeps its full lineage in the open: <a href="https://alexisrondeau.me/ballpark/gallery/research-lineage.html">Ballpark</a>, <a href="https://alexisrondeau.me/airloom/lineage.html">Airloom</a>, <a href="https://alexisrondeau.me/k4/lineage">K4</a>, <a href="https://alexisrondeau.me/llm-heuristic-scientists-workshop/research-lineage.html">the Heuristic Kitchen</a>, <a href="https://alexisrondeau.me/tada/research/FMDiscovery/dashboard/lineage.html">Tada</a>.</li>
+<li><strong>A simple step can beat a clever one.</strong> In Tada, after the fine-tuned adapter, the agent’s next gain came from something much simpler: generate one more option than needed, then throw away the one we can most afford to lose.</li>
+<li><strong>The loops evolve too.</strong> The first changed one variable per experiment and its lineage is a straight line. The second could take a radical turn when progress stalled. The third bred each experiment from two parents, with mutations and immigrants. The fourth combined all three and added pivoting.</li>
+<li><strong>Defining the problem is the hard part.</strong> We have wonderful languages for writing down solutions. I am still looking for the ones that write down problems.</li>
+</ul>
+<h2>Why outside model training, and why defense</h2>
+<p>Autoresearch got its name from <a href="https://github.com/karpathy/autoresearch">Andrej Karpathy’s autoresearch</a> of March 2026, where an agent improves the training of a small language model on its own. I use the same idea where the answer is a thing you can hold: a file of weights a UAV carries, a frame cut from five flat templates, a rule a kitchen can follow.</p>
+<p>Two of the five loops are UAV questions, and that is where I want to take this work: defense R&amp;D, where the constraints are hard, the hardware is cheap and a result has to hold outside the lab. I’m an active member of EDTH, the community behind the European Defense Tech Hackathons, and have been to four of them: Berlin twice, Winterthur and Munich. In Berlin in July 2026 my team built <a href="https://alexisrondeau.me/notes/human-as-sensor/">Human as Sensor</a>.</p>
+<p>If you work on questions like these, <a href="https://www.linkedin.com/in/alexis-rondeau-2099nyc/">let’s connect on LinkedIn</a>.</p>
+</div>
+<div class="tags"><a href="/feed/tag/autoresearch/">#autoresearch</a></div>
+<div class="src"><a href="/autoresearch/">Permalink</a></div>
+</article>
+</section>
+<nav class="pager"><a href="/feed/">‹ Back to the newsfeed</a><a href="/feed/archive/2026/12/">December 2026 ›</a></nav>
+<aside class="months-nav">
+<div class="group">
+<h3><a href="/feed/archive/">Archive</a><span class="n">1,265</span></h3>
+<div class="y">2026<span class="n">406</span></div>
+<ul>
+<li><a href="/feed/archive/2026/12/">December</a> <span class="n">6</span></li>
+<li><a href="/feed/archive/2026/11/">November</a> <span class="n">14</span></li>
+<li><a href="/feed/archive/2026/10/">October</a> <span class="n">14</span></li>
+<li><a href="/feed/archive/2026/09/">September</a> <span class="n">92</span></li>
+<li><a href="/feed/archive/2026/08/">August</a> <span class="n">47</span></li>
+<li><a href="/feed/archive/2026/07/">July</a> <span class="n">30</span></li>
+<li><a href="/feed/archive/2026/06/">June</a> <span class="n">36</span></li>
+<li><a href="/feed/archive/2026/05/">May</a> <span class="n">14</span></li>
+<li><a href="/feed/archive/2026/04/">April</a> <span class="n">33</span></li>
+<li><a href="/feed/archive/2026/03/">March</a> <span class="n">35</span></li>
+<li><a href="/feed/archive/2026/02/">February</a> <span class="n">64</span></li>
+<li><a href="/feed/archive/2026/01/">January</a> <span class="n">21</span></li>
+</ul>
+<div class="y">2025<span class="n">392</span></div>
+<ul>
+<li><a href="/feed/archive/2025/12/">December</a> <span class="n">39</span></li>
+<li><a href="/feed/archive/2025/11/">November</a> <span class="n">129</span></li>
+<li><a href="/feed/archive/2025/10/">October</a> <span class="n">19</span></li>
+<li><a href="/feed/archive/2025/09/">September</a> <span class="n">11</span></li>
+<li><a href="/feed/archive/2025/08/">August</a> <span class="n">15</span></li>
+<li><a href="/feed/archive/2025/07/">July</a> <span class="n">27</span></li>
+<li><a href="/feed/archive/2025/06/">June</a> <span class="n">4</span></li>
+<li><a href="/feed/archive/2025/05/">May</a> <span class="n">26</span></li>
+<li><a href="/feed/archive/2025/04/">April</a> <span class="n">69</span></li>
+<li><a href="/feed/archive/2025/03/">March</a> <span class="n">35</span></li>
+<li><a href="/feed/archive/2025/02/">February</a> <span class="n">13</span></li>
+<li><a href="/feed/archive/2025/01/">January</a> <span class="n">5</span></li>
+</ul>
+<div class="y">2024<span class="n">81</span></div>
+<ul>
+<li><a href="/feed/archive/2024/12/">December</a> <span class="n">9</span></li>
+<li><a href="/feed/archive/2024/11/">November</a> <span class="n">19</span></li>
+<li><a href="/feed/archive/2024/10/">October</a> <span class="n">15</span></li>
+<li><a href="/feed/archive/2024/09/">September</a> <span class="n">7</span></li>
+<li><a href="/feed/archive/2024/08/">August</a> <span class="n">5</span></li>
+<li><a href="/feed/archive/2024/07/">July</a> <span class="n">6</span></li>
+<li><a href="/feed/archive/2024/06/">June</a> <span class="n">3</span></li>
+<li><a href="/feed/archive/2024/05/">May</a> <span class="n">6</span></li>
+<li><a href="/feed/archive/2024/04/">April</a> <span class="n">3</span></li>
+<li><a href="/feed/archive/2024/03/">March</a> <span class="n">4</span></li>
+<li><a href="/feed/archive/2024/02/">February</a> <span class="n">1</span></li>
+<li><a href="/feed/archive/2024/01/">January</a> <span class="n">3</span></li>
+</ul>
+<div class="y">2023<span class="n">77</span></div>
+<ul>
+<li><a href="/feed/archive/2023/12/">December</a> <span class="n">2</span></li>
+<li><a href="/feed/archive/2023/11/">November</a> <span class="n">3</span></li>
+<li><a href="/feed/archive/2023/10/">October</a> <span class="n">6</span></li>
+<li><a href="/feed/archive/2023/09/">September</a> <span class="n">5</span></li>
+<li><a href="/feed/archive/2023/08/">August</a> <span class="n">8</span></li>
+<li><a href="/feed/archive/2023/07/">July</a> <span class="n">5</span></li>
+<li><a href="/feed/archive/2023/06/">June</a> <span class="n">7</span></li>
+<li><a href="/feed/archive/2023/05/">May</a> <span class="n">12</span></li>
+<li><a href="/feed/archive/2023/04/">April</a> <span class="n">8</span></li>
+<li><a href="/feed/archive/2023/03/">March</a> <span class="n">8</span></li>
+<li><a href="/feed/archive/2023/02/">February</a> <span class="n">3</span></li>
+<li><a href="/feed/archive/2023/01/">January</a> <span class="n">10</span></li>
+</ul>
+<div class="y">2022<span class="n">82</span></div>
+<ul>
+<li><a href="/feed/archive/2022/12/">December</a> <span class="n">2</span></li>
+<li><a href="/feed/archive/2022/11/">November</a> <span class="n">4</span></li>
+<li><a href="/feed/archive/2022/10/">October</a> <span class="n">4</span></li>
+<li><a href="/feed/archive/2022/09/">September</a> <span class="n">4</span></li>
+<li><a href="/feed/archive/2022/08/">August</a> <span class="n">9</span></li>
+<li><a href="/feed/archive/2022/07/">July</a> <span class="n">39</span></li>
+<li><a href="/feed/archive/2022/05/">May</a> <span class="n">1</span></li>
+<li><a href="/feed/archive/2022/04/">April</a> <span class="n">5</span></li>
+<li><a href="/feed/archive/2022/03/">March</a> <span class="n">5</span></li>
+<li><a href="/feed/archive/2022/02/">February</a> <span class="n">8</span></li>
+<li><a href="/feed/archive/2022/01/">January</a> <span class="n">1</span></li>
+</ul>
+<div class="y">2021<span class="n">39</span></div>
+<ul>
+<li><a href="/feed/archive/2021/12/">December</a> <span class="n">2</span></li>
+<li><a href="/feed/archive/2021/11/">November</a> <span class="n">3</span></li>
+<li><a href="/feed/archive/2021/10/">October</a> <span class="n">1</span></li>
+<li><a href="/feed/archive/2021/09/">September</a> <span class="n">3</span></li>
+<li><a href="/feed/archive/2021/08/">August</a> <span class="n">1</span></li>
+<li><a href="/feed/archive/2021/07/">July</a> <span class="n">3</span></li>
+<li><a href="/feed/archive/2021/06/">June</a> <span class="n">4</span></li>
+<li><a href="/feed/archive/2021/05/">May</a> <span class="n">5</span></li>
+<li><a href="/feed/archive/2021/04/">April</a> <span class="n">2</span></li>
+<li><a href="/feed/archive/2021/03/">March</a> <span class="n">2</span></li>
+<li><a href="/feed/archive/2021/02/">February</a> <span class="n">5</span></li>
+<li><a href="/feed/archive/2021/01/">January</a> <span class="n">8</span></li>
+</ul>
+<div class="y">2020<span class="n">23</span></div>
+<ul>
+<li><a href="/feed/archive/2020/12/">December</a> <span class="n">5</span></li>
+<li><a href="/feed/archive/2020/11/">November</a> <span class="n">3</span></li>
+<li><a href="/feed/archive/2020/10/">October</a> <span class="n">1</span></li>
+<li><a href="/feed/archive/2020/09/">September</a> <span class="n">2</span></li>
+<li><a href="/feed/archive/2020/08/">August</a> <span class="n">4</span></li>
+<li><a href="/feed/archive/2020/07/">July</a> <span class="n">1</span></li>
+<li><a href="/feed/archive/2020/06/">June</a> <span class="n">3</span></li>
+<li><a href="/feed/archive/2020/05/">May</a> <span class="n">1</span></li>
+<li><a href="/feed/archive/2020/04/">April</a> <span class="n">1</span></li>
+<li><a href="/feed/archive/2020/03/">March</a> <span class="n">2</span></li>
+</ul>
+<div class="y">2019<span class="n">23</span></div>
+<ul>
+<li><a href="/feed/archive/2019/09/">September</a> <span class="n">1</span></li>
+<li><a href="/feed/archive/2019/08/">August</a> <span class="n">10</span></li>
+<li><a href="/feed/archive/2019/07/">July</a> <span class="n">1</span></li>
+<li><a href="/feed/archive/2019/06/">June</a> <span class="n">6</span></li>
+<li><a href="/feed/archive/2019/03/">March</a> <span class="n">2</span></li>
+<li><a href="/feed/archive/2019/01/">January</a> <span class="n">3</span></li>
+</ul>
+<div class="y">2018<span class="n">47</span></div>
+<ul>
+<li><a href="/feed/archive/2018/12/">December</a> <span class="n">7</span></li>
+<li><a href="/feed/archive/2018/11/">November</a> <span class="n">15</span></li>
+<li><a href="/feed/archive/2018/10/">October</a> <span class="n">5</span></li>
+<li><a href="/feed/archive/2018/09/">September</a> <span class="n">14</span></li>
+<li><a href="/feed/archive/2018/08/">August</a> <span class="n">2</span></li>
+<li><a href="/feed/archive/2018/07/">July</a> <span class="n">1</span></li>
+<li><a href="/feed/archive/2018/05/">May</a> <span class="n">3</span></li>
+</ul>
+<div class="y">2017<span class="n">23</span></div>
+<ul>
+<li><a href="/feed/archive/2017/12/">December</a> <span class="n">1</span></li>
+<li><a href="/feed/archive/2017/11/">November</a> <span class="n">2</span></li>
+<li><a href="/feed/archive/2017/09/">September</a> <span class="n">1</span></li>
+<li><a href="/feed/archive/2017/06/">June</a> <span class="n">1</span></li>
+<li><a href="/feed/archive/2017/05/">May</a> <span class="n">9</span></li>
+<li><a href="/feed/archive/2017/04/">April</a> <span class="n">7</span></li>
+<li><a href="/feed/archive/2017/01/">January</a> <span class="n">2</span></li>
+</ul>
+<div class="y">2016<span class="n">7</span></div>
+<ul>
+<li><a href="/feed/archive/2016/11/">November</a> <span class="n">1</span></li>
+<li><a href="/feed/archive/2016/09/">September</a> <span class="n">2</span></li>
+<li><a href="/feed/archive/2016/07/">July</a> <span class="n">1</span></li>
+<li><a href="/feed/archive/2016/03/">March</a> <span class="n">1</span></li>
+<li><a href="/feed/archive/2016/02/">February</a> <span class="n">1</span></li>
+<li><a href="/feed/archive/2016/01/">January</a> <span class="n">1</span></li>
+</ul>
+<div class="y">2015<span class="n">13</span></div>
+<ul>
+<li><a href="/feed/archive/2015/10/">October</a> <span class="n">2</span></li>
+<li><a href="/feed/archive/2015/06/">June</a> <span class="n">1</span></li>
+<li><a href="/feed/archive/2015/05/">May</a> <span class="n">2</span></li>
+<li><a href="/feed/archive/2015/03/">March</a> <span class="n">2</span></li>
+<li><a href="/feed/archive/2015/02/">February</a> <span class="n">4</span></li>
+<li><a href="/feed/archive/2015/01/">January</a> <span class="n">2</span></li>
+</ul>
+<div class="y">2014<span class="n">48</span></div>
+<ul>
+<li><a href="/feed/archive/2014/12/">December</a> <span class="n">4</span></li>
+<li><a href="/feed/archive/2014/11/">November</a> <span class="n">3</span></li>
+<li><a href="/feed/archive/2014/10/">October</a> <span class="n">8</span></li>
+<li><a href="/feed/archive/2014/09/">September</a> <span class="n">3</span></li>
+<li><a href="/feed/archive/2014/08/">August</a> <span class="n">1</span></li>
+<li><a href="/feed/archive/2014/07/">July</a> <span class="n">3</span></li>
+<li><a href="/feed/archive/2014/06/">June</a> <span class="n">1</span></li>
+<li><a href="/feed/archive/2014/05/">May</a> <span class="n">12</span></li>
+<li><a href="/feed/archive/2014/04/">April</a> <span class="n">2</span></li>
+<li><a href="/feed/archive/2014/03/">March</a> <span class="n">9</span></li>
+<li><a href="/feed/archive/2014/02/">February</a> <span class="n">1</span></li>
+<li><a href="/feed/archive/2014/01/">January</a> <span class="n">1</span></li>
+</ul>
+<div class="y">2013<span class="n">3</span></div>
+<ul>
+<li><a href="/feed/archive/2013/07/">July</a> <span class="n">1</span></li>
+<li><a href="/feed/archive/2013/06/">June</a> <span class="n">1</span></li>
+<li><a href="/feed/archive/2013/05/">May</a> <span class="n">1</span></li>
+</ul>
+<div class="y">2012<span class="n">1</span></div>
+<ul>
+<li><a href="/feed/archive/2012/01/">January</a> <span class="n">1</span></li>
+</ul>
+</div>
+</aside>
+<footer class="site">
+<p>© 2012–2026 Alexis Rondeau. All rights reserved.</p>
+<p>This is my personal site. Everything here — dispatches, notes, opinions — is my own and does not represent any employer, client or organisation I'm affiliated with.</p>
+<p><a href="/">Home</a> · <a href="/about/">About</a> · <a href="/feed/">Newsfeed</a> · <a href="/feed/archive/">Archive</a> · <a href="/bookmarks/">Bookmarks</a> · <a href="/books/">Books</a> · <a href="/feed/feed.xml">Atom</a> · <a rel="me" href="https://x.com/SpringStreetNYC">Twitter</a> · <a rel="me" href="https://github.com/akaalias">GitHub</a> · <a rel="me" class="cta-link" href="https://www.linkedin.com/in/alexis-rondeau-2099nyc/">Let's connect on LinkedIn!</a></p>
+</footer>
+</div>
+
+</body>
+</html>
