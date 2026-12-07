@@ -3,28 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Can a UAV learn a city by heart, with no GPS and no map? — Alexis Rondeau</title>
-<meta name="description" content="Yes! An AI agent running an autoresearch loop of 109 experiments ($487) found a special-purpose neural memory architecture that 'remembers' an exact…">
+<title>GNSS-denied UAV navigation: can a UAV learn a city by heart? — Alexis Rondeau</title>
+<meta name="description" content="GNSS-denied (GPS-denied) UAV localisation: a 31.7 MB neural memory that knows Berlin by heart, found by an autoresearch loop in 109 experiments.">
 <link rel="canonical" href="https://alexisrondeau.me/notes/not-all-who-wander-are-lost-can-a-uav-learn-a-city-by-heart-no-gps-no-map-on-boa/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Alexis Rondeau">
-<meta property="og:title" content="Can a UAV learn a city by heart, with no GPS and no map?">
-<meta property="og:description" content="Yes! An AI agent running an autoresearch loop of 109 experiments ($487) found a special-purpose neural memory architecture that 'remembers' an exact…">
+<meta property="og:title" content="GNSS-denied UAV navigation: can a UAV learn a city by heart?">
+<meta property="og:description" content="GNSS-denied (GPS-denied) UAV localisation: a 31.7 MB neural memory that knows Berlin by heart, found by an autoresearch loop in 109 experiments.">
 <meta property="og:url" content="https://alexisrondeau.me/notes/not-all-who-wander-are-lost-can-a-uav-learn-a-city-by-heart-no-gps-no-map-on-boa/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@SpringStreetNYC">
 <meta name="twitter:creator" content="@SpringStreetNYC">
 <meta property="og:image" content="https://alexisrondeau.me/ballpark/assets/social/card.jpg">
-<meta property="og:image:alt" content="Can a UAV learn a city by heart, with no GPS and no map?">
+<meta property="og:image:alt" content="GNSS-denied UAV navigation: can a UAV learn a city by heart?">
 <meta name="twitter:image" content="https://alexisrondeau.me/ballpark/assets/social/card.jpg">
 <link rel="alternate" type="application/atom+xml" title="Alexis Rondeau — Newsfeed" href="https://alexisrondeau.me/feed/feed.xml">
 <link rel="stylesheet" href="/tufte.css">
 <link rel="stylesheet" href="/feed/feed.css">
 <meta property="article:published_time" content="2026-07-20T22:00:00Z">
-<meta property="article:modified_time" content="2026-11-16T13:04:09Z">
+<meta property="article:modified_time" content="2026-12-07T17:00:45Z">
 <meta property="article:author" content="Alexis Rondeau">
 <meta property="article:tag" content="autoresearch">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@id":"https://alexisrondeau.me/#person","@type":"Person","name":"Alexis Rondeau","sameAs":["https://x.com/SpringStreetNYC","https://github.com/akaalias","https://www.linkedin.com/in/alexis-rondeau-2099nyc/","https://www.youtube.com/@axsrondeau"],"url":"https://alexisrondeau.me/"},"dateModified":"2026-11-16T13:04:09Z","datePublished":"2026-07-20T22:00:00Z","description":"Yes! An AI agent running an autoresearch loop of 109 experiments ($487) found a special-purpose neural memory architecture that 'remembers' an exact…","headline":"Autonomous Research with AI: \"Not all who wander are lost\" — can a UAV learn a city by heart, with no GPS, no map on board, just a $10 flight computer?","image":["https://alexisrondeau.me/notes/media/ballpark-00-cover-v2.jpg","https://alexisrondeau.me/notes/media/ballpark-01-result-v3.jpg","https://alexisrondeau.me/notes/media/ballpark-02-flight-replayed-v3.jpg","https://alexisrondeau.me/notes/media/ballpark-03-winning-design-v4.jpg","https://alexisrondeau.me/notes/media/ballpark-04-empty-experiment-v3.jpg","https://alexisrondeau.me/notes/media/ballpark-05-research-loop-v3.jpg","https://alexisrondeau.me/notes/media/ballpark-06-model-designs-v4.jpg","https://alexisrondeau.me/notes/media/ballpark-07-research-log-v3.jpg","https://alexisrondeau.me/notes/media/ballpark-08-lineage-v3.jpg","https://alexisrondeau.me/notes/media/ballpark-09-evolution-v3.jpg","https://alexisrondeau.me/notes/media/ballpark-10-more.jpg"],"keywords":"autoresearch","mainEntityOfPage":"https://alexisrondeau.me/notes/not-all-who-wander-are-lost-can-a-uav-learn-a-city-by-heart-no-gps-no-map-on-boa/","url":"https://alexisrondeau.me/notes/not-all-who-wander-are-lost-can-a-uav-learn-a-city-by-heart-no-gps-no-map-on-boa/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@id":"https://alexisrondeau.me/#person","@type":"Person","name":"Alexis Rondeau","sameAs":["https://x.com/SpringStreetNYC","https://github.com/akaalias","https://www.linkedin.com/in/alexis-rondeau-2099nyc/","https://www.youtube.com/@axsrondeau"],"url":"https://alexisrondeau.me/"},"dateModified":"2026-12-07T17:00:45Z","datePublished":"2026-07-20T22:00:00Z","description":"GNSS-denied (GPS-denied) UAV localisation: a 31.7 MB neural memory that knows Berlin by heart, found by an autoresearch loop in 109 experiments.","headline":"Autonomous Research with AI: \"Not all who wander are lost\" — can a UAV learn a city by heart, with no GPS, no map on board, just a $10 flight computer?","image":["https://alexisrondeau.me/notes/media/ballpark-00-cover-v2.jpg","https://alexisrondeau.me/notes/media/ballpark-01-result-v3.jpg","https://alexisrondeau.me/notes/media/ballpark-02-flight-replayed-v3.jpg","https://alexisrondeau.me/notes/media/ballpark-03-winning-design-v4.jpg","https://alexisrondeau.me/notes/media/ballpark-04-empty-experiment-v3.jpg","https://alexisrondeau.me/notes/media/ballpark-05-research-loop-v3.jpg","https://alexisrondeau.me/notes/media/ballpark-06-model-designs-v4.jpg","https://alexisrondeau.me/notes/media/ballpark-07-research-log-v3.jpg","https://alexisrondeau.me/notes/media/ballpark-08-lineage-v3.jpg","https://alexisrondeau.me/notes/media/ballpark-09-evolution-v3.jpg","https://alexisrondeau.me/notes/media/ballpark-10-more.jpg"],"keywords":"autoresearch","mainEntityOfPage":"https://alexisrondeau.me/notes/not-all-who-wander-are-lost-can-a-uav-learn-a-city-by-heart-no-gps-no-map-on-boa/","url":"https://alexisrondeau.me/notes/not-all-who-wander-are-lost-can-a-uav-learn-a-city-by-heart-no-gps-no-map-on-boa/"}</script>
 
 </head>
 <body>
