@@ -29,7 +29,7 @@ Canonical home: https://alexisrondeau.me/ · About: https://alexisrondeau.me/abo
 
 ## Newsfeed
 
-- [Newsfeed](https://alexisrondeau.me/feed/): 1265 dispatches, newest first, 25 per page
+- [Newsfeed](https://alexisrondeau.me/feed/): 1267 dispatches, newest first, 25 per page
 - [Archive](https://alexisrondeau.me/feed/archive/): the same dispatches by month
 - [Atom feed](https://alexisrondeau.me/feed/feed.xml): the latest 50 dispatches
 - [Data](https://alexisrondeau.me/feed/items.json): every item as JSON (source, id, date, text, media, links, permalink)
@@ -303,7 +303,7 @@ Canonical home: https://alexisrondeau.me/ · About: https://alexisrondeau.me/abo
 
 ## Months
 
-- [December 2026](https://alexisrondeau.me/feed/archive/2026/12/): 6 dispatches
+- [December 2026](https://alexisrondeau.me/feed/archive/2026/12/): 9 dispatches
 - [November 2026](https://alexisrondeau.me/feed/archive/2026/11/): 14 dispatches
 - [October 2026](https://alexisrondeau.me/feed/archive/2026/10/): 14 dispatches
 - [September 2026](https://alexisrondeau.me/feed/archive/2026/09/): 92 dispatches
@@ -314,7 +314,7 @@ Canonical home: https://alexisrondeau.me/ · About: https://alexisrondeau.me/abo
 - [April 2026](https://alexisrondeau.me/feed/archive/2026/04/): 33 dispatches
 - [March 2026](https://alexisrondeau.me/feed/archive/2026/03/): 35 dispatches
 - [February 2026](https://alexisrondeau.me/feed/archive/2026/02/): 64 dispatches
-- [January 2026](https://alexisrondeau.me/feed/archive/2026/01/): 21 dispatches
+- [January 2026](https://alexisrondeau.me/feed/archive/2026/01/): 20 dispatches
 - [December 2025](https://alexisrondeau.me/feed/archive/2025/12/): 39 dispatches
 - [November 2025](https://alexisrondeau.me/feed/archive/2025/11/): 129 dispatches
 - [October 2025](https://alexisrondeau.me/feed/archive/2025/10/): 19 dispatches

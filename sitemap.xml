@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://alexisrondeau.me/</loc><lastmod>2026-12-07</lastmod></url>
-<url><loc>https://alexisrondeau.me/feed/</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://alexisrondeau.me/feed/</loc><lastmod>2026-12-13</lastmod></url>
 <url><loc>https://alexisrondeau.me/notes/bookshelf-3d/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://alexisrondeau.me/autoresearch/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://alexisrondeau.me/feed/t/2128440352340156740/</loc><lastmod>2026-12-03</lastmod></url>
@@ -558,7 +558,7 @@
 <url><loc>https://alexisrondeau.me/code/emacs-d/</loc><lastmod>2013-08-06</lastmod></url>
 <url><loc>https://alexisrondeau.me/code/lisping/</loc><lastmod>2013-08-06</lastmod></url>
 <url><loc>https://alexisrondeau.me/code/getyourkliks/</loc><lastmod>2014-10-14</lastmod></url>
-<url><loc>https://alexisrondeau.me/feed/archive/</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://alexisrondeau.me/feed/archive/</loc><lastmod>2026-12-13</lastmod></url>
 <url><loc>https://alexisrondeau.me/bookmarks/</loc><lastmod>2026-11-11</lastmod></url>
 <url><loc>https://alexisrondeau.me/about/</loc><lastmod>2026-10-19</lastmod></url>
 <url><loc>https://alexisrondeau.me/k4/</loc></url>
@@ -572,5 +572,5 @@
 <url><loc>https://alexisrondeau.me/getstreamline/</loc></url>
 <url><loc>https://alexisrondeau.me/pudding/</loc></url>
 <url><loc>https://alexisrondeau.me/algorand-ballet/</loc></url>
-<url><loc>https://alexisrondeau.me/books/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://alexisrondeau.me/books/</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>
