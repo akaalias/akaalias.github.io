@@ -30,274 +30,338 @@
 <header class="hero">
 <div class="eyebrow"><a href="/">Alexis Rondeau</a></div>
 <h1><a href="/bookmarks/">My bookmarks</a></h1>
-<p class="sub">5633 bookmarks · page 17 of 226</p>
+<p class="sub">5675 bookmarks · page 17 of 227</p>
 </header>
 <div class="wrap">
 <section class="feed bookmarks">
-<article class="item kind-bookmark" id="t2049548233832042781">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2049548233832042781"><time datetime="2026-04-29T17:55:52Z">Wednesday, April 29, 2026 · 19:55</time></a></div>
+<article class="item kind-hn" id="hn-48233398">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://news.ycombinator.com/item?id=48233398"><time datetime="2026-05-22T08:32:39Z">Friday, May 22, 2026 · 10:32</time></a></div>
+<div class="other">
+<cite>Saved on Hacker News · submitted by <a href="https://news.ycombinator.com/user?id=ingve">ingve</a></cite>
+<div class="text"><p><a href="https://www.sicpers.info/2026/05/i-keep-bouncing-off-the-scheme-language/">I keep bouncing off the Scheme language</a> <span class="hn-domain">(sicpers.info)</span></p></div>
+</div>
+<div class="src"><a href="https://news.ycombinator.com/item?id=48233398">Discuss on Hacker News ↗</a></div>
+</article>
+<article class="item kind-hn" id="hn-48221877">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://news.ycombinator.com/item?id=48221877"><time datetime="2026-05-21T12:55:16Z">Thursday, May 21, 2026 · 14:55</time></a></div>
+<div class="other">
+<cite>Saved on Hacker News · submitted by <a href="https://news.ycombinator.com/user?id=vcf">vcf</a></cite>
+<div class="text"><p><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6443103">Who wins and who loses in prediction markets? Evidence from Polymarket</a> <span class="hn-domain">(papers.ssrn.com)</span></p></div>
+</div>
+<div class="src"><a href="https://news.ycombinator.com/item?id=48221877">Discuss on Hacker News ↗</a></div>
+</article>
+<article class="item kind-hn" id="hn-48216016">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://news.ycombinator.com/item?id=48216016"><time datetime="2026-05-20T23:58:51Z">Thursday, May 21, 2026 · 01:58</time></a></div>
+<div class="other">
+<cite>Saved on Hacker News · submitted by <a href="https://news.ycombinator.com/user?id=bambax">bambax</a></cite>
+<div class="text"><p><a href="https://gwern.net/doc/design/typography/1980-knuth.pdf">The Letter S, by Donald Knuth (1980) [pdf]</a> <span class="hn-domain">(gwern.net)</span></p></div>
+</div>
+<div class="src"><a href="https://news.ycombinator.com/item?id=48216016">Discuss on Hacker News ↗</a></div>
+</article>
+<article class="item kind-hn" id="hn-48192383">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://news.ycombinator.com/item?id=48192383"><time datetime="2026-05-19T12:23:07Z">Tuesday, May 19, 2026 · 14:23</time></a></div>
+<div class="other">
+<cite>Saved on Hacker News · submitted by <a href="https://news.ycombinator.com/user?id=zambelli">zambelli</a></cite>
+<div class="text"><p><a href="https://github.com/antoinezambelli/forge">Show HN: Forge – Guardrails take an 8B model from 53% to 99% on agentic tasks</a> <span class="hn-domain">(github.com)</span></p></div>
+<div class="text bm-clamped"><p>Hi HN, I&#x27;m Antoine Zambelli, AI Director at Texas Instruments.<p>I built Forge, an open-source reliability layer for self-hosted LLM tool-calling.<p>What it does:<p>- Adds domain-and-tool-agnostic guardrails (retry nudges, step enforcement, error recovery, VRAM-aware context management) to local models running on consumer hardware<p>- Takes an 8B model from ~53% to ~99% on multi-step agentic workflows without changing the model - just the system around it<p>- Ships with an eval harness and interactive dashboard so you can reproduce every number<p>I wanted to run a handful of always-on agentic systems for my portfolio, didn&#x27;t want to pay cloud frontier costs, and immediately hit the compounding math problem on local models. 90% per-step accuracy sounds great, but with a 5-step workflow that&#x27;s a 40% failure rate. No existing framework seemed to address this mechanical reliability issue - they all seemed tailor-made for cloud frontier.<p>Demo video: <a href="https:&#x2F;&#x2F;youtu.be&#x2F;MzRgJoJAXGc" rel="nofollow">https:&#x2F;&#x2F;youtu.be&#x2F;MzRgJoJAXGc</a> (side-by-side: same model, same task, with and without Forge guardrails)<p>The paper (accepted to ACM CAIS &#x27;26, presenting May 26-29 in San Jose) covers the peer-reviewed findings across 97 model&#x2F;backend configurations, 18 scenarios, 50 runs each. Key numbers:<p>- Ministral 8B with Forge: 99.3%. Claude Sonnet with Forge: 100%. The gap between a free local 8B model on a $600 GPU and a frontier API is less than 1 point.<p>- The same 8B local model with Forge (99.3%) outperforms Claude Sonnet without guardrails (87.2%) - an 8B model with framework support beats the best result you can get through frontier API alone.<p>- Error recovery scores 0% for every model tested - local and frontier - without the retry mechanism. Not a capability gap, an architectural absence.<p>I&#x27;m currently using this for my home assistant running on Ministral 14B-Reasoning, and for my locally hosted agentic coding harness (8B managed to contribute to the codebase!).<p>The guardrail stack has five layers, each independently toggleable. The two that carry the most weight (per ablation study with McNemar&#x27;s test): retry nudges (24-49 point drops when disabled) and error recovery (~10 point drops, significant for every model tested). Step enforcement is situational - only fires for models with weaker sequencing discipline. Rescue parsing and context compaction showed no significance in the eval but are retained for production workloads where they activate once in a while.<p>One thing I really didn&#x27;t expect: the serving backend matters. Same Mistral-Nemo 12B weights produce 7% accuracy on llama-server with native function calling and 83% on Llamafile in prompt mode. A 75-point swing from infrastructure alone. I don&#x27;t think anyone&#x27;s published this because standard benchmarks don&#x27;t control for serving backend.<p>Another surprise: there&#x27;s no distinction in current LLM tool-calling between &quot;the tool ran successfully and returned data&quot; and &quot;the tool ran successfully but found nothing.&quot; Both return a value, the orchestrator marks the step complete, and bad data cascades downstream. It&#x27;s the equivalent of HTTP having 200 but no 404. Forge adds this as a new exception class (ToolResolutionError) - the model sees the error and can retry instead of silently passing garbage forward.<p>Biggest technical challenge was context compaction for memory-constrained hardware. Both Ollama and Llamafile silently fall back to CPU when the model exceeds VRAM - no warning, no error, just 10-100x slower inference. Forge queries nvidia-smi at startup and derives a token budget to prevent this.<p>How to try it:<p>- Clone the repo, run the eval harness on a model I haven&#x27;t tested. If you get interesting results I&#x27;ll add them to the dashboard.<p>- Try the proxy server mode - point any OpenAI-compatible client at Forge and it handles guardrails transparently. It&#x27;s the newest model and I&#x27;d love more eyes on it.<p>- Dogfooding led me to optimize model parameters in v0.6.0. The harder eval suite (26 scenarios) is designed to raise the ceiling so no one sits at 100%. Several that did on the original suite can&#x27;t sweep it - including Opus 4.6. Curious if anyone finds scenarios that expose gaps I haven&#x27;t thought of. Paper numbers based on pre v0.6.0 code.<p>Background: prior ML publication in unsupervised learning (83 citations). This paper accepted to ACM CAIS &#x27;26 - presenting May 26-29.<p>Repo: <a href="https:&#x2F;&#x2F;github.com&#x2F;antoinezambelli&#x2F;forge" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;antoinezambelli&#x2F;forge</a><p>Paper: <a href="https:&#x2F;&#x2F;www.caisconf.org&#x2F;program&#x2F;2026&#x2F;demos&#x2F;forge-agentic-reliability&#x2F;" rel="nofollow">https:&#x2F;&#x2F;www.caisconf.org&#x2F;program&#x2F;2026&#x2F;demos&#x2F;forge-agentic-re...</a> <a href="https:&#x2F;&#x2F;github.com&#x2F;antoinezambelli&#x2F;forge&#x2F;blob&#x2F;main&#x2F;docs&#x2F;forge_ieee_preprint.pdf" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;antoinezambelli&#x2F;forge&#x2F;blob&#x2F;main&#x2F;docs&#x2F;forg...</a><p>Dashboard: <a href="https:&#x2F;&#x2F;github.com&#x2F;antoinezambelli&#x2F;forge&#x2F;docs&#x2F;results&#x2F;dashboard.html" rel="nofollow">https:&#x2F;&#x2F;github.com&#x2F;antoinezambelli&#x2F;forge&#x2F;docs&#x2F;results&#x2F;dashbo...</a></div>
+<div class="more"><a href="https://news.ycombinator.com/item?id=48192383">Read the rest on Hacker News ›</a></div>
+</div>
+<div class="src"><a href="https://news.ycombinator.com/item?id=48192383">Discuss on Hacker News ↗</a></div>
+</article>
+<article class="item kind-bookmark" id="t2056053513554186284">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2056053513554186284"><time datetime="2026-05-17T16:45:31Z">Sunday, May 17, 2026 · 18:45</time></a></div>
 <div class="other">
 <cite>Bookmarked from <a href="https://x.com/signulll">signüll @signulll</a></cite>
-<div class="text"><p>there are 37 posters on my office wall that i have meticulously written &amp; printed.</p>
-<p>this is the one i read almost every day:</p>
-<p>“great ideas are the output of the work, not the input.”</p></div>
+<div class="text"><p>i always operate under the assumption that things are easy until proven otherwise.</p>
+<p>mostly cuz the people loudly insisting things are hard are usually selling difficulty (consultants, gatekeepers, or incumbents who benefit from the moat narrative).</p>
+<p>also starting from easy means you actually attempt things. the cost of a false easy is often an afternoon now esp with ai whereas the cost of a false hard you never try at all. e.g. this is how i got into woodworking &amp; hard edge painting, among many other things.</p></div>
 </div>
-<div class="src"><a href="https://x.com/i/status/2049548233832042781">View on Twitter ↗</a></div>
+<div class="src"><a href="https://x.com/i/status/2056053513554186284">View on Twitter ↗</a></div>
 </article>
-<article class="item kind-bookmark" id="t2049401256213365069">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2049401256213365069"><time datetime="2026-04-29T08:11:50Z">Wednesday, April 29, 2026 · 10:11</time></a></div>
+<article class="item kind-hn" id="hn-48168426">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://news.ycombinator.com/item?id=48168426"><time datetime="2026-05-17T12:44:24Z">Sunday, May 17, 2026 · 14:44</time></a></div>
 <div class="other">
-<cite>Bookmarked from <a href="https://x.com/tadasgedgaudas">TadasG 💻 @tadasgedgaudas</a></cite>
-<div class="text"><p>Guys, the same plant identifier app is #1 on Apple store too with 5m MRR 😭😭</p>
-<p>500 Apple ads<br>
-80 Meta ads</p>
-<p>The ads showcase how to treat your sick plants.</p>
-<p>It's Cal AI but for plants.</p>
-<p>Who's dropping everything to build this?</p></div>
+<cite>Saved on Hacker News · submitted by <a href="https://news.ycombinator.com/user?id=jgan0978">jgan0978</a></cite>
+<div class="text"><p><a href="https://github.com/ShurikenTrade/shuriken-skills">Agentic Trading with Safe Guardrails</a> <span class="hn-domain">(github.com)</span></p></div>
 </div>
-<div class="src"><a href="https://x.com/i/status/2049401256213365069">View on Twitter ↗</a></div>
+<div class="src"><a href="https://news.ycombinator.com/item?id=48168426">Discuss on Hacker News ↗</a></div>
 </article>
-<article class="item kind-hn" id="hn-47933750">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://news.ycombinator.com/item?id=47933750"><time datetime="2026-04-28T12:42:07Z">Tuesday, April 28, 2026 · 14:42</time></a></div>
+<article class="item kind-hn" id="hn-48168056">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://news.ycombinator.com/item?id=48168056"><time datetime="2026-05-17T11:49:31Z">Sunday, May 17, 2026 · 13:49</time></a></div>
 <div class="other">
-<cite>Saved on Hacker News · submitted by <a href="https://news.ycombinator.com/user?id=podlp">podlp</a></cite>
-<div class="text"><p><a href="https://barrasso.me/posts/2026-04-27-iclaw-ai-agent-using-apple-intelligence/">Show HN: iClaw is part OpenClaw, part Siri, powered by Apple Intelligence</a> <span class="hn-domain">(barrasso.me)</span></p></div>
-<div class="text bm-clamped"><p>Hi HN,<p>Last month at a SundAI hackathon, my team built a prototype for an app called iClaw. The goal was to develop an AI agent using Apple Intelligence. I&#x27;ve since continued hacking away at this idea when I had time, and now I&#x27;m releasing it on <a href="https:&#x2F;&#x2F;geticlaw.com" rel="nofollow">https:&#x2F;&#x2F;geticlaw.com</a> with code on GitHub.<p>Apple Intelligence is a really poor model choice for an AI agent. It&#x27;s not great at extracting information (it often injects preambles like &quot;Here&#x27;s the page...&quot;), it struggles with following directions, and it gets overwhelmed when you ask it to choose from more than 3 available tools. But it&#x27;s also a great choice because it comes pre-installed on many Macs without any configuration. It&#x27;s also incredibly fast compared to just about every other 2-4B model I&#x27;ve run on my MacBook Air.<p>iClaw is very experimental and will make mistakes, but it&#x27;s designed around safety. iClaw lives in the App Sandbox where it only has access to the permissions you grant it. All tools calls that create or delete (files, emails, calendar events) require explicit consent. You can also fully disable any tool, so they can&#x27;t be called.<p>It was fun pushing the limits of what the 3B Apple Foundation Model (AFM) could do. I trained a LoRA adapter for better instruction following, and to &quot;learn&quot; a DSL for rendering custom widgets. I built, re-built, and re-re-built a 40+ tool library routing system using text classifiers and a multi-step decision framework. I built a Safari Extension that allows iClaw to access what&#x27;s on your browser (I envision use cases like data extraction, form filling, or agentic navigation).<p>In all honesty, iClaw isn&#x27;t ready for prime time. My ultimate goal was to distribute on the Mac App Store, which I perceived as a &quot;safety &amp; trust&quot; signal. iClaw tries to do too much, so it easily gets lost. But I&#x27;m also surprised at just how much is possible, even without a purpose-built model. Check it out at <a href="https:&#x2F;&#x2F;geticlaw.com" rel="nofollow">https:&#x2F;&#x2F;geticlaw.com</a> and GitHub, and let me know what you think.</div>
-<div class="more"><a href="https://news.ycombinator.com/item?id=47933750">Read the rest on Hacker News ›</a></div>
+<cite>Saved on Hacker News · submitted by <a href="https://news.ycombinator.com/user?id=mooreds">mooreds</a></cite>
+<div class="text"><p><a href="https://www.thestateofbrand.com/news/ai-subscription-time-bomb">AI subscriptions are a ticking time bomb for enterprise</a> <span class="hn-domain">(thestateofbrand.com)</span></p></div>
 </div>
-<div class="src"><a href="https://news.ycombinator.com/item?id=47933750">Discuss on Hacker News ↗</a></div>
+<div class="src"><a href="https://news.ycombinator.com/item?id=48168056">Discuss on Hacker News ↗</a></div>
 </article>
-<article class="item kind-bookmark" id="t2048768841744810342">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2048768841744810342"><time datetime="2026-04-27T14:18:50Z">Monday, April 27, 2026 · 16:18</time></a></div>
+<article class="item kind-bookmark" id="t2055516924524536189">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2055516924524536189"><time datetime="2026-05-16T05:13:19Z">Saturday, May 16, 2026 · 07:13</time></a></div>
 <div class="other">
-<cite>Bookmarked from <a href="https://x.com/runaway_vol">Blair Dulder CPA™ 🧃 @runaway_vol</a></cite>
-<div class="text"><p>germany is a feudal system disguised as a socialist system disguised as a capitalist system</p></div>
+<cite>Bookmarked from <a href="https://x.com/seraleev">Viktor Seraleev @seraleev</a></cite>
+<div class="text bm-clamped"><p>Interesting business model.</p>
+<p>Find apps that haven’t been updated but still get organic installs. The big advantage,  these apps already have strong search rankings, which is extremely hard to achieve with new apps today.</p>
+<p>The hardest part is convincing the developer to sell. I tried reaching out to two such developers and got no response. So I stopped pursuing it.</p>
+<p>My first app buyer had a somewhat similar strategy. They had 4 accounts with 100+ apps each. But they were buying apps with existing revenue and organic-only installs. Add paid traffic on top of that and you can 10x revenue within a year.</p>
+<p>Don’t know how they’re doing now, but 6 years ago they were aggressively acquiring apps.</p></div>
+<div class="more"><a href="https://x.com/i/status/2055516924524536189">Read the rest on Twitter ›</a></div>
 </div>
-<div class="src"><a href="https://x.com/i/status/2048768841744810342">View on Twitter ↗</a></div>
+<div class="src"><a href="https://x.com/i/status/2055516924524536189">View on Twitter ↗</a></div>
 </article>
-<article class="item kind-bookmark" id="t2048546687946518852">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2048546687946518852"><time datetime="2026-04-26T23:36:05Z">Monday, April 27, 2026 · 01:36</time></a></div>
+<article class="item kind-bookmark" id="t2055488519208845754">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2055488519208845754"><time datetime="2026-05-16T03:20:26Z">Saturday, May 16, 2026 · 05:20</time></a></div>
 <div class="other">
-<cite>Bookmarked from <a href="https://x.com/nikitabier">Nikita Bier @nikitabier</a></cite>
-<div class="text"><p><a class="mention" href="https://x.com/paulg">@paulg</a> Are you telling me that you don’t want to read posts from Jürgen at SAP (Düsseldorf Office) talk about corporate innovation?</p></div>
-</div>
-<div class="src"><a href="https://x.com/i/status/2048546687946518852">View on Twitter ↗</a></div>
-</article>
-<article class="item kind-bookmark" id="t2048418717244051572">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2048418717244051572"><time datetime="2026-04-26T15:07:34Z">Sunday, April 26, 2026 · 17:07</time></a></div>
-<div class="other">
-<cite>Bookmarked from <a href="https://x.com/tadasgedgaudas">TadasG 💻 @tadasgedgaudas</a></cite>
-<div class="text"><p>Google Play apps released 60d ago with highest MRR:</p>
-<p>winners are:</p>
-<ul>
-<li>AI photo generators</li>
-<li>AI video</li>
-<li>AI roleplay</li>
-<li>AI chat</li>
-</ul>
-<p>do you see the pattern?</p></div>
-</div>
-<div class="src"><a href="https://x.com/i/status/2048418717244051572">View on Twitter ↗</a></div>
-</article>
-<article class="item kind-bookmark" id="t2048403236671877186">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2048403236671877186"><time datetime="2026-04-26T14:06:03Z">Sunday, April 26, 2026 · 16:06</time></a></div>
-<div class="other">
-<cite>Bookmarked from <a href="https://x.com/BoringBiz_">Boring_Business @BoringBiz_</a></cite>
-<div class="text"><p>There was a surge in Google searches for Cole Allen, the alleged shooter at the WHCD, long before any of it took place</p>
-<p>Someone clearly knew something</p></div>
-</div>
-<div class="src"><a href="https://x.com/i/status/2048403236671877186">View on Twitter ↗</a></div>
-</article>
-<article class="item kind-bookmark" id="t2048341952018440364">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2048341952018440364"><time datetime="2026-04-26T10:02:32Z">Sunday, April 26, 2026 · 12:02</time></a></div>
-<div class="other">
-<cite>Bookmarked from <a href="https://x.com/bgedankt">can't be blank @bgedankt</a></cite>
-<div class="text"><p><a class="mention" href="https://x.com/floydthebong">@floydthebong</a> Selbstironisch und das in dem Alter. Finde Ich gut. Ausländischer David9. Hoffe nur, dass er die Texte selbst schreibt.</p></div>
-</div>
-<div class="src"><a href="https://x.com/i/status/2048341952018440364">View on Twitter ↗</a></div>
-</article>
-<article class="item kind-bookmark" id="t2048330440356905187">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2048330440356905187"><time datetime="2026-04-26T09:16:47Z">Sunday, April 26, 2026 · 11:16</time></a></div>
-<div class="other">
-<cite>Bookmarked from <a href="https://x.com/floydthebong">Henry Strenner @floydthebong</a></cite>
-<div class="text"><p>Neuer Part von heval, den ja anscheinend viele gut finden.</p></div>
-</div>
-<div class="src"><a href="https://x.com/i/status/2048330440356905187">View on Twitter ↗</a></div>
-</article>
-<article class="item kind-bookmark" id="t2048074444132995517">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2048074444132995517"><time datetime="2026-04-25T16:19:33Z">Saturday, April 25, 2026 · 18:19</time></a></div>
-<div class="other">
-<cite>Bookmarked from <a href="https://x.com/nikitabier">Nikita Bier @nikitabier</a></cite>
-<div class="text"><p>One of the most important things that Elon taught me:</p>
-<p>People engaging in fraud are always the first and loudest to complain.</p></div>
-</div>
-<div class="src"><a href="https://x.com/i/status/2048074444132995517">View on Twitter ↗</a></div>
-</article>
-<article class="item kind-hn" id="hn-47878208">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://news.ycombinator.com/item?id=47878208"><time datetime="2026-04-23T17:01:01Z">Thursday, April 23, 2026 · 19:01</time></a></div>
-<div class="other">
-<cite>Saved on Hacker News · submitted by <a href="https://news.ycombinator.com/user?id=zdw">zdw</a></cite>
-<div class="text"><p><a href="https://www.telegraph.co.uk/business/2026/04/23/hairdryer-used-trick-weather-sensor-34000-polymarket-bet/">'Hairdryer used to trick weather sensor' to win Polymarket bet</a> <span class="hn-domain">(telegraph.co.uk)</span></p></div>
-</div>
-<div class="src"><a href="https://news.ycombinator.com/item?id=47878208">Discuss on Hacker News ↗</a></div>
-</article>
-<article class="item kind-hn" id="hn-47865778">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://news.ycombinator.com/item?id=47865778"><time datetime="2026-04-22T16:21:42Z">Wednesday, April 22, 2026 · 18:21</time></a></div>
-<div class="other">
-<cite>Saved on Hacker News · submitted by <a href="https://news.ycombinator.com/user?id=podlp">podlp</a></cite>
-<div class="text"><p><a href="https://barrasso.me/posts/2026-04-22-text-to-bash-with-shell-talk/">Show HN: ShellTalk brings deterministic text-to-bash</a> <span class="hn-domain">(barrasso.me)</span></p></div>
-<div class="text bm-clamped"><p>Hi HN! I built a CLI tool called ShellTalk for macOS, Linux, and web (WebAssembly) that maps English text to the corresponding Bash commands.<p>ShellTalk is written in Swift and available under the Apache 2.0 license on GitHub. I was inspired a few weeks ago after reading the Meta-Harness paper and seeing a tool called Hunch that did something similar using the Apple Foundation model. I often forget flag names and orders, but I wanted something that worked consistently. The 3B AFM worked surprisingly well with Hunch, but it felt slow and sometimes slight changes in what I wrote would result in very different outputs.<p>ShellTalk attempts to match the input with an intent category (Git, File I&#x2F;O, etc), then a template, and finally to slot-fill and adapt to the specific command version and BSD vs GNU syntax. It has a few other tricks including using NSSpellChecker on macOS to auto-correct certain typos, and scores the output on safety (i.e. is the action destructive or non-reversible).<p>It&#x27;s clearly far from perfect, but has very tight testing and validation cycles compared to using an LLM, is very portable, and might eventually work in other languages or environments like Windows. I&#x27;m curious to hear what others think.</div>
-<div class="more"><a href="https://news.ycombinator.com/item?id=47865778">Read the rest on Hacker News ›</a></div>
-</div>
-<div class="src"><a href="https://news.ycombinator.com/item?id=47865778">Discuss on Hacker News ↗</a></div>
-</article>
-<article class="item kind-bookmark" id="t2046969387786072342">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2046969387786072342"><time datetime="2026-04-22T15:08:27Z">Wednesday, April 22, 2026 · 17:08</time></a></div>
-<div class="other">
-<cite>Bookmarked from <a href="https://x.com/floydthebong">Henry Strenner @floydthebong</a></cite>
-<div class="text"><p>Ich glaube 45heval sollte man im Auge behalten.</p></div>
-</div>
-<div class="src"><a href="https://x.com/i/status/2046969387786072342">View on Twitter ↗</a></div>
-</article>
-<article class="item kind-bookmark" id="t2046697414531457355">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2046697414531457355"><time datetime="2026-04-21T21:07:44Z">Tuesday, April 21, 2026 · 23:07</time></a></div>
-<div class="other">
-<cite>Bookmarked from <a href="https://x.com/ickma2311">Chao Ma @ickma2311</a></cite>
-<div class="text"><p>CMU Advanced NLP: Reinforcement Learning</p>
-<p>I had been curious about how RL works on top of LLMs, and this CMU lecture   made it much clearer for me:<br>
-Pretraining/fine tuning focus on the next token;<br>
-RL focuses on the reward of the whole output:   correctness, helpfulness, safety, etc.</p>
-<p>That also explains why RL is hard:   reward hacking, delayed credit assignment, and noisy updates can destabilize   training.    <br>
-So practical RL for LLMs needs stabilizers like KL divergence and PPO.</p>
-<p>My note:</p></div>
+<cite>Bookmarked from <a href="https://x.com/VadimStrizheus">Vadim @VadimStrizheus</a></cite>
+<div class="text"><p>Get the MCP server here:</p></div>
 </div>
 <ul class="bare">
-<li><a href="https://ickma2311.github.io/ML/RL/cmu-advanced-nlp-reinforcement-learning.html">↗ CMU Advanced NLP: Reinforcement Learning – ∇ ickma.dev</a></li>
+<li><a href="http://VugolaAI.com/docs">↗ Vugola API Reference. Clip Videos, Schedule Posts, Check Credits</a></li>
 </ul>
-<div class="src"><a href="https://x.com/i/status/2046697414531457355">View on Twitter ↗</a></div>
+<div class="src"><a href="https://x.com/i/status/2055488519208845754">View on Twitter ↗</a></div>
 </article>
-<article class="item kind-bookmark" id="t2046593044690985034">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2046593044690985034"><time datetime="2026-04-21T14:13:00Z">Tuesday, April 21, 2026 · 16:13</time></a></div>
+<article class="item kind-bookmark" id="t2055396499308048774">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2055396499308048774"><time datetime="2026-05-15T21:14:47Z">Friday, May 15, 2026 · 23:14</time></a></div>
 <div class="other">
-<cite>Bookmarked from <a href="https://x.com/ProfTomYeh">Tom Yeh @ProfTomYeh</a></cite>
-<div class="text bm-clamped"><p>Pretrain vs Fine-tune by hand ✍️ Interactive diagram 👉 <a href="https://byhand.ai/LW5Da3">byhand.ai/LW5Da3</a></p>
-<p>Imagine training a neural network from scratch on a massive general-purpose dataset — say, a corpus D of 200 examples. Billions of gradient steps later, the weight matrix W has absorbed the broad patterns of the data; it knows a little about everything. We call this stage pretraining, and W is now the model's foundational knowledge.</p>
-<p>But what if you have a specific task in mind, with only a small dataset — say, 12 examples? You could throw out W and train fresh — but you'd lose all that general knowledge, and 12 examples is nowhere near enough to relearn it.</p>
-<p>This is where fine-tuning comes in. I once told my master's students, jokingly, &quot;You are all fine-tuning here.&quot; You don't go back to re-learn calculus — you build on the undergraduate foundation and specialize. Fine-tuning does the same for a model: keep the foundational W, and add a small specialization on top.</p></div>
-<div class="more"><a href="https://x.com/i/status/2046593044690985034">Read the rest on Twitter ›</a></div>
+<cite>Bookmarked from <a href="https://x.com/seraleev">Viktor Seraleev @seraleev</a></cite>
+<div class="text"><p>Reinvest.</p>
+<p>But don’t confuse this with becoming a fanatic and cutting yourself off from money. Find the balance where you can take money out of the business without hurting it.</p>
+<p>One of the reasons I became a solo founder was the inability to profit from the business. The company accounts had money, but all the founders were «wearing holey socks». I want you to approach this more wisely.</p>
+<p>Usually this realization comes with experience. Find the balance that lets you manage cash flow intelligently.</p></div>
+</div>
+<div class="src"><a href="https://x.com/i/status/2055396499308048774">View on Twitter ↗</a></div>
+</article>
+<article class="item kind-bookmark" id="t2055111812354326971">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2055111812354326971"><time datetime="2026-05-15T02:23:32Z">Friday, May 15, 2026 · 04:23</time></a></div>
+<div class="other">
+<cite>Bookmarked from <a href="https://x.com/Vugola">Vugola @Vugola</a></cite>
+<div class="text"><p>🚨 Breaking: Claude Opus 4.7 just replaced every video editor!!</p>
+<p>Claude can now: </p>
+<blockquote><p>analyze long-form videos<br>
+find clip-worthy moments <br>
+add hooking captions <br>
+schedule and post for you</p></blockquote>
+<p>this is actually insane!!</p></div>
+</div>
+<div class="src"><a href="https://x.com/i/status/2055111812354326971">View on Twitter ↗</a></div>
+</article>
+<article class="item kind-bookmark" id="t2054884160301305947">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2054884160301305947"><time datetime="2026-05-14T11:18:56Z">Thursday, May 14, 2026 · 13:18</time></a></div>
+<div class="other">
+<cite>Bookmarked from <a href="https://x.com/seraleev">Viktor Seraleev @seraleev</a></cite>
+<div class="text"><p>What you see: indie dev hitting $100K/month.</p>
+<p>What I see: hundreds of experiments, burned budgets, a banned account and starting over more times than I can count.</p></div>
+</div>
+<div class="src"><a href="https://x.com/i/status/2054884160301305947">View on Twitter ↗</a></div>
+</article>
+<article class="item kind-bookmark" id="t2054869365737017404">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2054869365737017404"><time datetime="2026-05-14T10:20:09Z">Thursday, May 14, 2026 · 12:20</time></a></div>
+<div class="other">
+<cite>Bookmarked from <a href="https://x.com/cesaralvarezll">César Álvarez @cesaralvarezll</a></cite>
+<div class="text"><p>This app won the App Store Awards and makes $80k/month for a reason</p>
+<p>Onboarding</p>
+<ul>
+<li>Cute, memorable mascot</li>
+<li>Fun animations everywhere</li>
+<li>You name your own Bean</li>
+<li>Shows instantly how the app works</li>
+</ul>
+<p>Paywall</p>
+<ul>
+<li>Feels more like a game than a checkout screen</li>
+<li>Super unique visual style</li>
+<li>Monthly, yearly, and lifetime plans</li>
+</ul>
+<p>The best apps are memorable.</p>
+<p>Most apps look the same.<br>
+The ones that win feel different.</p>
+<p>Start building yours with Anything</p></div>
+</div>
+<div class="src"><a href="https://x.com/i/status/2054869365737017404">View on Twitter ↗</a></div>
+</article>
+<article class="item kind-bookmark" id="t2054754515912675541">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2054754515912675541"><time datetime="2026-05-14T02:43:46Z">Thursday, May 14, 2026 · 04:43</time></a></div>
+<div class="other">
+<cite>Bookmarked from <a href="https://x.com/signulll">signüll @signulll</a></cite>
+<div class="text"><p>drinkers know when the liquor store closes. alcoholics know when it opens.</p></div>
+</div>
+<div class="src"><a href="https://x.com/i/status/2054754515912675541">View on Twitter ↗</a></div>
+</article>
+<article class="item kind-bookmark" id="t2054741659565412668">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2054741659565412668"><time datetime="2026-05-14T01:52:41Z">Thursday, May 14, 2026 · 03:52</time></a></div>
+<div class="other">
+<cite>Bookmarked from <a href="https://x.com/seraleev">Viktor Seraleev @seraleev</a></cite>
+<div class="text"><p>I’ve been thinking a lot lately.</p>
+<p>I’ll likely hit $1M ARR in the next few months and already thinking about what’s next.</p>
+<p>My path so far: $1K MRR → $30K MRR → $1M ARR.</p>
+<p>The next goal feels like $1M in monthly sales. But is that too bold?</p>
+<p>What would you do in my place: set a new big goal or just work without one?</p></div>
+</div>
+<div class="src"><a href="https://x.com/i/status/2054741659565412668">View on Twitter ↗</a></div>
+</article>
+<article class="item kind-bookmark" id="t2054691369503817986">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2054691369503817986"><time datetime="2026-05-13T22:32:51Z">Thursday, May 14, 2026 · 00:32</time></a></div>
+<div class="other">
+<cite>Bookmarked from <a href="https://x.com/mdnlabs">Marshall @mdnlabs</a></cite>
+<div class="text"><p>this is the person I'm talking about.</p>
+<p>absolutely crushing the ios app field</p></div>
+</div>
+<div class="src"><a href="https://x.com/i/status/2054691369503817986">View on Twitter ↗</a></div>
+</article>
+<article class="item kind-bookmark" id="t2054663439860294039">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2054663439860294039"><time datetime="2026-05-13T20:41:52Z">Wednesday, May 13, 2026 · 22:41</time></a></div>
+<div class="other">
+<cite>Bookmarked from <a href="https://x.com/ErnestoSOFTWARE">Ernesto Lopez @ErnestoSOFTWARE</a></cite>
+<div class="text"><p>Close to a $10,000/week with this app</p>
+<p>It’s really not hard guys: </p>
+<p>→ just make an app in a validated niche</p>
+<p>→ Post 10/vids per day to find<br>
+ the viral formats. </p>
+<p>→ Once viral format is found spam that 10 times per day </p>
+<p>→ Use those earnings to hire 1-2 UGC creators to spam with you </p>
+<p>→ Repeat and keep hiring </p>
+<p>→ Run winning content on ads </p>
+<p>I promise you, it’s that simple</p></div>
+</div>
+<div class="src"><a href="https://x.com/i/status/2054663439860294039">View on Twitter ↗</a></div>
+</article>
+<article class="item kind-bookmark" id="t2054617939123605898">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2054617939123605898"><time datetime="2026-05-13T17:41:04Z">Wednesday, May 13, 2026 · 19:41</time></a></div>
+<div class="other">
+<cite>Bookmarked from <a href="https://x.com/milesdeutscher">Miles Deutscher @milesdeutscher</a></cite>
+<div class="text"><p>/goal is f*cking insane.</p>
+<p>You can literally turn your AI agents into 24/7 employees that work for HOURS with zero manual intervention.</p>
+<p>This has to be the most powerful AI feature release of the month.</p>
+<p>If you try one thing in AI this week, make it this.</p></div>
+</div>
+<div class="src"><a href="https://x.com/i/status/2054617939123605898">View on Twitter ↗</a></div>
+</article>
+<article class="item kind-bookmark" id="t2054615315644924260">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2054615315644924260"><time datetime="2026-05-13T17:30:38Z">Wednesday, May 13, 2026 · 19:30</time></a></div>
+<div class="other">
+<cite>Bookmarked from <a href="https://x.com/Polymarket">Polymarket @Polymarket</a></cite>
+<div class="text"><p>JUST IN: Robotics firm Figure begins livestreaming humanoid robots working full 8-hour factory shifts at &quot;human performance levels&quot;</p></div>
+</div>
+<div class="src"><a href="https://x.com/i/status/2054615315644924260">View on Twitter ↗</a></div>
+</article>
+<article class="item kind-bookmark" id="t2054586810475364536">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2054586810475364536"><time datetime="2026-05-13T15:37:22Z">Wednesday, May 13, 2026 · 17:37</time></a></div>
+<div class="other">
+<cite>Bookmarked from <a href="https://x.com/cprkrn">Cooper 🍜 @cprkrn</a></cite>
+<div class="text"><p>HOLY FUCKING SHIT OMG CLAUDE JUST CRACKED THIS SHIT, THANK YOU <a class="mention" href="https://x.com/AnthropicAI">@AnthropicAI</a> THANK YOU <a class="mention" href="https://x.com/DarioAmodei">@DarioAmodei</a> NAMING MY KID AFTER YOU 😍</p></div>
 </div>
 <ul class="bare">
-<li><a href="https://byhand.ai/LW5Da3">↗ AI by Hand · Snapshot</a></li>
+<li><a href="https://www.blockchain.com/explorer/addresses/btc/14VJySbsKraEJbtwk9ivnr1fXs6QuofuE6">↗ Address: 14VJySbsKraEJbtwk9ivnr1fXs6QuofuE6</a></li>
 </ul>
-<div class="src"><a href="https://x.com/i/status/2046593044690985034">View on Twitter ↗</a></div>
+<div class="src"><a href="https://x.com/i/status/2054586810475364536">View on Twitter ↗</a></div>
 </article>
-<article class="item kind-hn" id="hn-47846688">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://news.ycombinator.com/item?id=47846688"><time datetime="2026-04-21T09:52:09Z">Tuesday, April 21, 2026 · 11:52</time></a></div>
+<article class="item kind-bookmark" id="t2054569275667411216">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2054569275667411216"><time datetime="2026-05-13T14:27:42Z">Wednesday, May 13, 2026 · 16:27</time></a></div>
 <div class="other">
-<cite>Saved on Hacker News · submitted by <a href="https://news.ycombinator.com/user?id=tobr">tobr</a></cite>
-<div class="text"><p><a href="https://simonomi.dev/blog/color-code-your-bytes/">Your hex editor should color-code bytes</a> <span class="hn-domain">(simonomi.dev)</span></p></div>
-</div>
-<div class="src"><a href="https://news.ycombinator.com/item?id=47846688">Discuss on Hacker News ↗</a></div>
-</article>
-<article class="item kind-hn" id="hn-47833747">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://news.ycombinator.com/item?id=47833747"><time datetime="2026-04-20T13:07:04Z">Monday, April 20, 2026 · 15:07</time></a></div>
-<div class="other">
-<cite>Saved on Hacker News · submitted by <a href="https://news.ycombinator.com/user?id=uncSoft">uncSoft</a></cite>
-<div class="text"><p><a href="https://cyberwriter.app">Show HN: CyberWriter – a .md editor built on Apple's (barely-used) on-device AI</a> <span class="hn-domain">(cyberwriter.app)</span></p></div>
-<div class="text bm-clamped"><p>Apple has quietly shipped a pretty complete on-device AI stack into macOS, with these features first getting API access in MacOS 26. There are multiple components in the foundation model, but the skills it shipped with actually make this ~3b parameter model useful. The API to hit the model is super easy, and no one is really wiring them together yet.<p>- Foundation Models (macOS 26) - a ~3B-parameter LLM with an API. Streaming, structured output, tool use. No API key, no cloud call, no per-token cost.
-- NLContextualEmbedding (Natural Language framework, macOS 14+) -- a BERT-style 512-dim text embedder. Exactly what OpenAI and Cohere sell, sitting in Apple&#x27;s SDKs since iOS 17.
-- SFSpeechRecognizer &#x2F; SpeechAnalyzer - on-device speech-to-text including live dictation. Solid accuracy on Apple Silicon.<p>I built cyberWriter, a Markdown editor, on top of all three, mostly as a test and showcase to see what it can do. I actually integrated local and cloud AI first, and then Apple shipped the foundation model, it stacked on super easy, and now users with no local or API AI knowledge can use it with just a click or two. Well the real reason is because most markdown editors need plugins that run with full system access, and I work on health data and can&#x27;t have that.<p>Vault chat &#x2F; semantic search. The app indexes your Markdown folder via NLContextualEmbedding (around 50 seconds for 1000 chunks on an M1). The search bar gets a &quot;Related Ideas&quot; section that matches by meaning - typing &quot;orbital mechanics&quot; surfaces notes about rockets and launch windows even when those exact words never appear. Ask the AI a question and it retrieves the top 5 chunks as context. Plain RAG, but the embedder, retrieval, chat model, and search all run locally.<p>AI Workspace. Command+Shift+A opens a chat panel, Command+J triggers inline quick actions (rewrite, summarize, change tone, fix grammar, continue). Apple Intelligence is the default; Claude, OpenAI, Ollama, and LM Studio all work if you prefer. The same context layer - document selection, attached files, retrieved vault chunks - feeds every provider through the same system-message path. Because the vault context is file and filename aware, it can create backlinks to the referenced file if it writes or edits a doc for you.<p>Voice notes and dictation. Record a voice note directly into your doc, transcribe it with SpeechAnalyzer, or just dictate into the editor while you think. Audio never leaves the Mac.<p>The privacy story is straightforward because the primitives are already private. Vectors live in a `.vault.embeddings.json` file next to your vault, never sent anywhere. If you use Apple Intelligence, even the retrieved text stays on-device. For cloud models there is a clear toggle and an inline warning before any filenames or snippets leave the machine.<p>Honest limitations:<p>- 512-dim embeddings are solid mid-tier. A GPT-4-class embedder catches subtler relationships this will miss.
-- 256-token chunks can split long paragraphs mid-argument.
-- Foundation Models caps its context window around 6K characters, so vault context is budgeted to 3K with truncation markers on the rest.
-- Multilingual support is English-only right now. NLContextualEmbedding has Latin, Cyrillic, and CJK model variants; wiring the language detector across chunks is Phase 2.<p>The developer experience for these APIs is genuinely good. Foundation Models streams cleanly, NLContextualEmbedding downloads assets on demand and gives you mean-poolable token vectors in a handful of lines. Curious what others here are building on this stack - feels like low-hanging fruit that has been sitting there for a while.<p><a href="https:&#x2F;&#x2F;imgur.com&#x2F;a&#x2F;HyhHLv2" rel="nofollow">https:&#x2F;&#x2F;imgur.com&#x2F;a&#x2F;HyhHLv2</a><p>The Apple AI embedding feature is going live today. I&#x27;m honestly surprised it even works out of the box.</div>
-<div class="more"><a href="https://news.ycombinator.com/item?id=47833747">Read the rest on Hacker News ›</a></div>
-</div>
-<div class="src"><a href="https://news.ycombinator.com/item?id=47833747">Discuss on Hacker News ↗</a></div>
-</article>
-<article class="item kind-hn" id="hn-47806096">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://news.ycombinator.com/item?id=47806096"><time datetime="2026-04-17T14:07:28Z">Friday, April 17, 2026 · 16:07</time></a></div>
-<div class="other">
-<cite>Saved on Hacker News · submitted by <a href="https://news.ycombinator.com/user?id=DamnInteresting">DamnInteresting</a></cite>
-<div class="text"><p><a href="https://archive.org/details/byte-magazine-1975-09">Archive of BYTE magazine, starting with issue #1 in 1975</a> <span class="hn-domain">(archive.org)</span></p></div>
-</div>
-<div class="src"><a href="https://news.ycombinator.com/item?id=47806096">Discuss on Hacker News ↗</a></div>
-</article>
-<article class="item kind-bookmark" id="t2044128194647994585">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2044128194647994585"><time datetime="2026-04-14T18:58:34Z">Tuesday, April 14, 2026 · 20:58</time></a></div>
-<div class="other">
-<cite>Bookmarked from <a href="https://x.com/felixrieseberg">Felix Rieseberg @felixrieseberg</a></cite>
-<div class="text"><p>Today is a big day! We're launching a ~ new ~ version of Claude Code in the desktop app. It's been redesigned from the ground up for parallel work and is a lot faster.</p>
-<p>It's been my main way to use Claude Code for the last few weeks.</p></div>
-</div>
-<div class="src"><a href="https://x.com/i/status/2044128194647994585">View on Twitter ↗</a></div>
-</article>
-<article class="item kind-bookmark" id="t2042580183681573279">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2042580183681573279"><time datetime="2026-04-10T12:27:19Z">Friday, April 10, 2026 · 14:27</time></a></div>
-<div class="other">
-<cite>Bookmarked from <a href="https://x.com/tadasgedgaudas">TadasG 💻 @tadasgedgaudas</a></cite>
-<div class="text"><p>Hey, yes this could definitely work, especially with $2k budget for creators.</p>
-<p>All you need to do:</p>
+<cite>Bookmarked from <a href="https://x.com/cesaralvarezll">César Álvarez @cesaralvarezll</a></cite>
+<div class="text bm-clamped"><p>This dating app is doing $800k/month and has one of the best onboarding flows I’ve seen in a while</p>
+<p>Onboarding</p>
 <ul>
-<li>input your app's url</li>
-<li>Setup $20 flat fee per post + $1 per 1k views</li>
-<li>get a few creators start posting for you</li>
+<li>Cute, memorable mascot</li>
+<li>Smooth animations and polished graphics</li>
+<li>Collects key user data naturally</li>
+<li>Builds a personality profile</li>
+<li>Shows a video demo of the app’s value</li>
 </ul>
-<p>best thing is that we will find creators in your niche, so the audience is targeted.</p></div>
+<p>Paywall</p>
+<ul>
+<li>Super vivid and dynamic</li>
+<li>6 different plan options</li>
+<li>Clear reasons why users upgrade</li>
+</ul>
+<p>Your onboarding is one of the biggest factors in conversion.</p>
+<p>The best apps obsess over every detail to make users feel excited before they even start using the product.</p>
+<p>Start building yours with Anything</p></div>
+<div class="more"><a href="https://x.com/i/status/2054569275667411216">Read the rest on Twitter ›</a></div>
 </div>
-<div class="src"><a href="https://x.com/i/status/2042580183681573279">View on Twitter ↗</a></div>
+<div class="src"><a href="https://x.com/i/status/2054569275667411216">View on Twitter ↗</a></div>
 </article>
-<article class="item kind-bookmark" id="t2042520007179911260">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2042520007179911260"><time datetime="2026-04-10T08:28:12Z">Friday, April 10, 2026 · 10:28</time></a></div>
+<article class="item kind-bookmark" id="t2054460080075194391">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2054460080075194391"><time datetime="2026-05-13T07:13:47Z">Wednesday, May 13, 2026 · 09:13</time></a></div>
 <div class="other">
-<cite>Bookmarked from <a href="https://x.com/tadasgedgaudas">TadasG 💻 @tadasgedgaudas</a></cite>
-<div class="text"><p>All a man needs</p></div>
+<cite>Bookmarked from <a href="https://x.com/rambuilds_">R𝛼m 🦅 @rambuilds_</a></cite>
+<div class="text bm-clamped"><p>15 AI related accounts you should follow on Twitter:</p>
+<p>1. <a class="mention" href="https://x.com/karpathy">@karpathy</a> <br>
+His tweets already create LLMs narratives that you later see on linkedin in 2 months. </p>
+<p>2. <a class="mention" href="https://x.com/fchollet">@fchollet</a> <br>
+posts thoughtful research on intelligence, benchmarks, and AI limitations. Keras creator + ARC-AGI</p>
+<p>3. <a class="mention" href="https://x.com/ylecun">@ylecun</a> <br>
+Yann LeCun is Deep learning pioneer &amp; Meta Chief AI Scientist; big-picture research takes and critiques (and drama). </p>
+<p>4. <a class="mention" href="https://x.com/AndrewYNg">@AndrewYNg</a>  <br>
+Andrew Ng is AI education legend; practical ML advice, courses, and real-world implementation. creator of deeplearning ai</p>
+<p>5 <a class="mention" href="https://x.com/rasbt">@rasbt</a>  <br>
+Sebastian Raschka posts on Practical ML/LLM implementations, &quot;build from scratch&quot; tutorials, and books. </p>
+<p>6. <a class="mention" href="https://x.com/dair_ai">@dair_ai</a>   <br>
+Weekly ML/AI paper threads and accessible research explainers (high-signal for staying current). </p>
+<p>7. <a class="mention" href="https://x.com/lilianweng">@lilianweng</a>   <br>
+Lilian Weng is  ex-OpenAI and her Lil'Log-style threads are good. has In-depth LLM research breakdowns</p>
+<p>8. <a class="mention" href="https://x.com/jeremyphoward">@jeremyphoward</a>   <br>
+posts interesting takes on AI/crypto news, and works on democratizing practical deep learning and accessible education. </p>
+<p>9. <a class="mention" href="https://x.com/simonw">@simonw</a>  <br>
+Simon post Practical LLM tools, takes, experiments, prompting, and engineering breakdowns. django co-founder</p>
+<p>10. <a class="mention" href="https://x.com/_akhaliq">@_akhaliq</a><br>
+ Curates the latest arXiv papers, model releases, and open-source AI drops.</p>
+<p>11. <a class="mention" href="https://x.com/ID_AA_Carmack">@ID_AA_Carmack</a>  <br>
+ AGI/low-level optimization takes that makes you think about the problem.</p>
+<p>12. <a class="mention" href="https://x.com/gwern">@gwern</a> <br>
+Really high-quality long-form AI research notes and essays.</p>
+<p>13. <a class="mention" href="https://x.com/goodside">@goodside</a> <br>
+ LLM evaluation, prompting research, and real capabilities testing</p>
+<p>14 <a class="mention" href="https://x.com/drfeifei">@drfeifei</a> <br>
+Computer vision pioneer; human-centered AI and spatial intelligence research</p>
+<p>15 <a class="mention" href="https://x.com/demishassabis">@demishassabis</a>  <br>
+Been following his work for 9 years. Demmis is my hope against google usurpating their power with AI. Demmis is google DeepMind's CEO</p>
+<p>Let me know who I missed guys and save it for future</p></div>
+<div class="more"><a href="https://x.com/i/status/2054460080075194391">Read the rest on Twitter ›</a></div>
 </div>
-<div class="src"><a href="https://x.com/i/status/2042520007179911260">View on Twitter ↗</a></div>
+<div class="src"><a href="https://x.com/i/status/2054460080075194391">View on Twitter ↗</a></div>
 </article>
-<article class="item kind-bookmark" id="t2042293490772546035">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2042293490772546035"><time datetime="2026-04-09T17:28:06Z">Thursday, April 9, 2026 · 19:28</time></a></div>
+<article class="item kind-bookmark" id="t2054260320151953645">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2054260320151953645"><time datetime="2026-05-12T18:00:01Z">Tuesday, May 12, 2026 · 20:00</time></a></div>
 <div class="other">
-<cite>Bookmarked from <a href="https://x.com/jacobshamberger">Jacob Shamberger @jacobshamberger</a></cite>
-<div class="text"><p>If this is you, DM me with your POV.</p></div>
+<cite>Bookmarked from <a href="https://x.com/EndrewBiz">Endrew Cruz @EndrewBiz</a></cite>
+<div class="text"><p>75 Days has the best onboarding I’ve ever seen</p>
+<p>30 screens + insane animations + fake graphs + make a “contract with you”</p></div>
 </div>
-<div class="src"><a href="https://x.com/i/status/2042293490772546035">View on Twitter ↗</a></div>
+<div class="src"><a href="https://x.com/i/status/2054260320151953645">View on Twitter ↗</a></div>
 </article>
-<article class="item kind-bookmark" id="t2042293469306147114">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2042293469306147114"><time datetime="2026-04-09T17:28:01Z">Thursday, April 9, 2026 · 19:28</time></a></div>
+<article class="item kind-hn" id="hn-48108778">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://news.ycombinator.com/item?id=48108778"><time datetime="2026-05-12T14:24:55Z">Tuesday, May 12, 2026 · 16:24</time></a></div>
 <div class="other">
-<cite>Bookmarked from <a href="https://x.com/jacobshamberger">Jacob Shamberger @jacobshamberger</a></cite>
-<div class="text"><p>We’re hiring for Markets <a class="mention" href="https://x.com/Polymarket">@Polymarket</a></p>
-<p>You'll identify what questions the world is asking and deploy markets to answer them.</p>
-<p>It requires editorial taste, deep understanding of the micro+macro landscape, obsessive understanding of market structure — &amp; being terminally online 🧵</p></div>
+<cite>Saved on Hacker News · submitted by <a href="https://news.ycombinator.com/user?id=azurewraith">azurewraith</a></cite>
+<div class="text"><p><a href="https://github.com/statewright/statewright">Show HN: Statewright – Visual state machines that make AI agents reliable</a> <span class="hn-domain">(github.com)</span></p></div>
+<div class="text bm-clamped"><p>Agentic problem solving in its current state is very brittle.  I fell in love with it, but it creates as many problems as it solves.<p>I&#x27;m Ben Cochran, I spent 20+ years in the trenches with full-stack Engineering, DevOps, high performance computing &amp; ML with stints at NVIDIA, AMD and various other organizations most recently as a Distinguished Engineer.<p>For agents to work reliably you either need massive parameter counts or massive context windows to keep the solution spaces workable. Most people are brute forcing reliability with bigger models and longer prompts.<p>What if I made the problem smaller instead of making the model bigger?<p>I took a different approach by using smaller models: models in the 13-20B parameter range and set them to task solving real SWE-bench problems. I constrained the tool and solution spaces using formal state machines. Each state in the machine defines which tools the model can access, how many iterations it gets and what transitions are valid. A planning state gets read-only tools.  An implementation state gets edit tools (scoped to prevent mega edits) and write friendly bash tools. The testing state gets bash but only for testing commands.  The model cannot physically skip steps or use the wrong tool at the wrong time. It is enforced via protocol, not via prompts.<p>The results were more promising than I would have expected. Across multiple model families irrespective of age (qwen-coder, gpt-oss, gemma4) and the improvements were consistent above the 13B parameter inflection point. Below that, models can navigate the state machine but can&#x27;t retain enough context to produce accurate edits. More on the research bit: <a href="https:&#x2F;&#x2F;statewright.ai&#x2F;research" rel="nofollow">https:&#x2F;&#x2F;statewright.ai&#x2F;research</a><p>Surprisingly this yielded improvements in frontier models as well. Haiku and Sonnet start to punch above their weight and Opus solves more reliably with fewer tokens and death spirals.  Fine tuning did not yield these kinds of functional improvements for me. The takeaway it seems is that context window utilization matters more than raw context size - a tightly scoped working context at each step outperforms a model given carte blanche over everything. Constraining LLMs which are non-idempotent by using deterministic code is a pattern that nobody is currently talking about.<p>So, I built Statewright. Its core is a Rust engine that evaluates state machine definitions: states, transitions, guards and tool restrictions.  Its orchestration doesn&#x27;t use an LLM, just enforces the state machine. On top of that is a plugin layer that integrates with Claude Code (and soon Codex, Cursor and others) via MCP.  When you activate a workflow, hooks enforce the guardrails per state automatically.  The model sees 5 tools available instead of dozens, gets clear instructions for the current phase and transitions when conditions are met.  Importantly it tells the model when it&#x27;s attempting to do something that isn&#x27;t in scope, incorrect or when it needs to try something else after getting stuck.<p>You can use your agent via MCP to build a state machine for you to solve a problem in your current context. The visual editor at statewright.ai lets you tweak these workflows in a graph view... You can clearly see the failure paths, the retry loops and the approval gates. State machines aren&#x27;t DAGs; they loop and retry, which is what agentic work actually needs.<p>Statewright is currently live with a free tier, try it out in Claude Code by running the following:<p>&#x2F;plugin marketplace add statewright&#x2F;statewright<p>&#x2F;plugin install statewright<p>&#x2F;reload-plugins<p>Then &quot;start the bugfix workflow&quot; or &#x2F;statewright start bugfix. You&#x27;ll need to paste your API key when prompted. The latest versions of Claude may complain -- paste the API key again and say you really mean it, Claude is just being cautious here.<p>Feedback is welcome on the workflow editor, the plugin experience, and tell me what workflows you&#x27;d want to build first. Agents are suggestions, states are laws.</div>
+<div class="more"><a href="https://news.ycombinator.com/item?id=48108778">Read the rest on Hacker News ›</a></div>
 </div>
-<div class="src"><a href="https://x.com/i/status/2042293469306147114">View on Twitter ↗</a></div>
+<div class="src"><a href="https://news.ycombinator.com/item?id=48108778">Discuss on Hacker News ↗</a></div>
 </article>
-<article class="item kind-bookmark" id="t2042270036887285905">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2042270036887285905"><time datetime="2026-04-09T15:54:54Z">Thursday, April 9, 2026 · 17:54</time></a></div>
+<article class="item kind-bookmark" id="t2054194650534064147">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/2054194650534064147"><time datetime="2026-05-12T13:39:04Z">Tuesday, May 12, 2026 · 15:39</time></a></div>
 <div class="other">
-<cite>Bookmarked from <a href="https://x.com/davidonchainx">david 🔛⛓️ @davidonchainx</a></cite>
-<div class="text"><p><a href="http://x.com/i/article/2042240437776207872">x.com/i/article/2042…</a></p></div>
+<cite>Bookmarked from <a href="https://x.com/thepatwalls">Pat Walls @thepatwalls</a></cite>
+<div class="text"><p>wow.</p>
+<p>just talked to a guy who had his first $80,000 month with his iOS app</p>
+<p>launched ~12 months ago</p>
+<p>he took a VERY popular app idea here in the US and localized to a country with only 10M population</p>
+<p>then, he brought on a very popular influencer/celeb in that country. they promoted his app and allowed him to run ads much cheaper than the competition</p>
+<p>but it wasn't a typical influencer deal. it was an equity/rev share deal!</p>
+<p>genius.</p>
+<p>i think this will become a huge trend (partnering with influencers/celebs on rev share)</p></div>
 </div>
-<div class="src"><a href="https://x.com/i/status/2042270036887285905">View on Twitter ↗</a></div>
-</article>
-<article class="item kind-hn" id="hn-47703108">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://news.ycombinator.com/item?id=47703108"><time datetime="2026-04-09T12:55:52Z">Thursday, April 9, 2026 · 14:55</time></a></div>
-<div class="other">
-<cite>Saved on Hacker News · submitted by <a href="https://news.ycombinator.com/user?id=podlp">podlp</a></cite>
-<div class="text"><p><a href="https://barrasso.me/posts/2026-04-09-on-device-coding-with-apple-intelligence/">Show HN: I built a local coding agent using Apple Intelligence</a> <span class="hn-domain">(barrasso.me)</span></p></div>
-<div class="text bm-clamped"><p>Hi HN! I built an on-device coding agent called Junco, designed to explore what&#x27;s possible using the AI (Apple Intelligence) you already have on your Mac.<p>Junco is a ~9MB Mach-O binary written entirely in Swift using the LanguageModelSession API. It&#x27;s primarily an exploration and learning exercise for me, but it&#x27;s also exciting to see what&#x27;s possible. A clear pattern emerged: deterministic scaffolding is critical to guiding a small model along. Whereas Claude Code can defer task decomposition to Opus 4.6, small models need a lot more hand-holding.<p>Of all the techniques I explored, the Compile-Verify-Fix (CVF) loop was clearly a winner. Even when I was just prompting the AFM directly, I always knew I would need some self-healing mechanism because the Apple Foundation Model (AFM) was not designed to code. When it wrote code, it was often indented strangely and riddled with minor syntax issues.<p>I initially set out to build a general-purpose coding agent, but given the AFM was not tuned for coding, I quickly realized that scope would never work so I focused specifically on Swift. It also helps that XCode ships with API headers that allow for on-device API signature discovery, since the model lacks recent world knowledge (the knowledge cutoff is probably around mid-2024).<p>So I wouldn&#x27;t recommend Junco anytime soon for production work. Make sure you&#x27;ve committed any changes before playing around with it. But conceptually the idea of a batteries-included, on-device coding agent shows real promise.</div>
-<div class="more"><a href="https://news.ycombinator.com/item?id=47703108">Read the rest on Hacker News ›</a></div>
-</div>
-<div class="src"><a href="https://news.ycombinator.com/item?id=47703108">Discuss on Hacker News ↗</a></div>
+<div class="src"><a href="https://x.com/i/status/2054194650534064147">View on Twitter ↗</a></div>
 </article>
 </section>
-<nav class="pager"><a href="/bookmarks/page/16/">‹ Newer</a><span class="n">Page 17 of 226</span><a href="/bookmarks/page/18/">Older ›</a></nav>
+<nav class="pager"><a href="/bookmarks/page/16/">‹ Newer</a><span class="n">Page 17 of 227</span><a href="/bookmarks/page/18/">Older ›</a></nav>
 <aside class="months-nav">
 <div class="group">
-<h3><a href="/bookmarks/">Bookmarks</a><span class="n">5,633</span></h3>
-<div class="y">2026<span class="n">599</span></div>
+<h3><a href="/bookmarks/">Bookmarks</a><span class="n">5,675</span></h3>
+<div class="y">2026<span class="n">641</span></div>
 <ul>
-<li><a href="/bookmarks/2026/11/">November</a> <span class="n">6</span></li>
+<li><a href="/bookmarks/2026/12/">December</a> <span class="n">19</span></li>
+<li><a href="/bookmarks/2026/11/">November</a> <span class="n">29</span></li>
 <li><a href="/bookmarks/2026/10/">October</a> <span class="n">18</span></li>
 <li><a href="/bookmarks/2026/09/">September</a> <span class="n">100</span></li>
 <li><a href="/bookmarks/2026/08/">August</a> <span class="n">98</span></li>

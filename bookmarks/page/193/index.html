@@ -30,305 +30,284 @@
 <header class="hero">
 <div class="eyebrow"><a href="/">Alexis Rondeau</a></div>
 <h1><a href="/bookmarks/">My bookmarks</a></h1>
-<p class="sub">5633 bookmarks · page 193 of 226</p>
+<p class="sub">5675 bookmarks · page 193 of 227</p>
 </header>
 <div class="wrap">
 <section class="feed bookmarks">
-<article class="item kind-bookmark" id="t1795104334922846480">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1795104334922846480"><time datetime="2024-05-27T14:46:39Z">Monday, May 27, 2024 · 16:46</time></a></div>
+<article class="item kind-bookmark" id="t1797183919470841867">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1797183919470841867"><time datetime="2024-06-02T08:30:11Z">Sunday, June 2, 2024 · 10:30</time></a></div>
 <div class="other">
-<cite>Bookmarked from <a href="https://x.com/tunguz">Bojan Tunguz @tunguz</a></cite>
-<div class="text"><p>It’s not just the health insurance tho. The older you get the more you realize how most of the trad economy is primarily a grift these days.</p></div>
+<cite>Bookmarked from <a href="https://x.com/itsandrewgao">andrew gao @itsandrewgao</a></cite>
+<div class="text"><p>a redditor cracked the code for getting iphone-realistic photos from <a class="mention" href="https://x.com/midjourney">@midjourney</a> (which is harder done than said!)</p>
+<p>u/MagicJourknee</p></div>
 </div>
-<div class="src"><a href="https://x.com/i/status/1795104334922846480">View on Twitter ↗</a></div>
+<div class="src"><a href="https://x.com/i/status/1797183919470841867">View on Twitter ↗</a></div>
 </article>
-<article class="item kind-bookmark" id="t1795076707386360227">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1795076707386360227"><time datetime="2024-05-27T12:56:52Z">Monday, May 27, 2024 · 14:56</time></a></div>
+<article class="item kind-bookmark" id="t1797153371226304941">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1797153371226304941"><time datetime="2024-06-02T06:28:47Z">Sunday, June 2, 2024 · 08:28</time></a></div>
 <div class="other">
-<cite>Bookmarked from <a href="https://x.com/ProfTomYeh">Tom Yeh @ProfTomYeh</a></cite>
-<div class="text bm-clamped"><p>Vector Database by Hand ✍️</p>
-<p>Vector databases are revolutionizing how we search and analyze complex data. They have become the backbone of Retrieval Augmented Generation (#RAG).</p>
-<p>How do vector databases work?</p>
-<p>[1] Given<br>
-↳ A dataset of three sentences, each has 3 words (or tokens)<br>
-↳ In practice, a dataset may contain millions or billions of sentences. The max number of tokens may be tens of thousands (e.g., 32,768 mistral-7b).</p>
-<p>Process &quot;how are you&quot;</p>
-<p>[2] 🟨 Word Embeddings<br>
-↳ For each word, look up corresponding word embedding vector from a table of 22 vectors, where 22 is the vocabulary size.<br>
-↳ In practice, the vocabulary size can be tens of thousands. The word embedding dimensions are in the thousands (e.g., 1024, 4096)</p>
-<p>[3] 🟩 Encoding<br>
-↳ Feed the sequence of word embeddings to an encoder to obtain a sequence of feature vectors, one per word.<br>
-↳ Here, the encoder is a simple one layer perceptron (linear layer + ReLU)<br>
-↳ In practice, the encoder is a transformer or one of its many variants.</p>
-<p>[4] 🟩 Mean Pooling<br>
-↳ Merge the sequence of feature vectors into a single vector using &quot;mean pooling&quot; which is to average across the columns.<br>
-↳ The result is a single vector. We often call it &quot;text embeddings&quot; or &quot;sentence embeddings.&quot;<br>
-↳ Other pooling techniques are possible, such as CLS. But mean pooling is the most common.</p>
-<p>[5] 🟦 Indexing<br>
-↳ Reduce the dimensions of the text embedding vector by a projection matrix. The reduction rate is 50% (4-&gt;2).<br>
-↳ In practice, the values in this projection matrix is much more random.<br>
-↳ The purpose is similar to that of hashing, which is to obtain a short representation to allow faster comparison and retrieval.<br>
-↳ The resulting dimension-reduced index vector is saved in the vector storage.</p>
-<p>[6] Process &quot;who are you&quot;<br>
-↳ Repeat [2]-[5]</p>
-<p>[7] Process &quot;who am I&quot;<br>
-↳ Repeat [2]-[5]</p>
-<p>Now we have indexed our dataset in the vector database.</p>
-<p>[8] 🟥 Query: &quot;am I you&quot;<br>
-↳ Repeat [2]-[5]<br>
-↳ The result is a 2-d query vector.</p>
-<p>[9] 🟥 Dot Products<br>
-↳ Take dot product between the query vector and database vectors. They are all 2-d.<br>
-↳ The purpose is to use dot product to estimate similarity. <br>
-↳  By transposing the query vector, this step becomes a matrix multiplication.</p>
-<p>[10] 🟥 Nearest Neighbor<br>
-↳ Find the largest dot product by linear scan.<br>
-↳ The sentence with the highest dot product is &quot;who am I&quot;<br>
-↳ In practice, because scanning billions of vectors is slow, we use an Approximate Nearest Neighbor (ANN) algorithm like the Hierarchical Navigable Small Worlds (HNSW).</p></div>
-<div class="more"><a href="https://x.com/i/status/1795076707386360227">Read the rest on Twitter ›</a></div>
+<cite>Bookmarked from <a href="https://x.com/tsoding">Тsфdiиg @tsoding</a></cite>
+<div class="text"><p>Using LLMs to develop software without good programming knowledge is like using Google Translate to write an article about Nuclear Physics in French while knowing neither Physics nor French.</p></div>
 </div>
-<div class="src"><a href="https://x.com/i/status/1795076707386360227">View on Twitter ↗</a></div>
+<div class="src"><a href="https://x.com/i/status/1797153371226304941">View on Twitter ↗</a></div>
 </article>
-<article class="item kind-bookmark" id="t1794994702917185614">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1794994702917185614"><time datetime="2024-05-27T07:31:01Z">Monday, May 27, 2024 · 09:31</time></a></div>
+<article class="item kind-bookmark" id="t1797122891068355010">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1797122891068355010"><time datetime="2024-06-02T04:27:40Z">Sunday, June 2, 2024 · 06:27</time></a></div>
 <div class="other">
-<cite>Bookmarked from <a href="https://x.com/HumanProgress">Human Progress @HumanProgress</a></cite>
-<div class="text"><p>&quot;When ChatGPT was released in November 2023, it could only be accessed through the cloud because the model behind it was downright enormous.</p>
-<p>Today I am running a similarly capable AI program on a Macbook Air, and it isn’t even warm.&quot;</p></div>
+<cite>Bookmarked from <a href="https://x.com/iso_morph">akira @iso_morph</a></cite>
+<div class="text"><p>y'all have been COMPLAINING</p>
+<p>so we added a full UI for you</p>
+<p>have fun you cli fearing heathens</p></div>
+</div>
+<div class="src"><a href="https://x.com/i/status/1797122891068355010">View on Twitter ↗</a></div>
+</article>
+<article class="item kind-bookmark" id="t1797121901242036279">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1797121901242036279"><time datetime="2024-06-02T04:23:44Z">Sunday, June 2, 2024 · 06:23</time></a></div>
+<div class="other">
+<cite>Bookmarked from <a href="https://x.com/personofswag">adam (6’4) 🇺🇸 @personofswag</a></cite>
+<div class="text"><p>bad news: to win, you need to be 10x better</p>
+<p>good news: so does everyone else</p></div>
+</div>
+<div class="src"><a href="https://x.com/i/status/1797121901242036279">View on Twitter ↗</a></div>
+</article>
+<article class="item kind-bookmark" id="t1796992894122787124">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1796992894122787124"><time datetime="2024-06-01T19:51:07Z">Saturday, June 1, 2024 · 21:51</time></a></div>
+<div class="other">
+<cite>Bookmarked from <a href="https://x.com/OutlawsPoetic">Poetic Outlaws @OutlawsPoetic</a></cite>
+<div class="text"><p>“A slave is one who waits <br>
+for someone to come <br>
+and free him.” </p>
+<p>― Ezra Pound</p></div>
+</div>
+<div class="src"><a href="https://x.com/i/status/1796992894122787124">View on Twitter ↗</a></div>
+</article>
+<article class="item kind-bookmark" id="t1796918462305935641">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1796918462305935641"><time datetime="2024-06-01T14:55:21Z">Saturday, June 1, 2024 · 16:55</time></a></div>
+<div class="other">
+<cite>Bookmarked from <a href="https://x.com/ludwigABAP">ludwig @ludwigABAP</a></cite>
+<div class="text"><p>daily reminder:</p>
+<p>all these &quot;big scary maths symbols are actually simpler to understand in code&quot; people need to read &quot;A Programmer's introduction to Mathematics&quot; by Jeremy Kun</p>
+<p>The whole book is about that</p></div>
+</div>
+<div class="src"><a href="https://x.com/i/status/1796918462305935641">View on Twitter ↗</a></div>
+</article>
+<article class="item kind-bookmark" id="t1796696625676771690">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1796696625676771690"><time datetime="2024-06-01T00:13:51Z">Saturday, June 1, 2024 · 02:13</time></a></div>
+<div class="other">
+<cite>Bookmarked from <a href="https://x.com/keerthanpg">Keerthana Gopalakrishnan @keerthanpg</a></cite>
+<div class="text"><p>Most engineers haven’t truly grasped how the nature of software development is fundamentally shifting in the age of AI. </p>
+<p>Adding features now looks increasingly like contributing data than writing code and that changes how you work &amp; how you measure progress as a developer.</p></div>
+</div>
+<div class="src"><a href="https://x.com/i/status/1796696625676771690">View on Twitter ↗</a></div>
+</article>
+<article class="item kind-bookmark" id="t1796664862031978571">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1796664862031978571"><time datetime="2024-05-31T22:07:38Z">Saturday, June 1, 2024 · 00:07</time></a></div>
+<div class="other">
+<cite>Bookmarked from <a href="https://x.com/johnrush">John Rush @johnrush</a></cite>
+<div class="text bm-clamped"><p>You can basically apply my startup method:<br>
+(I used it for most of my 24 projects)</p>
+<p>1. Build b2b tool for yourself &amp; be your own customer.</p>
+<p>2. Share publicly how you use it with great details.</p>
+<p>3. Produce educational content around your topic with your own examples. People will start following you and ask for advice.</p>
+<p>4. Offer early-stage founders a bundle: You + Your Tool. (I gave my users a free SEO audit and marketing help in the early days of ListingBott, SeoBot, and Index Rusher).</p>
+<p>5. Repeat 2-4 until you get to 10-50 clients.</p>
+<p>6. Now that you have enough happy early adopters, they will spread the word, and you’ll have organic growth.</p>
+<p>7. There are two potential failure points here:</p>
+<ul>
+<li>You can’t really satisfy yourself when using your own product. Iterate until satisfied.</li>
+</ul>
+<ul>
+<li>you don’t know enough about the topic to give valuable advice to your early adopters. So, learn and practice more.</li>
+</ul>
+<p>P.S. I didn't mention SEO, Directories, and other marketing channels because I've covered them in my other posts. If interested, browse my &quot;highlights&quot;.</p></div>
+<div class="more"><a href="https://x.com/i/status/1796664862031978571">Read the rest on Twitter ›</a></div>
+</div>
+<div class="src"><a href="https://x.com/i/status/1796664862031978571">View on Twitter ↗</a></div>
+</article>
+<article class="item kind-bookmark" id="t1796644046187766239">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1796644046187766239"><time datetime="2024-05-31T20:44:55Z">Friday, May 31, 2024 · 22:44</time></a></div>
+<div class="other">
+<cite>Bookmarked from <a href="https://x.com/vers_laLune">𝕧𝕖𝕣𝕤 𝕝𝕒 𝕃𝕦𝕟𝕖 @vers_laLune</a></cite>
+<div class="text"><p>I fucking told you niggas</p></div>
+</div>
+<div class="src"><a href="https://x.com/i/status/1796644046187766239">View on Twitter ↗</a></div>
+</article>
+<article class="item kind-bookmark" id="t1796618758712152425">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1796618758712152425"><time datetime="2024-05-31T19:04:26Z">Friday, May 31, 2024 · 21:04</time></a></div>
+<div class="other">
+<cite>Bookmarked from <a href="https://x.com/alliekmiller">Allie K. Miller @alliekmiller</a></cite>
+<div class="text"><p>So…this is wild.</p>
+<p>In five seconds, you can create a fully linked wikipedia page on any topic in the entire universe.</p>
+<p><a class="mention" href="https://x.com/perplexity_ai">@perplexity_ai</a> just dropped a new feature to Pro users called “Perplexity Pages”.</p>
+<p>Type in a topic, it automatically creates a webpage for it, with links and sources, you can publish it, share the link around, other people can access it, and other people can ASK FOLLOW UP QUESTIONS to the page. View count and followup count are public.</p>
+<p>Bit strange that these models are trained on wikipedia though…</p>
+<p>Here’s the one I made, check it out:</p></div>
 </div>
 <ul class="bare">
-<li><a href="https://humanprogress.org/pocket-sized-ai-models-could-unlock-a-new-era-of-computing/">↗ Pocket-Sized AI Models Could Unlock a New Era of Computing</a></li>
+<li><a href="https://www.perplexity.ai/page/Starting-a-Business-CRcN6k4PQjO3gXT4HnGngA">↗ Perplexity</a></li>
 </ul>
-<div class="src"><a href="https://x.com/i/status/1794994702917185614">View on Twitter ↗</a></div>
+<div class="src"><a href="https://x.com/i/status/1796618758712152425">View on Twitter ↗</a></div>
 </article>
-<article class="item kind-bookmark" id="t1794986903827267934">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1794986903827267934"><time datetime="2024-05-27T07:00:01Z">Monday, May 27, 2024 · 09:00</time></a></div>
+<article class="item kind-bookmark" id="t1796611351252517349">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1796611351252517349"><time datetime="2024-05-31T18:35:00Z">Friday, May 31, 2024 · 20:35</time></a></div>
 <div class="other">
-<cite>Bookmarked from <a href="https://x.com/engineers_feed">World of Engineering @engineers_feed</a></cite>
-<div class="text"><p>60s scientists: we sent humans to the moon! </p>
-<p>90s scientists: we cloned a sheep! We landed a robot on Mars! </p>
-<p>Scientists today: for the last time, Earth is not flat and nuclear power is safe!</p></div>
+<cite>Bookmarked from <a href="https://x.com/philosophy_life">philosophy for life @philosophy_life</a></cite>
+<div class="text"><p>“Man suffers only because he takes seriously what the gods made for fun.”</p>
+<p>― Alan Wilson Watts</p></div>
 </div>
-<div class="src"><a href="https://x.com/i/status/1794986903827267934">View on Twitter ↗</a></div>
+<div class="src"><a href="https://x.com/i/status/1796611351252517349">View on Twitter ↗</a></div>
 </article>
-<article class="item kind-bookmark" id="t1794942760648413216">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1794942760648413216"><time datetime="2024-05-27T04:04:37Z">Monday, May 27, 2024 · 06:04</time></a></div>
+<article class="item kind-bookmark" id="t1796557248703119712">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1796557248703119712"><time datetime="2024-05-31T15:00:01Z">Friday, May 31, 2024 · 17:00</time></a></div>
 <div class="other">
-<cite>Bookmarked from <a href="https://x.com/curiouswavefn">Ash Jogalekar @curiouswavefn</a></cite>
-<div class="text"><p>You can think of this book in two ways. One is as a book about mathematics and physics. The other is as a book of magic spells which unlock the secrets of the universe.</p>
-<p>Both these ways of thinking are equally valid.</p></div>
+<cite>Bookmarked from <a href="https://x.com/MindTendencies2">Inner Practitioner @MindTendencies2</a></cite>
+<div class="text"><p>Manipulation is when they disturb your peace, provoke you, trigger your mental health, and then blame you for your negative reactions.</p></div>
 </div>
-<div class="src"><a href="https://x.com/i/status/1794942760648413216">View on Twitter ↗</a></div>
+<div class="src"><a href="https://x.com/i/status/1796557248703119712">View on Twitter ↗</a></div>
 </article>
-<article class="item kind-bookmark" id="t1794929230523891987">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1794929230523891987"><time datetime="2024-05-27T03:10:51Z">Monday, May 27, 2024 · 05:10</time></a></div>
+<article class="item kind-bookmark" id="t1796534911920480568">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1796534911920480568"><time datetime="2024-05-31T13:31:15Z">Friday, May 31, 2024 · 15:31</time></a></div>
 <div class="other">
-<cite>Bookmarked from <a href="https://x.com/emollick">Ethan Mollick @emollick</a></cite>
-<div class="text"><p>Generations are a pretty garbage concept.</p></div>
+<cite>Bookmarked from <a href="https://x.com/Theholisticpsyc">Dr. Nicole LePera @Theholisticpsyc</a></cite>
+<div class="text"><p>Someone needs to hear this: having people walk on egg shells because of your anger is a form of emotional abuse.</p></div>
 </div>
-<div class="src"><a href="https://x.com/i/status/1794929230523891987">View on Twitter ↗</a></div>
+<div class="src"><a href="https://x.com/i/status/1796534911920480568">View on Twitter ↗</a></div>
 </article>
-<article class="item kind-bookmark" id="t1794868338906341804">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1794868338906341804"><time datetime="2024-05-26T23:08:53Z">Monday, May 27, 2024 · 01:08</time></a></div>
+<article class="item kind-bookmark" id="t1796528890787311788">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1796528890787311788"><time datetime="2024-05-31T13:07:20Z">Friday, May 31, 2024 · 15:07</time></a></div>
 <div class="other">
-<cite>Bookmarked from <a href="https://x.com/nixcraft">nixCraft 🐧 @nixcraft</a></cite>
-<div class="text"><p>Google Ad from 1998.</p></div>
+<cite>Bookmarked from <a href="https://x.com/chrisalbon">Chris Albon @chrisalbon</a></cite>
+<div class="text"><p>I give this book to everyone. Tufte works through hundreds of syntax patterns and their effects on the reader, using real examples drawn from every type of writing imaginable.</p>
+<p>This book is a fucking joy.</p></div>
 </div>
-<div class="src"><a href="https://x.com/i/status/1794868338906341804">View on Twitter ↗</a></div>
+<div class="src"><a href="https://x.com/i/status/1796528890787311788">View on Twitter ↗</a></div>
 </article>
-<article class="item kind-bookmark" id="t1794848226383655284">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1794848226383655284"><time datetime="2024-05-26T21:48:58Z">Sunday, May 26, 2024 · 23:48</time></a></div>
+<article class="item kind-bookmark" id="t1796489727962669285">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1796489727962669285"><time datetime="2024-05-31T10:31:42Z">Friday, May 31, 2024 · 12:31</time></a></div>
 <div class="other">
-<cite>Bookmarked from <a href="https://x.com/ProfTomYeh">Tom Yeh @ProfTomYeh</a></cite>
-<div class="text"><p>4. Activation - AI by Hand✍️Workbook Series     </p>
-<p>I share original hand calculation exercises like this, with 36K followers on LinkedIn.  I just started sharing on X.    </p>
-<p>If you find this workbook helpful, <br>
-[Follow] me for more!</p></div>
+<cite>Bookmarked from <a href="https://x.com/runaway_vol">Blair Dulder CPA™ 🧃 @runaway_vol</a></cite>
+<div class="text"><p>todays topic, innovation:</p>
+<p>Europe:                                        USA:</p></div>
 </div>
-<div class="src"><a href="https://x.com/i/status/1794848226383655284">View on Twitter ↗</a></div>
+<div class="src"><a href="https://x.com/i/status/1796489727962669285">View on Twitter ↗</a></div>
 </article>
-<article class="item kind-bookmark" id="t1794845547825967123">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1794845547825967123"><time datetime="2024-05-26T21:38:19Z">Sunday, May 26, 2024 · 23:38</time></a></div>
+<article class="item kind-bookmark" id="t1796428932432216286">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1796428932432216286"><time datetime="2024-05-31T06:30:08Z">Friday, May 31, 2024 · 08:30</time></a></div>
 <div class="other">
-<cite>Bookmarked from <a href="https://x.com/neuromichael">Michael Ferguson 🧠😇🕊 @neuromichael</a></cite>
-<div class="text"><p>Previously unseen details of human brain structure revealed. Featured image: a single neuron with ~5,600 of the nerve fibers that connect to it. </p>
-<p>I feel overwhelming awe at nature's complexity and order.</p></div>
+<cite>Bookmarked from <a href="https://x.com/stephsmithio">Steph Smith @stephsmithio</a></cite>
+<div class="text"><p>This creator whipped up these characters, music, and animations with a mix of AI (KritaAI, Udio, ComfyUI) and non-AI tools (Adobe Character Animator)</p>
+<p>Creating is about to get sooo fun</p></div>
 </div>
-<ul class="bare">
-<li><a href="https://www.nih.gov/news-events/nih-research-matters/study-reveals-unseen-details-human-brain-structure">↗ nih.gov/news-events/ni…</a></li>
-</ul>
-<div class="src"><a href="https://x.com/i/status/1794845547825967123">View on Twitter ↗</a></div>
+<div class="src"><a href="https://x.com/i/status/1796428932432216286">View on Twitter ↗</a></div>
 </article>
-<article class="item kind-bookmark" id="t1794751308219695108">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1794751308219695108"><time datetime="2024-05-26T15:23:51Z">Sunday, May 26, 2024 · 17:23</time></a></div>
+<article class="item kind-bookmark" id="t1796417611452067967">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1796417611452067967"><time datetime="2024-05-31T05:45:09Z">Friday, May 31, 2024 · 07:45</time></a></div>
 <div class="other">
-<cite>Bookmarked from <a href="https://x.com/khoomeik">Rohan Pandey @khoomeik</a></cite>
-<div class="text"><p>If you're familiar with scaling laws <a class="mention" href="https://x.com/hendrycks">@hendrycks</a>, this clause looks like either negligence or regulatory capture.</p>
-<p>compute != performance</p>
-<p>The definition of &quot;covered model&quot; in Sec. 3f2 regulates ALL models subsequent to a single bad training run at &gt;1e26 FLOPs.</p></div>
+<cite>Bookmarked from <a href="https://x.com/AISafetyMemes">AI Notkilleveryoneism Memes ⏸️ @AISafetyMemes</a></cite>
+<div class="text bm-clamped"><p>GPT-4 just surpassed adult human performance at THEORY OF MIND tasks (basically, mind reading)</p>
+<p>And this is just GPT-4! Imagine GPT-5... and, if we're still here to see it, GPT-6.</p>
+<p>Soon, AIs will think we're as slow as plants. PLANTS.</p>
+<p>And… um… most people don't know this, but we still have almost NO IDEA what's going on in their minds?</p>
+<p>....and they're getting smarter MUCH faster than we're learning to see what's in their heads?</p>
+<p>...and we're whizzing by every fire alarm we have?</p>
+<p>Do you feel... good... about our ability to stay in control of this species forever, when they're 1000x smarter than us?</p>
+<p>...when they soon outnumber us 100000 to 1 (because it costs ~$0 to make a copy)?</p>
+<p>...when 2 of the 3 most cited AI scientists of all time think AIs may be sentient? And might rebel and slaughter us all? Within 4 YEARS?</p>
+<p>Do you feel... good... about the fact that humanity is currently allocating near zero resources to this problem?</p></div>
+<div class="more"><a href="https://x.com/i/status/1796417611452067967">Read the rest on Twitter ›</a></div>
 </div>
-<div class="src"><a href="https://x.com/i/status/1794751308219695108">View on Twitter ↗</a></div>
+<div class="src"><a href="https://x.com/i/status/1796417611452067967">View on Twitter ↗</a></div>
 </article>
-<article class="item kind-bookmark" id="t1794702829103309291">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1794702829103309291"><time datetime="2024-05-26T12:11:13Z">Sunday, May 26, 2024 · 14:11</time></a></div>
+<article class="item kind-bookmark" id="t1796262291739939265">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1796262291739939265"><time datetime="2024-05-30T19:27:57Z">Thursday, May 30, 2024 · 21:27</time></a></div>
 <div class="other">
-<cite>Bookmarked from <a href="https://x.com/ProfTomYeh">Tom Yeh @ProfTomYeh</a></cite>
-<div class="text bm-clamped"><p>Transformer by Hand✍️</p>
-<p>To study the transformer architecture, it is like opening up the hood of a car and seeing all sorts of engine parts: embeddings, positional encoding, feed-forward network, attention weighting, self-attention, cross-attention, multi-head attention, layer norm, skip connections, softmax, linear, Nx, shifted right, query, key, value, masking. This list of jargons feels overwhelming!</p>
-<p>What are the key parts that really make the transformer (🚗) run?</p>
-<p>In my opinion, the 🔑 key is the combination of: [attention weighting] and [feed-forward network].</p>
-<p>All the other parts are enhancements to make the transformer (🚗) run faster and longer, which is still important because those enhancements are what lead us to &quot;large&quot; language models. 🚗 -&gt; 🚚</p>
-<p>Walkthrough</p>
-<p>[1] Given<br>
-↳ Input features from the previous block (5 positions)</p>
-<p>[2] Attention<br>
-↳ Feed all 5 features to a query-key attention module (QK) to obtain an attention weight matrix (A). I will skip the details of this module. In a follow-up post I will unpack this module.</p>
-<p>[3] Attention Weighting<br>
-↳ Multiply the input features with the attention weight matrix to obtain attention weighted features (Z). Note that there are still 5 positions.<br>
-↳ The effect is to combine features across positions (horizontally), in this case, X1 := X1 + X2, X2 := X2 + X3....etc.</p>
-<p>[4] FFN: First Layer<br>
-↳ Feed all 5 attention weighted features into the first layer.<br>
-↳ Multiply these features with the weights and biases.<br>
-↳ The effect is to combine features across feature dimensions (vertically).<br>
-↳ The dimensionality of each feature is increased from 3 to 4.<br>
-↳ Note that each position is processed by the same weight matrix. This is what the term &quot;position-wise&quot; is referring to.<br>
-↳ Note that the FFN is essentially a multi layer perceptron.</p>
-<p>[5] ReLU<br>
-↳ Negative values are set to zeros by ReLU.</p>
-<p>[6] FFN: Second Layer<br>
-↳ Feed all 5 features (d=3) into the second layer.<br>
-↳ The dimensionality of each feature is decreased from 4 back to 3.<br>
-↳ The output is fed to the next block to repeat this process.<br>
-↳ Note that the next block would have a completely separate set of parameters.</p>
-<p>Together, the two key parts: attention and FFN, transform features both across positions and across feature dimensions. This is what makes the transformer (🚗) run!</p></div>
-<div class="more"><a href="https://x.com/i/status/1794702829103309291">Read the rest on Twitter ›</a></div>
+<cite>Bookmarked from <a href="https://x.com/kimmonismus">Chubby♨️ @kimmonismus</a></cite>
+<div class="text bm-clamped"><p>It was foreseeable and only a matter of time. Soon we will be able to prompt our own series and films, and even computer games. Something like: &quot;Create me a horror movie that has a protagonist who suffers from depression and is in love with the daughter of a rich family&quot; - and the AI will create it. The same with computer games.<br>
+Movies and games are becoming something very individual. It is exciting to see how the costs will be. If it no longer requires actors, if it no longer requires video game programmers, but only an AI that has costs for generating the games and films, how cheap or expensive will it be?<br>
+Culturally, too, completely new questions arise: if we all watch different things, will there still be cinemas? Will &quot;watching movies&quot; even have the character of a social element, or will we become culturally isolated?<br>
+What about violence? Pornography? If no real people suffer, no one is harmed, what is the limit of what can be shown?<br>
+All in all, completely new ethical questions are arising. And to be honest, we should address these questions sooner rather than later. The time to debate them socially is now.</p></div>
+<div class="more"><a href="https://x.com/i/status/1796262291739939265">Read the rest on Twitter ›</a></div>
 </div>
-<div class="src"><a href="https://x.com/i/status/1794702829103309291">View on Twitter ↗</a></div>
+<div class="src"><a href="https://x.com/i/status/1796262291739939265">View on Twitter ↗</a></div>
 </article>
-<article class="item kind-bookmark" id="t1794699743064621365">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1794699743064621365"><time datetime="2024-05-26T11:58:57Z">Sunday, May 26, 2024 · 13:58</time></a></div>
+<article class="item kind-bookmark" id="t1796226909292138506">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1796226909292138506"><time datetime="2024-05-30T17:07:22Z">Thursday, May 30, 2024 · 19:07</time></a></div>
 <div class="other">
-<cite>Bookmarked from <a href="https://x.com/hamptonism">ₕₐₘₚₜₒₙ @hamptonism</a></cite>
-<div class="text"><p>asleep.</p></div>
+<cite>Bookmarked from <a href="https://x.com/marcrandolph">Marc Randolph @marcrandolph</a></cite>
+<div class="text"><p>When you find people who are as motivated by the mission as they are by the money, don’t let them go.</p></div>
 </div>
-<div class="src"><a href="https://x.com/i/status/1794699743064621365">View on Twitter ↗</a></div>
+<div class="src"><a href="https://x.com/i/status/1796226909292138506">View on Twitter ↗</a></div>
 </article>
-<article class="item kind-bookmark" id="t1794687136828101042">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1794687136828101042"><time datetime="2024-05-26T11:08:51Z">Sunday, May 26, 2024 · 13:08</time></a></div>
+<article class="item kind-bookmark" id="t1796225407706075412">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1796225407706075412"><time datetime="2024-05-30T17:01:24Z">Thursday, May 30, 2024 · 19:01</time></a></div>
 <div class="other">
-<cite>Bookmarked from <a href="https://x.com/tunguz">Bojan Tunguz @tunguz</a></cite>
-<div class="text"><p>There is a lesson somewhere in there.</p></div>
+<cite>Bookmarked from <a href="https://x.com/lovedropx">love drops @lovedropx</a></cite>
+<div class="text"><p><a href="https://t.co/r4Y4BFwyDY">t.co/r4Y4BFwyDY</a></p></div>
 </div>
-<div class="src"><a href="https://x.com/i/status/1794687136828101042">View on Twitter ↗</a></div>
+<div class="src"><a href="https://x.com/i/status/1796225407706075412">View on Twitter ↗</a></div>
 </article>
-<article class="item kind-bookmark" id="t1794428878804660432">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1794428878804660432"><time datetime="2024-05-25T18:02:38Z">Saturday, May 25, 2024 · 20:02</time></a></div>
+<article class="item kind-bookmark" id="t1796196677679710560">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1796196677679710560"><time datetime="2024-05-30T15:07:14Z">Thursday, May 30, 2024 · 17:07</time></a></div>
 <div class="other">
-<cite>Bookmarked from <a href="https://x.com/hnshah">Hiten Shah @hnshah</a></cite>
-<div class="text"><p>These two images explain the complexity of decision making as a group scales.</p></div>
+<cite>Bookmarked from <a href="https://x.com/thatguybg">brett goldstein @thatguybg</a></cite>
+<div class="text"><p>to build a successful startup you need to hire smart people who believe in your mission and give them all the information they need to thrive.</p>
+<p>John Collison is spot on here about transparency -</p></div>
 </div>
-<div class="src"><a href="https://x.com/i/status/1794428878804660432">View on Twitter ↗</a></div>
+<div class="src"><a href="https://x.com/i/status/1796196677679710560">View on Twitter ↗</a></div>
 </article>
-<article class="item kind-bookmark" id="t1794413431799648288">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1794413431799648288"><time datetime="2024-05-25T17:01:15Z">Saturday, May 25, 2024 · 19:01</time></a></div>
+<article class="item kind-bookmark" id="t1796193457662214651">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1796193457662214651"><time datetime="2024-05-30T14:54:26Z">Thursday, May 30, 2024 · 16:54</time></a></div>
 <div class="other">
-<cite>Bookmarked from <a href="https://x.com/ldenoue">Laurent Denoue @ldenoue</a></cite>
-<div class="text"><p><a class="mention" href="https://x.com/GroqInc">@GroqInc</a> whisper-large-v3 is insanely fast! 30 minutes of audio transcribed in 20 seconds! 🤯</p></div>
+<cite>Bookmarked from <a href="https://x.com/sawyerhood">Sawyer Hood @sawyerhood</a></cite>
+<div class="text"><p>I've just open-sourced my tlbrowse demo! You can generate imagined websites on an infinite <a class="mention" href="https://x.com/tldraw">@tldraw</a>  canvas.</p></div>
 </div>
-<div class="src"><a href="https://x.com/i/status/1794413431799648288">View on Twitter ↗</a></div>
+<div class="src"><a href="https://x.com/i/status/1796193457662214651">View on Twitter ↗</a></div>
 </article>
-<article class="item kind-bookmark" id="t1794338012421398614">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1794338012421398614"><time datetime="2024-05-25T12:01:34Z">Saturday, May 25, 2024 · 14:01</time></a></div>
+<article class="item kind-bookmark" id="t1796147169650761937">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1796147169650761937"><time datetime="2024-05-30T11:50:30Z">Thursday, May 30, 2024 · 13:50</time></a></div>
 <div class="other">
-<cite>Bookmarked from <a href="https://x.com/thetechbrother">Yuval Steuer @thetechbrother</a></cite>
-<div class="text"><p>it's time to build.</p></div>
+<cite>Bookmarked from <a href="https://x.com/StartupArchive_">Startup Archive @StartupArchive_</a></cite>
+<div class="text bm-clamped"><p>NVIDIA CEO Jensen Huang: “I really discourage 1-on-1s”</p>
+<p>Jensen famously has 60 direct reports. When Stripe founder Patrick Collison points out that this isn’t conventionally considered best practice, Jensen shares his reasoning:</p>
+<p>“I don’t do 1-on-1s, and almost everything I say, I say to everybody all the time. I don’t really believe there’s any information that I operate on that only one or two people should hear about… I believe that when you give everybody equal access to information, that empowers people. And so that’s number one… Number two, if the CEO’s direct staff is 60 people, the number of layers you’ve removed in a company is probably something like seven.”</p>
+<p>Patrick offers to steal man the other side of the argument:</p>
+<p>“1-on-1s are where you provide coaching, where you maybe talk through personal goals and career advancement, where maybe you give feedback on something that you see somebody systematically not doing so well… Do you not do those things or do you do them in a different way?”</p>
+<p>Jensen responds:</p>
+<p>“I give you feedback right there in front of everybody. In fact, this is a really big deal. First of all, feedback is learning. For what reason are you the only person who should learn this?… We should all learn from that opportunity… Half the time I’m not right, but for me to reason through it in front of everybody helps everybody learn how to reason through it. The problem I have with 1-on-1s and taking feedback aside is you deprive a whole bunch of people that same learning. Learning from other people’s mistakes is the best way to learn.”</p>
+<p>Video Source: <a class="mention" href="https://x.com/stripe">@stripe</a></p></div>
+<div class="more"><a href="https://x.com/i/status/1796147169650761937">Read the rest on Twitter ›</a></div>
 </div>
-<div class="src"><a href="https://x.com/i/status/1794338012421398614">View on Twitter ↗</a></div>
+<div class="src"><a href="https://x.com/i/status/1796147169650761937">View on Twitter ↗</a></div>
 </article>
-<article class="item kind-bookmark" id="t1794309813125697923">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1794309813125697923"><time datetime="2024-05-25T10:09:30Z">Saturday, May 25, 2024 · 12:09</time></a></div>
+<article class="item kind-bookmark" id="t1796134483990851720">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1796134483990851720"><time datetime="2024-05-30T11:00:06Z">Thursday, May 30, 2024 · 13:00</time></a></div>
 <div class="other">
-<cite>Bookmarked from <a href="https://x.com/AlexReibman">Alex Reibman 🖇️ @AlexReibman</a></cite>
-<div class="text"><p>The Paris <a class="mention" href="https://x.com/MistralAI">@MistralAI</a> x <a class="mention" href="https://x.com/cerebral_valley">@cerebral_valley</a> hackathon is on 🇫🇷</p></div>
+<cite>Bookmarked from <a href="https://x.com/kylegawley">Kyle Gawley @kylegawley</a></cite>
+<div class="text"><p>I started 15+ software products, only 2 were successful</p>
+<p>The one thing that stands out is the 2 that worked got traction quickly and easily</p>
+<p>I didn't have to grind it out to find the first customers, it was relatively easy</p>
+<p>The rest were tough to get any users</p></div>
 </div>
-<div class="src"><a href="https://x.com/i/status/1794309813125697923">View on Twitter ↗</a></div>
+<div class="src"><a href="https://x.com/i/status/1796134483990851720">View on Twitter ↗</a></div>
 </article>
-<article class="item kind-bookmark" id="t1794302687577845973">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1794302687577845973"><time datetime="2024-05-25T09:41:11Z">Saturday, May 25, 2024 · 11:41</time></a></div>
+<article class="item kind-bookmark" id="t1796119369090781372">
+<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1796119369090781372"><time datetime="2024-05-30T10:00:02Z">Thursday, May 30, 2024 · 12:00</time></a></div>
 <div class="other">
-<cite>Bookmarked from <a href="https://x.com/tldraw">tldraw @tldraw</a></cite>
-<div class="text"><p><a class="mention" href="https://x.com/dennizor">@dennizor</a> hearing reports that the future of coding crowd has got their hands on this</p></div>
+<cite>Bookmarked from <a href="https://x.com/xxivorys">veena 🖤 @xxivorys</a></cite>
+<div class="text"><p>“i just don’t want that for myself anymore” is a valid reason to stop anything</p></div>
 </div>
-<div class="src"><a href="https://x.com/i/status/1794302687577845973">View on Twitter ↗</a></div>
-</article>
-<article class="item kind-bookmark" id="t1794298256085909507">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1794298256085909507"><time datetime="2024-05-25T09:23:35Z">Saturday, May 25, 2024 · 11:23</time></a></div>
-<div class="other">
-<cite>Bookmarked from <a href="https://x.com/tldraw">tldraw @tldraw</a></cite>
-<div class="text"><p>slaps roof of canvas</p></div>
-</div>
-<div class="src"><a href="https://x.com/i/status/1794298256085909507">View on Twitter ↗</a></div>
-</article>
-<article class="item kind-bookmark" id="t1794186644851208658">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1794186644851208658"><time datetime="2024-05-25T02:00:05Z">Saturday, May 25, 2024 · 04:00</time></a></div>
-<div class="other">
-<cite>Bookmarked from <a href="https://x.com/staticmaker1">staticmaker @staticmaker1</a></cite>
-<div class="text"><p>&quot;First, only hire when you're certain it's necessary and beneficial. Second, conserve your resources and spend wisely - the hardest part isn't building the product but selling it.&quot;</p>
-<p>we interviewed the founder of Calendesk.</p>
-<p>link below 👇</p></div>
-</div>
-<div class="src"><a href="https://x.com/i/status/1794186644851208658">View on Twitter ↗</a></div>
-</article>
-<article class="item kind-bookmark" id="t1794171765880664505">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1794171765880664505"><time datetime="2024-05-25T01:00:57Z">Saturday, May 25, 2024 · 03:00</time></a></div>
-<div class="other">
-<cite>Bookmarked from <a href="https://x.com/emollick">Ethan Mollick @emollick</a></cite>
-<div class="text"><p>A really intriguing set of findings of AI researchers that needs more exploration, replication, and expansion: AI agents given personalities and backgrounds, and placed into a virtual formal organization (with CEOs, VPs, etc.) outperform normal AI in doing complex tasks.</p></div>
-</div>
-<div class="src"><a href="https://x.com/i/status/1794171765880664505">View on Twitter ↗</a></div>
-</article>
-<article class="item kind-bookmark" id="t1794065248984396013">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1794065248984396013"><time datetime="2024-05-24T17:57:42Z">Friday, May 24, 2024 · 19:57</time></a></div>
-<div class="other">
-<cite>Bookmarked from <a href="https://x.com/dennizor">𝒅𝒆𝒏𝒊𝒛𝒆𝒏 @dennizor</a></cite>
-<div class="text"><p>Annnd we have a timer! With a reset switch. </p>
-<p>The propagator model was described as a new &quot;substrate for computation&quot; by Alexey Radul in his 2009 paper. It's having a bit of a resurgence now that people are seeing what it can do... (everything).</p>
-<p>Made in <a class="mention" href="https://x.com/tldraw">@tldraw</a> + custom code</p></div>
-</div>
-<div class="src"><a href="https://x.com/i/status/1794065248984396013">View on Twitter ↗</a></div>
-</article>
-<article class="item kind-bookmark" id="t1794056176885461144">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1794056176885461144"><time datetime="2024-05-24T17:21:39Z">Friday, May 24, 2024 · 19:21</time></a></div>
-<div class="other">
-<cite>Bookmarked from <a href="https://x.com/growing_daniel">Daniel @growing_daniel</a></cite>
-<div class="text"><p>Nobody wants to tell you this but you don't have to solve society's problems. You can just create new technologies that make those problems irrelevant.</p></div>
-</div>
-<div class="src"><a href="https://x.com/i/status/1794056176885461144">View on Twitter ↗</a></div>
-</article>
-<article class="item kind-bookmark" id="t1794015048144199957">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1794015048144199957"><time datetime="2024-05-24T14:38:13Z">Friday, May 24, 2024 · 16:38</time></a></div>
-<div class="other">
-<cite>Bookmarked from <a href="https://x.com/ProfFeynman">Prof. Feynman @ProfFeynman</a></cite>
-<div class="text"><p>We are never definitely right, we can only be sure we are wrong.</p></div>
-</div>
-<div class="src"><a href="https://x.com/i/status/1794015048144199957">View on Twitter ↗</a></div>
-</article>
-<article class="item kind-bookmark" id="t1794006820748394868">
-<div class="meta"><span class="kind">Bookmark</span><a class="when" href="https://x.com/i/status/1794006820748394868"><time datetime="2024-05-24T14:05:31Z">Friday, May 24, 2024 · 16:05</time></a></div>
-<div class="other">
-<cite>Bookmarked from <a href="https://x.com/tldraw">tldraw @tldraw</a></cite>
-<div class="text"><p>hello here i am</p></div>
-</div>
-<div class="src"><a href="https://x.com/i/status/1794006820748394868">View on Twitter ↗</a></div>
+<div class="src"><a href="https://x.com/i/status/1796119369090781372">View on Twitter ↗</a></div>
 </article>
 </section>
-<nav class="pager"><a href="/bookmarks/page/192/">‹ Newer</a><span class="n">Page 193 of 226</span><a href="/bookmarks/page/194/">Older ›</a></nav>
+<nav class="pager"><a href="/bookmarks/page/192/">‹ Newer</a><span class="n">Page 193 of 227</span><a href="/bookmarks/page/194/">Older ›</a></nav>
 <aside class="months-nav">
 <div class="group">
-<h3><a href="/bookmarks/">Bookmarks</a><span class="n">5,633</span></h3>
-<div class="y">2026<span class="n">599</span></div>
+<h3><a href="/bookmarks/">Bookmarks</a><span class="n">5,675</span></h3>
+<div class="y">2026<span class="n">641</span></div>
 <ul>
-<li><a href="/bookmarks/2026/11/">November</a> <span class="n">6</span></li>
+<li><a href="/bookmarks/2026/12/">December</a> <span class="n">19</span></li>
+<li><a href="/bookmarks/2026/11/">November</a> <span class="n">29</span></li>
 <li><a href="/bookmarks/2026/10/">October</a> <span class="n">18</span></li>
 <li><a href="/bookmarks/2026/09/">September</a> <span class="n">100</span></li>
 <li><a href="/bookmarks/2026/08/">August</a> <span class="n">98</span></li>
