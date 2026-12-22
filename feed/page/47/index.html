@@ -26,15 +26,64 @@
 
 </head>
 <body>
-<nav class="topnav"><a href="/">Home</a><a href="/about/">About</a><a href="/autoresearch/">Autoresearch</a><a href="/feed/">Newsfeed</a><a href="/books/">Bookshelf</a><a href="/bookmarks/">Bookmarks</a><a rel="me" class="cta" href="https://www.linkedin.com/in/alexis-rondeau-2099nyc/">Let's connect on LinkedIn!</a></nav>
+<nav class="topnav"><a href="/">Home</a><a href="/about/">About</a><a href="/autoresearch/">Autoresearch</a><a href="/feed/">News</a><a href="/books/">Books</a><a href="/bookmarks/">Links</a><a rel="me" class="cta" href="https://www.linkedin.com/in/alexis-rondeau-2099nyc/">Let's connect on LinkedIn!</a></nav>
 <header class="hero">
 <div class="eyebrow"><a href="/">Alexis Rondeau</a></div>
 <h1><a href="/feed/">My newsfeed</a></h1>
 <p class="lede">Everything I post, write, build and read, in the order it happened: dispatches from Twitter, posts and comments from Hacker News, videos from YouTube, my notes, my code on GitHub and the books I read on Kindle, archived here in full so they outlive the platforms.</p>
-<p class="sub">1270 dispatches since January 2012 · page 47 of 51</p>
+<p class="sub">1271 dispatches since January 2012 · page 47 of 51</p>
 </header>
 <div class="wrap">
 <section class="feed">
+<article class="item kind-note" id="n-how-i-ve-rebuilt-the-giraffe-app-with-tdd-and-speed-in-mind">
+<div class="meta"><span class="kind">Note</span><a class="when" href="/notes/how-i-ve-rebuilt-the-giraffe-app-with-tdd-and-speed-in-mind/"><time datetime="2018-11-06T23:00:00Z">Wednesday, November 7, 2018 · 00:00</time></a></div>
+<h2 class="note-title"><a href="/notes/how-i-ve-rebuilt-the-giraffe-app-with-tdd-and-speed-in-mind/">How I’ve Rebuilt the Giraffe App with TDD and Speed In Mind</a></h2>
+<div class="text note-body clamped">
+<p>Background: As you may have seen, I built myself a goal-setting, planning and execution app that helps me to consistently, every day, work towards my dreams. After reading several motivational books, they usually would boil down to the advice to “Set a goal, make a plan and make progress every single day.” I think that’s solid advice.</p>
+<p>With that in mind, I tried to follow this advice but I couldn’t find a tool that would allow me to do it all in one place. I tried every task manager and todo list out there, but none allowed me to (inclusively)</p>
+<ul>
+<li>Set high-level goals</li>
+<li>Plan, break down and prioritize those goals into tiny, bite-sized tasks and</li>
+<li>Execute on a simple todo list that’s auto-generated based on my planning, break down and prioritization</li>
+</ul>
+<p>For years, I had tried to represent this flow with apps like Evernote and Google Docs (for writing down my goals), Omni Outliner (for breaking down and prioritizing the tasks needed) and Trello (for keeping an active backlog that I could work off of.) But nothing was integrated.</p>
+<p>So, two months ago, I knew exactly what I wanted and built a simple Rails web app that gave me that flow. The app itself worked but it wasn’t particularly well-built. My biggest question, the reason I built it, was “Will this actually help me be more motivated and productive?”</p>
+<p>I started to use my app for 6 weeks. It did precisely what I wanted it to and I concluded two weeks ago, that this wasn’t just a nice idea but a valuable tool.</p>
+<p>Now, as I had added new goals and broken them down into easy, 5-minute tasks, my database had grown to 300+ nested tasks.</p>
+<p>That’s when the app got slow. To the point where I couldn’t use it anymore without feeling frustrated again. (Because to me, Flow is everything.)</p>
+<p>I figured this is the right time to throw away the prototype and start building a “real” piece of production software that has:</p>
+<ul>
+<li>Complete feature-parity and look-and-feel to the prototype</li>
+<li>Full automated test-coverage for all features</li>
+<li>A significant speed-up even with hundreds or thousands of sub-tasks</li>
+</ul>
+<p>The list of features from the prototype became my backlog so it would be the “same app” overall. Since the prototype had gone through several iterations already, I knew exactly what I wanted.</p>
+<p><img src="/notes/media/db78a731d8a7b553291e56f415811274.png" alt="" loading="lazy"></p>
+<p>I decided to write feature-level automated tests because I think they’re the highest level of quality assurance that makes sense at this stage (I still might throw the app out if it doesn’t work for me down the line.)</p>
+<p><img src="/notes/media/1ac88a6a7f95e71d3684695ca2c8ab7f.png" alt="" loading="lazy"></p>
+<p>To give you a sense, here is the ‘Completing a task’ feature-test story in prose and then in code:</p>
+<ul>
+<li>Given I am on the execute tab</li>
+<li>And I have an un-started task</li>
+<li>When I click start</li>
+<li>Then I see the button complete</li>
+</ul>
+<p>…becomes..</p>
+<p><img src="/notes/media/02dadfe88c117bead9fff983d9b73d75.png" alt="" loading="lazy"></p>
+<p>I experimented with different performance improvements and landed on storing the “task tree” (the slowest piece in the prototype) directly in the database, as a binary object using Ruby’s Marshal.load and Marshal.dump. Here is an example of what I’m talking about.</p>
+<p><img src="/notes/media/2186b0a650787e7cd0b9469df59122b9.png" alt="" loading="lazy"></p>
+<p>Overall the development experience has been great. I use strict outside-in TDD/BDD, where I</p>
+<ul>
+<li>Write the test based on the “Given, When, Then” prose from the backlog.</li>
+<li>Run the test and see it fail</li>
+<li>Fix exactly the reason the test failed</li>
+<li>Rinse and repeat until the feature is done and the test passes</li>
+</ul>
+<p>Anyways, after a few evenings, the app has now MVP/prototype feature-parity and I’m using it every day. It’s fast. It’s a bit nicer now and maintainable because of the tests.</p>
+</div>
+<div class="more"><a href="/notes/how-i-ve-rebuilt-the-giraffe-app-with-tdd-and-speed-in-mind/">Continue reading ›</a></div>
+<div class="src"><a href="/notes/how-i-ve-rebuilt-the-giraffe-app-with-tdd-and-speed-in-mind/">Permalink</a></div>
+</article>
 <article class="item kind-note" id="n-happier-through-bright-light-my-winter-s-a-d-well-being-research-1-year-of-light">
 <div class="meta"><span class="kind">Note</span><a class="when" href="/notes/happier-through-bright-light-my-winter-s-a-d-well-being-research-1-year-of-light/"><time datetime="2018-10-16T22:00:00Z">Wednesday, October 17, 2018 · 00:00</time></a></div>
 <h2 class="note-title"><a href="/notes/happier-through-bright-light-my-winter-s-a-d-well-being-research-1-year-of-light/">Happier Through Bright Light! My Winter S.A.D Well-Being Research – 1 Year of Light Therapy Prototypes</a></h2>
@@ -783,26 +832,17 @@ Today I want to share with you the NUTS and BOLTS of clear, confident and bold h
 <div class="stats"><span><b>7:02</b> long</span></div>
 <div class="src"><a href="/videos/whiteboard-mastery-think-on-paper-think-out-loud/">Permalink</a> · <a href="https://www.youtube.com/watch?v=NE801cUSwdM">Watch on YouTube ↗</a></div>
 </article>
-<article class="item kind-video" id="v-6BuU3_mTCmQ">
-<div class="meta"><span class="kind">Video</span><a class="when" href="/videos/whiteboard-mastery-the-best-whiteboard-markers-lumocolor-chisel-tips/"><time datetime="2018-05-11T07:20:42Z">Friday, May 11, 2018 · 09:20</time></a></div>
-<h2 class="note-title"><a href="/videos/whiteboard-mastery-the-best-whiteboard-markers-lumocolor-chisel-tips/">Whiteboard Mastery – The Best Whiteboard Markers: Lumocolor Chisel Tips</a></h2>
-<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/6BuU3_mTCmQ" title="YouTube video" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-<div class="text video-desc"><p>Get your FREE Whiteboard Handwriting Cheat Sheet here: <a href="https://alexis-rondeau.clickfunnels.com/optin8pin0v6b">alexis-rondeau.clickfunnels.com/optin8pin0v6b</a></p>
-<p>You can buy the markers here (Direct, no affiliate, link): <a href="https://www.amazon.com/Lumocolor-Whiteboard-Marker-Chisel-Tip/dp/B000KJMJ50">amazon.com/Lumocolor-Whiteboard-Marker-Chisel…</a></p></div>
-<div class="stats"><span><b>3:48</b> long</span></div>
-<div class="src"><a href="/videos/whiteboard-mastery-the-best-whiteboard-markers-lumocolor-chisel-tips/">Permalink</a> · <a href="https://www.youtube.com/watch?v=6BuU3_mTCmQ">Watch on YouTube ↗</a></div>
-</article>
 </section>
 <nav class="pager"><a href="/feed/page/46/">‹ Newer</a><span class="n">Page 47 of 51</span><a href="/feed/page/48/">Older ›</a></nav>
 <aside class="months-nav">
 <div class="group">
-<h3><a href="/feed/archive/">Archive</a><span class="n">1,270</span></h3>
-<div class="y">2026<span class="n">411</span></div>
+<h3><a href="/feed/archive/">Archive</a><span class="n">1,271</span></h3>
+<div class="y">2026<span class="n">412</span></div>
 <ul>
 <li><a href="/feed/archive/2026/12/">December</a> <span class="n">12</span></li>
 <li><a href="/feed/archive/2026/11/">November</a> <span class="n">14</span></li>
 <li><a href="/feed/archive/2026/10/">October</a> <span class="n">14</span></li>
-<li><a href="/feed/archive/2026/09/">September</a> <span class="n">92</span></li>
+<li><a href="/feed/archive/2026/09/">September</a> <span class="n">93</span></li>
 <li><a href="/feed/archive/2026/08/">August</a> <span class="n">47</span></li>
 <li><a href="/feed/archive/2026/07/">July</a> <span class="n">30</span></li>
 <li><a href="/feed/archive/2026/06/">June</a> <span class="n">36</span></li>
@@ -976,7 +1016,7 @@ Today I want to share with you the NUTS and BOLTS of clear, confident and bold h
 <footer class="site">
 <p>© 2012–2026 Alexis Rondeau. All rights reserved.</p>
 <p>This is my personal site. Everything here — dispatches, notes, opinions — is my own and does not represent any employer, client or organisation I'm affiliated with.</p>
-<p><a href="/">Home</a> · <a href="/about/">About</a> · <a href="/feed/">Newsfeed</a> · <a href="/feed/archive/">Archive</a> · <a href="/bookmarks/">Bookmarks</a> · <a href="/books/">Books</a> · <a href="/feed/feed.xml">Atom</a> · <a rel="me" href="https://x.com/SpringStreetNYC">Twitter</a> · <a rel="me" href="https://github.com/akaalias">GitHub</a> · <a rel="me" class="cta-link" href="https://www.linkedin.com/in/alexis-rondeau-2099nyc/">Let's connect on LinkedIn!</a></p>
+<p><a href="/">Home</a> · <a href="/about/">About</a> · <a href="/feed/">News</a> · <a href="/feed/archive/">Archive</a> · <a href="/bookmarks/">Links</a> · <a href="/books/">Books</a> · <a href="/feed/feed.xml">Atom</a> · <a rel="me" href="https://x.com/SpringStreetNYC">Twitter</a> · <a rel="me" href="https://github.com/akaalias">GitHub</a> · <a rel="me" class="cta-link" href="https://www.linkedin.com/in/alexis-rondeau-2099nyc/">Let's connect on LinkedIn!</a></p>
 </footer>
 </div>
 

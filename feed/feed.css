@@ -11,6 +11,36 @@ a.cta:hover{background:var(--accent);color:var(--paper,#fffff8);}
 nav.topnav{align-items:baseline;}
 nav.topnav a.cta{margin-left:4px;border-bottom-color:var(--accent);}
 header.hero{padding-top:40px;}
+/* a page (#88) has everything between nav and footer; its own CSS is scoped to .page. 960px wide unless the page
+   says otherwise: body{max-width:none;padding:0} in its CSS gives it the whole window. */
+.page{min-height:60vh;max-width:1016px;margin:0 auto;padding:40px 28px 0;}
+@media(max-width:600px){.page{padding:28px 20px 0;}}
+/* a stippled portrait in a note (files called portrait-…): small, no box, the white of the drawing melts into the paper */
+.note-body img.portrait{width:260px;border:0;margin:4px 0 14px;mix-blend-mode:multiply;} .page-foot{margin-top:60px;}
+/* a person (#88): portrait beside name and words; under each other on phones */
+.person{display:grid;grid-template-columns:320px 1fr;gap:0 56px;align-items:start;padding-top:16px;}
+.person-portrait{display:block;width:100%;height:auto;mix-blend-mode:multiply;}
+.person-words{padding-top:28px;min-width:0;} .person-words .sub{margin-bottom:14px;} .person-back{margin-top:36px;font-size:17px;}
+.person-back a{text-decoration:none;}
+@media(max-width:700px){.person{display:block;padding-top:0;} .person-portrait{width:240px;margin:0 auto;} .person-words{padding-top:16px;}}
+/* What every page shares with the rest of the site (#93), so that a page brings layout but NO font sizes of its own:
+the site's header, centred; a column as wide as the site's text (it ends where the nav ends); drawings; faces. */
+.page:has(header.hero){padding-top:0;}
+.page header.hero{max-width:724px;padding-left:0;padding-right:0;padding-bottom:0;text-align:center;}
+.page header.hero :is(h1,.lede,.sub),.page .note-title,.face{text-wrap:balance;}
+.page header.hero .sub{margin:14px 0 0;}
+.page .column{max-width:724px;margin-left:auto;margin-right:auto;}
+.page h2{margin-bottom:14px;}
+.label{font:600 12px/1.4 var(--serif);font-feature-settings:"smcp" 1;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 4px;}
+.page svg.drawing{display:block;max-width:100%;height:auto;margin:28px auto;font-family:var(--serif);}
+.faces{display:flex;flex-wrap:wrap;justify-content:center;gap:44px 15px;margin-top:56px;}
+.face{flex:0 0 180px;display:block;color:var(--ink);text-decoration:none;text-align:center;font-size:18px;line-height:1.3;}
+.face img{display:block;width:100%;height:auto;mix-blend-mode:multiply;margin-bottom:10px;}
+.face span{border-bottom:1px solid transparent;}
+a.face:hover span,a.face:focus-visible span{color:var(--accent);border-bottom-color:var(--accent);}
+@media(max-width:600px){.faces{gap:28px 16px;margin-top:36px;} .face{flex-basis:calc(50% - 8px);}}
+.draft-banner{margin:0;padding:10px 20px;text-align:center;font-size:16px;line-height:1.4;font-style:italic;
+              color:var(--accent);background:var(--rule-soft,#ece9da);}
 /* desktop: the nav stays at the top while scrolling; a paper band the full window width */
 @media(min-width:601px){
   nav.topnav{position:sticky;top:0;z-index:20;background:var(--paper,#fffff8);padding-bottom:14px;
