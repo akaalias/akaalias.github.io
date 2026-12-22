@@ -21,10 +21,10 @@
 <link rel="stylesheet" href="/tufte.css">
 <link rel="stylesheet" href="/feed/feed.css">
 <meta property="article:published_time" content="2026-12-06T23:00:00Z">
-<meta property="article:modified_time" content="2026-12-22T14:08:39Z">
+<meta property="article:modified_time" content="2026-12-22T14:24:31Z">
 <meta property="article:author" content="Alexis Rondeau">
 <meta property="article:tag" content="autoresearch">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@id":"https://alexisrondeau.me/#person","@type":"Person","name":"Alexis Rondeau","sameAs":["https://x.com/SpringStreetNYC","https://github.com/akaalias","https://www.linkedin.com/in/alexis-rondeau-2099nyc/","https://www.youtube.com/@axsrondeau"],"url":"https://alexisrondeau.me/"},"dateModified":"2026-12-22T14:08:39Z","datePublished":"2026-12-06T23:00:00Z","description":"Autoresearch is research run as a loop by an AI agent. Five loops I ran outside model training, from UAV navigation without GPS to Kryptos K4.","headline":"Autoresearch: five autonomous research loops and what they found","keywords":"autoresearch","mainEntityOfPage":"https://alexisrondeau.me/autoresearch/","url":"https://alexisrondeau.me/autoresearch/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@id":"https://alexisrondeau.me/#person","@type":"Person","name":"Alexis Rondeau","sameAs":["https://x.com/SpringStreetNYC","https://github.com/akaalias","https://www.linkedin.com/in/alexis-rondeau-2099nyc/","https://www.youtube.com/@axsrondeau"],"url":"https://alexisrondeau.me/"},"dateModified":"2026-12-22T14:24:31Z","datePublished":"2026-12-06T23:00:00Z","description":"Autoresearch is research run as a loop by an AI agent. Five loops I ran outside model training, from UAV navigation without GPS to Kryptos K4.","headline":"Autoresearch: five autonomous research loops and what they found","keywords":"autoresearch","mainEntityOfPage":"https://alexisrondeau.me/autoresearch/","url":"https://alexisrondeau.me/autoresearch/"}</script>
 
 </head>
 <body>
@@ -33,9 +33,23 @@
 @scope (.page) {
 
 /* Layout only. Every size, colour and rule of the type comes from the site (tufte.css, feed.css). */
-.facts { display: grid; grid-template-columns: 1fr 2fr; gap: 0 32px; margin-top: 16px }
-.item { padding: 28px 0 32px }
-@media (max-width: 600px) { .facts { grid-template-columns: 1fr; gap: 12px } }
+/* The five loops: one row, 90% of the window; pictures, questions and facts line up across it. */
+.loops { width: 90vw; margin-left: calc(50% - 45vw) }
+.loops h2 { text-align: center; margin-bottom: 24px }
+.row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); gap: 0 clamp(20px, 2vw, 44px) }
+.item { display: grid; grid-row: span 5; grid-template-rows: subgrid; align-content: start; padding: 20px 0 0 }
+.item figure { margin: 0 0 16px }
+.fact { margin-top: 14px }
+.fact p { margin: 0 }
+/* Narrow cards: every date goes under its name, not only the ones that do not fit. */
+@media (min-width: 1200px) and (max-width: 1799px) { .meta { flex-direction: column; gap: 2px } }
+/* Smaller windows: under each other, as wide as the text. */
+@media (max-width: 1199px) {
+  .loops { width: auto; max-width: 724px; margin-left: auto; margin-right: auto }
+  .loops h2 { text-align: left }
+  .row, .item { display: block }
+  .item { padding: 28px 0 32px }
+}
 
 
 }
@@ -49,56 +63,48 @@
     <p class="sub">Since April 2026 I have run five such loops on questions outside model training (UAV navigation without GPS, a quadcopter frame, the Kryptos K4 cipher, kitchen scheduling, a phone-sized language model) and put every experiment of each on the record, including the ones that didn’t work.</p>
   </header>
 
-  <div class="column">
-    <section>
+    <section class="loops">
       <h2>The five loops</h2>
+      <div class="row">
       <article class="item">
         <div class="meta"><span class="kind">Ballpark</span><span>July 2026</span></div>
+        <figure class="media"><a href="https://alexisrondeau.me/ballpark/"><img src="https://alexisrondeau.me/ballpark/assets/social/card.jpg" alt="Cover: Can a UAV learn a city by heart?" width="1200" height="630"></a></figure>
         <h3 class="note-title"><a href="https://alexisrondeau.me/ballpark/">Can a UAV learn a city by heart, with no GPS and no map on board?</a></h3>
-        <figure class="media"><a href="https://alexisrondeau.me/ballpark/"><img src="autoresearch-ballpark.jpg" alt="A simulated flight across Berlin, the true path and the path the UAV believed it was on" width="1448" height="724"></a></figure>
-        <div class="facts note-body">
-          <div><div class="label">The search</div>109 experiments, $487</div>
-          <div><div class="label">What it found</div>Yes. A 31.7 MB file of weights that works on 93.0% of camera frames; 95 of 100 flights arrive within 100 m.</div>
-        </div>
+        <div class="fact note-body"><div class="label">The search</div>109 experiments, $487</div>
+        <div class="fact note-body"><div class="label">What it found</div>Yes. A 31.7 MB file of weights that works on 93.0% of camera frames; 95 of 100 flights arrive within 100 m.</div>
       </article>
       <article class="item">
         <div class="meta"><span class="kind">Airloom</span><span>July 2026</span></div>
+        <figure class="media"><a href="https://alexisrondeau.me/airloom/"><img src="https://alexisrondeau.me/airloom/share.png" alt="Cover: quadcopter frames, row upon row" width="1200" height="630"></a></figure>
         <h3 class="note-title"><a href="https://alexisrondeau.me/airloom/">Can a quadcopter frame be evolved for Wh/km?</a></h3>
-        <figure class="media"><a href="https://alexisrondeau.me/airloom/"><img src="autoresearch-airloom.jpg" alt="Every ancestor of the winning frame laid over each other, the winner in red" width="1448" height="724" loading="lazy"></a></figure>
-        <div class="facts note-body">
-          <div><div class="label">The search</div>1,061 candidate frames over 80 generations, six simulated weather scenarios</div>
-          <div><div class="label">What it found</div>A 7-inch frame that flies 16% more efficiently than the stock champion.</div>
-        </div>
+        <div class="fact note-body"><div class="label">The search</div>1,061 candidate frames over 80 generations, six simulated weather scenarios</div>
+        <div class="fact note-body"><div class="label">What it found</div>A 7-inch frame that flies 16% more efficiently than the stock champion.</div>
       </article>
       <article class="item">
         <div class="meta"><span class="kind">Kryptos K4</span><span>since October 2026</span></div>
+        <figure class="media"><a href="https://alexisrondeau.me/k4/"><img src="https://alexisrondeau.me/k4/share.png" alt="Cover: the known letters of Kryptos K4, carried by one route that doesn’t work" width="1200" height="630"></a></figure>
         <h3 class="note-title"><a href="https://alexisrondeau.me/k4/">Can an autonomous research loop find the secret of Kryptos K4?</a></h3>
-        <figure class="media"><a href="https://alexisrondeau.me/k4/"><img src="autoresearch-k4.jpg" alt="Experiment 7: where each carved letter of K4 goes in one attempted method" width="1448" height="687" loading="lazy"></a></figure>
-        <div class="facts note-body">
-          <div><div class="label">The search</div>290 experiments so far</div>
-          <div><div class="label">What it found</div>Not solved yet. 290 ways that don’t work, each one on the record.</div>
-        </div>
+        <div class="fact note-body"><div class="label">The search</div>290 experiments so far</div>
+        <div class="fact note-body"><div class="label">What it found</div>Not solved yet. 290 ways that don’t work, each one on the record.</div>
       </article>
       <article class="item">
         <div class="meta"><span class="kind">The Heuristic Kitchen</span><span>June 2026</span></div>
+        <figure class="media"><a href="https://alexisrondeau.me/llm-heuristic-scientists-workshop/approach.html"><img src="https://alexisrondeau.me/llm-heuristic-scientists-workshop/static/share.png" alt="Cover: nine kitchen schedules, the champion in colour" width="1200" height="630"></a></figure>
         <h3 class="note-title"><a href="https://alexisrondeau.me/llm-heuristic-scientists-workshop/approach.html">Can an agent discover a kitchen’s scheduling rule instead of me writing it?</a></h3>
-        <figure class="media"><a href="https://alexisrondeau.me/llm-heuristic-scientists-workshop/approach.html"><img src="autoresearch-kitchen.jpg" alt="Four nights in the kitchen as schedules; every cross is a table served late" width="1448" height="541" loading="lazy"></a></figure>
-        <div class="facts note-body">
-          <div><div class="label">The search</div>125 groundrules, trained on six scenarios and checked on three it had never seen</div>
-          <div><div class="label">What it found</div>A champion groundrule, scored by the total wait across every night, with the family tree of all 125 on the page.</div>
-        </div>
+        <div class="fact note-body"><div class="label">The search</div>125 groundrules, trained on six scenarios and checked on three it had never seen</div>
+        <div class="fact note-body"><div class="label">What it found</div>A champion groundrule, scored by the total wait across every night, with the family tree of all 125 on the page.</div>
       </article>
       <article class="item">
         <div class="meta"><span class="kind">Tada</span><span>April 2026</span></div>
+        <figure class="media"><a href="https://alexisrondeau.me/tada/research/FMDiscovery/dashboard/report.html"><img src="https://alexisrondeau.me/tada/research/FMDiscovery/dashboard/og-image.png" alt="Cover: Tada" width="1200" height="630"></a></figure>
         <h3 class="note-title"><a href="https://alexisrondeau.me/tada/research/FMDiscovery/dashboard/report.html">Can a loop teach a phone-sized language model to ask frontier-quality questions?</a></h3>
-        <figure class="media"><a href="https://alexisrondeau.me/tada/research/FMDiscovery/dashboard/report.html"><img src="autoresearch-tada.jpg" alt="Quality score per experiment, climbing from 0.28 to 0.44" width="1448" height="654" loading="lazy"></a></figure>
-        <div class="facts note-body">
-          <div><div class="label">The search</div>96 experiments across eight kinds of lever</div>
-          <div><div class="label">What it found</div>Apple’s 3B Foundation Model within about one rubric point of Claude Sonnet 4.6 on every quality dimension.</div>
-        </div>
+        <div class="fact note-body"><div class="label">The search</div>96 experiments across eight kinds of lever</div>
+        <div class="fact note-body"><div class="label">What it found</div>Apple’s 3B Foundation Model within about one rubric point of Claude Sonnet 4.6 on every quality dimension.</div>
       </article>
+      </div>
     </section>
 
+  <div class="column">
     <section>
       <h2>How I run a loop</h2>
       <div class="text note-body">
