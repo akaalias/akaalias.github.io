@@ -90,7 +90,12 @@ p.h1{font-weight:400;font-size:42px;line-height:1.12;letter-spacing:-.01em;margi
 /* A video clip in a note (#77): shown like a picture; plays, silent and looping, while it is in view. */
 .note-body .clip{margin:14px 0;} .note-body .clip video{display:block;width:100%;height:auto;border:1px solid var(--rule-soft);background:var(--paper,#fffff8);}
 /* the About page opens with a portrait: small and round, not a full-width picture */
-.about .note-body > p:first-child img{width:168px;height:168px;object-fit:cover;border-radius:50%;margin:4px 0 20px;}
+.about .note-body > p:first-child img:not(.portrait){width:168px;height:168px;object-fit:cover;border-radius:50%;margin:4px 0 20px;}
+/* The About page's portrait (#95): the stippled drawing, no circle, standing left of the opening paragraphs like a person's; above the text on phones. */
+.about .note-body > p:first-child:has(img.portrait){float:left;width:260px;margin:0 34px 10px -12px;}
+.about .note-body > p:first-child img.portrait{display:block;width:100%;height:auto;margin:0;}
+.about .note-body h2{clear:left;}
+@media(max-width:700px){.about .note-body > p:first-child:has(img.portrait){float:none;width:240px;margin:0 auto 16px;}}
 .note-body hr{border:0;border-top:1px solid var(--rule);margin:20px 0;}
 .note-body mark{background:#f4e9a8;padding:0 2px;}
 .note-body table{border-collapse:collapse;font-size:15px;margin:0 0 14px;}
@@ -163,8 +168,22 @@ ul.books .a{font-size:16px;color:var(--ink);} ul.books .m{font-size:14px;color:v
 .shelf-page{position:relative;}
 /* The shelf's height is reserved from the first paint (13.1 in at 50 px per inch plus 110 px of open space under the board, as shelf.js draws it),
    so the books appear in place and nothing below moves; the loading line sits in that space. */
-.shelf-loading{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:var(--muted);font-size:13px;font-style:italic;pointer-events:none;}
+.shelf-loading{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:#555;font-size:15px;font-style:italic;pointer-events:none;}
+.shelf-bar{width:260px;max-width:60%;height:4px;margin:0 auto 14px;border-radius:2px;background:rgba(0,0,0,.13);overflow:hidden;}
+.shelf-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s linear;}
 .shelf-stage{position:relative;margin:30px 0 64px;width:100%;min-height:765px;overflow-x:auto;overflow-y:hidden;}
+/* Until the shelf is drawn, its own silhouette stands in its place in light grey and glows (#98): written into the page
+   by SiteHTML.shelfGhostHTML, so it is there from the first paint; shelf.js replaces it with the shelf. */
+.shelf-ghost{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+/* A band of light sweeps over it from left to right (Alexis: a pulse of the whole shape was too subtle). */
+.shelf-ghost::after{content:"";position:absolute;top:0;bottom:0;left:0;width:100%;transform:translateX(-100%);
+  background:linear-gradient(100deg,rgba(255,255,248,0) 25%,rgba(255,255,248,.9) 50%,rgba(255,255,248,0) 75%);animation:shelf-glow 1.5s linear infinite;}
+.shelf-ghost .books{position:absolute;top:0;left:-4%;right:-4%;transform-origin:50% 575px;transform:translateY(10px) scale(.955);}
+.shelf-ghost svg{display:block;margin-left:3.7037%;fill:#dcdbd1;}
+.shelf-ghost .board{position:absolute;left:0;right:0;top:585px;height:82px;background:linear-gradient(#e6e5dc 0 62px,#d3d2c7 62px);}
+.shelf-stage:has(.shelf-ghost){overflow-x:hidden;}
+@keyframes shelf-glow{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion: reduce){.shelf-ghost::after{display:none;}}
 /* Year markers (#40): shelf.js places them along a strip that sticks under the nav while the page scrolls,
    and keeps them at the left edge while sideways scrolling (the next year pushes them out). */
 .shelf-years{position:sticky;top:40px;height:0;z-index:5;}

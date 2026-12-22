@@ -66,11 +66,16 @@ async function preload(data, loading) {
   const withCover = data.map((b, i) => (b.cover && !b.marker ? i : -1)).filter((i) => i >= 0);
   const assets = new Array(data.length).fill(null);
   let done = 0;
-  loading.textContent = `Loading the shelf… 0 of ${withCover.length}`;
+  // The loading line and the thin bar above it (#98).
+  const report = () => {
+    if (loading.line) loading.line.textContent = `Loading the shelf… ${done} of ${withCover.length}`;
+    if (loading.fill) loading.fill.style.width = `${withCover.length ? (100 * done) / withCover.length : 100}%`;
+  };
+  report();
   const job = Promise.all(withCover.map(async (i) => {
     const img = await loadCover(data[i].cover);
     done++;
-    loading.textContent = `Loading the shelf… ${done} of ${withCover.length}`;
+    report();
     if (img) assets[i] = { img, strip: stripOf(img), emboss: data[i].emboss ? await loadCover(data[i].emboss) : null };
   }));
   await Promise.race([job, new Promise((r) => setTimeout(r, 20000))]);
@@ -2666,6 +2671,11 @@ function start() {
   const loading = document.createElement('div');
   if (!solo) {
     loading.className = 'shelf-loading';
+    const bar = document.createElement('div');
+    bar.className = 'shelf-bar';
+    loading.fill = bar.appendChild(document.createElement('i'));
+    loading.line = document.createElement('div');
+    loading.append(bar, loading.line);
     stage.appendChild(loading);
   }
   performance.mark('shelf:start');
