@@ -15,7 +15,7 @@
 <updated>2026-12-16T17:54:56Z</updated>
 <content type="html">&lt;article class=&quot;item kind-post&quot; id=&quot;t2133259597565636742&quot;&gt;
 &lt;div class=&quot;meta&quot;&gt;&lt;span class=&quot;kind&quot;&gt;Post&lt;/span&gt;&lt;a class=&quot;when&quot; href=&quot;/feed/t/2133259597565636742/&quot;&gt;&lt;time datetime=&quot;2026-12-16T17:54:56Z&quot;&gt;Wednesday, December 16, 2026 · 18:54&lt;/time&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;div class=&quot;stats&quot;&gt;&lt;span&gt;&lt;b&gt;1&lt;/b&gt; like&lt;/span&gt; · &lt;span&gt;&lt;b&gt;5&lt;/b&gt; views&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;stats&quot;&gt;&lt;span&gt;&lt;b&gt;1&lt;/b&gt; like&lt;/span&gt; · &lt;span&gt;&lt;b&gt;6&lt;/b&gt; views&lt;/span&gt;&lt;/div&gt;
 &lt;div class=&quot;text display&quot;&gt;&lt;p&gt;So... Herbertsmithite (ZnCu₃(OH)₆Cl₂).&lt;/p&gt;&lt;/div&gt;
 &lt;figure class=&quot;media&quot;&gt;&lt;img src=&quot;/feed/media/2133259597565636742-0.jpg&quot; width=&quot;758&quot; height=&quot;511&quot; alt=&quot;Photo © Elmar Lackner 2021 · All rights reserved | https://www.mindat.org/photo-1128167.html&quot; loading=&quot;lazy&quot;&gt;&lt;/figure&gt;
 &lt;div class=&quot;src&quot;&gt;&lt;a href=&quot;/feed/t/2133259597565636742/&quot;&gt;Permalink&lt;/a&gt; · &lt;a href=&quot;https://x.com/i/status/2133259597565636742&quot;&gt;View on Twitter ↗&lt;/a&gt;&lt;/div&gt;
@@ -82,7 +82,7 @@
 <updated>2026-12-07T08:02:18Z</updated>
 <content type="html">&lt;article class=&quot;item kind-post&quot; id=&quot;t2129848965676097918&quot;&gt;
 &lt;div class=&quot;meta&quot;&gt;&lt;span class=&quot;kind&quot;&gt;Post&lt;/span&gt;&lt;a class=&quot;when&quot; href=&quot;/feed/t/2129848965676097918/&quot;&gt;&lt;time datetime=&quot;2026-12-07T08:02:18Z&quot;&gt;Monday, December 7, 2026 · 09:02&lt;/time&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;div class=&quot;stats&quot;&gt;&lt;span&gt;&lt;b&gt;20&lt;/b&gt; views&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;stats&quot;&gt;&lt;span&gt;&lt;b&gt;21&lt;/b&gt; views&lt;/span&gt;&lt;/div&gt;
 &lt;div class=&quot;text display&quot;&gt;&lt;p&gt;[Upcoming] &amp;quot;Recursive Self Improvement: Dark Factories, Jane Jacobs and You&amp;quot;&lt;/p&gt;&lt;/div&gt;
 &lt;div class=&quot;src&quot;&gt;&lt;a href=&quot;/feed/t/2129848965676097918/&quot;&gt;Permalink&lt;/a&gt; · &lt;a href=&quot;https://x.com/i/status/2129848965676097918&quot;&gt;View on Twitter ↗&lt;/a&gt;&lt;/div&gt;
 &lt;/article&gt;
@@ -110,16 +110,16 @@
 </content>
 </entry>
 <entry>
-<title>Autoresearch: five autonomous research loops and what they found</title>
+<title>Autoresearch: what happens when AI agents do the research</title>
 <link href="https://alexisrondeau.me/autoresearch/"/>
 <id>https://alexisrondeau.me/autoresearch/</id>
 <published>2026-12-06T23:00:00Z</published>
 <updated>2026-12-06T23:00:00Z</updated>
 <content type="html">&lt;article class=&quot;item kind-note&quot; id=&quot;n-autoresearch&quot;&gt;
 &lt;div class=&quot;meta&quot;&gt;&lt;span class=&quot;kind&quot;&gt;Page&lt;/span&gt;&lt;a class=&quot;when&quot; href=&quot;/autoresearch/&quot;&gt;&lt;time datetime=&quot;2026-12-06T23:00:00Z&quot;&gt;Monday, December 7, 2026 · 00:00&lt;/time&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;h2 class=&quot;note-title&quot;&gt;&lt;a href=&quot;/autoresearch/&quot;&gt;Autoresearch: five autonomous research loops and what they found&lt;/a&gt;&lt;/h2&gt;
+&lt;h2 class=&quot;note-title&quot;&gt;&lt;a href=&quot;/autoresearch/&quot;&gt;Autoresearch: what happens when AI agents do the research&lt;/a&gt;&lt;/h2&gt;
 &lt;div class=&quot;text note-body&quot;&gt;
-&lt;p&gt;Autoresearch is research run as a loop by an AI agent: it proposes an experiment, runs it, scores the result, keeps what beats the best so far and writes down what did not, round after round, under rules I set. Since April 2026 I have run five such loops on questions outside model training (UAV navigation without GPS, a quadcopter frame, the Kryptos K4 cipher, kitchen scheduling, a phone-sized language model) and put every experiment of each on the record, including the ones that didn’t work.&lt;/p&gt;
+&lt;p&gt;Autoresearch means that an AI agent, a program that plans and works on its own, does the research. It comes up with an experiment, runs it, measures the result and keeps what works better than before. Then it starts again, hundreds of times, under rules I set. Since April 2026 I have tried this on five questions, from a UAV (an unmanned aircraft) that finds its position without GPS to a coded message nobody has solved in public.&lt;/p&gt;
 &lt;/div&gt;
 &lt;div class=&quot;more&quot;&gt;&lt;a href=&quot;/autoresearch/&quot;&gt;Open the page ›&lt;/a&gt;&lt;/div&gt;
 &lt;div class=&quot;tags&quot;&gt;&lt;a href=&quot;/feed/tag/autoresearch/&quot;&gt;#autoresearch&lt;/a&gt;&lt;/div&gt;
@@ -1053,7 +1053,7 @@ notes on the recorder itself are not part of this repository.&lt;/p&gt;
 <updated>2026-09-28T11:04:15Z</updated>
 <content type="html">&lt;article class=&quot;item kind-reply&quot; id=&quot;t2104527603897913371&quot;&gt;
 &lt;div class=&quot;meta&quot;&gt;&lt;span class=&quot;kind&quot;&gt;Reply&lt;/span&gt;&lt;a class=&quot;when&quot; href=&quot;/feed/t/2104527603897913371/&quot;&gt;&lt;time datetime=&quot;2026-09-28T11:04:15Z&quot;&gt;Monday, September 28, 2026 · 13:04&lt;/time&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;div class=&quot;stats&quot;&gt;&lt;span&gt;&lt;b&gt;1&lt;/b&gt; like&lt;/span&gt; · &lt;span&gt;&lt;b&gt;26&lt;/b&gt; views&lt;/span&gt; · &lt;span&gt;&lt;b&gt;1&lt;/b&gt; bookmark&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;stats&quot;&gt;&lt;span&gt;&lt;b&gt;1&lt;/b&gt; like&lt;/span&gt; · &lt;span&gt;&lt;b&gt;31&lt;/b&gt; views&lt;/span&gt; · &lt;span&gt;&lt;b&gt;1&lt;/b&gt; bookmark&lt;/span&gt;&lt;/div&gt;
 &lt;blockquote class=&quot;ctx&quot;&gt;
 &lt;cite&gt;In reply to &lt;a href=&quot;https://x.com/SchmidhuberAI&quot;&gt;@SchmidhuberAI&lt;/a&gt; · Dec 23, 2022&lt;/cite&gt;
 &lt;div class=&quot;ctx-text&quot;&gt;&lt;p&gt;Machine learning is the science of credit assignment. My new survey (also under arXiv:2212.11279) credits the pioneers of deep learning and modern AI (supplementing my award-winning 2015 deep learning survey): &lt;a href=&quot;https://t.co/MfmqhEh8MA&quot;&gt;t.co/MfmqhEh8MA&lt;/a&gt; P.S. Happy Holidays! &lt;a href=&quot;https://t.co/or6oxAOXgS&quot;&gt;t.co/or6oxAOXgS&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;
@@ -1157,7 +1157,7 @@ DARPA has just kicked off Exponentiating Mathematics (expMath), a three-year pro
 <updated>2026-09-28T08:01:38Z</updated>
 <content type="html">&lt;article class=&quot;item kind-reply&quot; id=&quot;t2104481647441612829&quot;&gt;
 &lt;div class=&quot;meta&quot;&gt;&lt;span class=&quot;kind&quot;&gt;Reply&lt;/span&gt;&lt;a class=&quot;when&quot; href=&quot;/feed/t/2104481647441612829/&quot;&gt;&lt;time datetime=&quot;2026-09-28T08:01:38Z&quot;&gt;Monday, September 28, 2026 · 10:01&lt;/time&gt;&lt;/a&gt;&lt;/div&gt;
-&lt;div class=&quot;stats&quot;&gt;&lt;span&gt;&lt;b&gt;4&lt;/b&gt; likes&lt;/span&gt; · &lt;span&gt;&lt;b&gt;625&lt;/b&gt; views&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;stats&quot;&gt;&lt;span&gt;&lt;b&gt;4&lt;/b&gt; likes&lt;/span&gt; · &lt;span&gt;&lt;b&gt;627&lt;/b&gt; views&lt;/span&gt;&lt;/div&gt;
 &lt;blockquote class=&quot;ctx&quot;&gt;
 &lt;cite&gt;In reply to &lt;a href=&quot;https://x.com/hardmaru&quot;&gt;@hardmaru&lt;/a&gt; · Sep 28, 2026&lt;/cite&gt;
 &lt;div class=&quot;ctx-text&quot;&gt;&lt;p&gt;Our Neuroevolution textbook is finally in print!&lt;/p&gt;

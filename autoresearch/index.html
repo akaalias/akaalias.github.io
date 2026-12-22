@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Autoresearch in practice: five autonomous research loops — Alexis Rondeau</title>
-<meta name="description" content="Autoresearch is research run as a loop by an AI agent. Five loops I ran outside model training, from UAV navigation without GPS to Kryptos K4.">
+<meta name="description" content="Autoresearch means that an AI agent does the research. Five questions I gave to AI agents, from finding a position without GPS to the coded message a…">
 <link rel="canonical" href="https://alexisrondeau.me/autoresearch/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Alexis Rondeau">
 <meta property="og:title" content="Autoresearch in practice: five autonomous research loops">
-<meta property="og:description" content="Autoresearch is research run as a loop by an AI agent. Five loops I ran outside model training, from UAV navigation without GPS to Kryptos K4.">
+<meta property="og:description" content="Autoresearch means that an AI agent does the research. Five questions I gave to AI agents, from finding a position without GPS to the coded message a…">
 <meta property="og:url" content="https://alexisrondeau.me/autoresearch/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@SpringStreetNYC">
@@ -21,10 +21,10 @@
 <link rel="stylesheet" href="/tufte.css">
 <link rel="stylesheet" href="/feed/feed.css">
 <meta property="article:published_time" content="2026-12-06T23:00:00Z">
-<meta property="article:modified_time" content="2026-12-22T14:24:31Z">
+<meta property="article:modified_time" content="2026-12-22T14:35:56Z">
 <meta property="article:author" content="Alexis Rondeau">
 <meta property="article:tag" content="autoresearch">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@id":"https://alexisrondeau.me/#person","@type":"Person","name":"Alexis Rondeau","sameAs":["https://x.com/SpringStreetNYC","https://github.com/akaalias","https://www.linkedin.com/in/alexis-rondeau-2099nyc/","https://www.youtube.com/@axsrondeau"],"url":"https://alexisrondeau.me/"},"dateModified":"2026-12-22T14:24:31Z","datePublished":"2026-12-06T23:00:00Z","description":"Autoresearch is research run as a loop by an AI agent. Five loops I ran outside model training, from UAV navigation without GPS to Kryptos K4.","headline":"Autoresearch: five autonomous research loops and what they found","keywords":"autoresearch","mainEntityOfPage":"https://alexisrondeau.me/autoresearch/","url":"https://alexisrondeau.me/autoresearch/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@id":"https://alexisrondeau.me/#person","@type":"Person","name":"Alexis Rondeau","sameAs":["https://x.com/SpringStreetNYC","https://github.com/akaalias","https://www.linkedin.com/in/alexis-rondeau-2099nyc/","https://www.youtube.com/@axsrondeau"],"url":"https://alexisrondeau.me/"},"dateModified":"2026-12-22T14:35:56Z","datePublished":"2026-12-06T23:00:00Z","description":"Autoresearch means that an AI agent does the research. Five questions I gave to AI agents, from finding a position without GPS to the coded message a…","headline":"Autoresearch: what happens when AI agents do the research","keywords":"autoresearch","mainEntityOfPage":"https://alexisrondeau.me/autoresearch/","url":"https://alexisrondeau.me/autoresearch/"}</script>
 
 </head>
 <body>
@@ -33,21 +33,29 @@
 @scope (.page) {
 
 /* Layout only. Every size, colour and rule of the type comes from the site (tufte.css, feed.css). */
-/* The five loops: one row, 90% of the window; pictures, questions and facts line up across it. */
-.loops { width: 90vw; margin-left: calc(50% - 45vw) }
-.loops h2 { text-align: center; margin-bottom: 24px }
-.row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); gap: 0 clamp(20px, 2vw, 44px) }
-.item { display: grid; grid-row: span 5; grid-template-rows: subgrid; align-content: start; padding: 20px 0 0 }
+/* The two wide sections take 90% of the window. */
+.wide { width: 90vw; margin-left: calc(50% - 45vw) }
+.wide h2 { text-align: center; margin-bottom: 24px }
+.row { display: grid; gap: 0 clamp(20px, 2vw, 44px) }
+/* The five loops: one row; names, pictures and questions line up across it. */
+.loops .row { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(3, auto) }
+.item { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; padding: 20px 0 0 }
 .item figure { margin: 0 0 16px }
-.fact { margin-top: 14px }
-.fact p { margin: 0 }
+/* The five lessons: two and three, all five in one row on a wide window. */
+.lessons .row { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 28px }
+.lessons .card { grid-column: span 2 }
+.lessons .card:nth-child(-n+2) { grid-column: span 3 }
+@media (min-width: 1800px) {
+  .lessons .row { grid-template-columns: repeat(5, minmax(0, 1fr)) }
+  .lessons .card:nth-child(n) { grid-column: auto }
+}
 /* Narrow cards: every date goes under its name, not only the ones that do not fit. */
 @media (min-width: 1200px) and (max-width: 1799px) { .meta { flex-direction: column; gap: 2px } }
 /* Smaller windows: under each other, as wide as the text. */
 @media (max-width: 1199px) {
-  .loops { width: auto; max-width: 724px; margin-left: auto; margin-right: auto }
-  .loops h2 { text-align: left }
-  .row, .item { display: block }
+  .wide { width: auto; max-width: 724px; margin-left: auto; margin-right: auto }
+  .wide h2 { text-align: left }
+  .wide .row, .item { display: block }
   .item { padding: 28px 0 32px }
 }
 
@@ -58,58 +66,48 @@
 <main>
   <header class="hero">
     <div class="eyebrow"><a href="/">Alexis Rondeau</a></div>
-    <h1>Autoresearch: five autonomous research loops and what they found</h1>
-    <p class="lede">Autoresearch is research run as a loop by an AI agent: it proposes an experiment, runs it, scores the result, keeps what beats the best so far and writes down what did not, round after round, under rules I set.</p>
-    <p class="sub">Since April 2026 I have run five such loops on questions outside model training (UAV navigation without GPS, a quadcopter frame, the Kryptos K4 cipher, kitchen scheduling, a phone-sized language model) and put every experiment of each on the record, including the ones that didn’t work.</p>
+    <h1>Autoresearch: what happens when AI agents do the research</h1>
+    <p class="lede">Autoresearch means that an AI agent, a program that plans and works on its own, does the research. It comes up with an experiment, runs it, measures the result and keeps what works better than before. Then it starts again, hundreds of times, under rules I set.</p>
+    <p class="sub">Since April 2026 I have tried this on five questions, from a UAV (an unmanned aircraft) that finds its position without GPS to a coded message nobody has solved in public. Each project below shows all of its experiments, including the ones that didn’t work.</p>
   </header>
 
-    <section class="loops">
-      <h2>The five loops</h2>
+    <section class="wide loops">
+      <h2>Five research questions I gave to AI agents</h2>
       <div class="row">
       <article class="item">
         <div class="meta"><span class="kind">Ballpark</span><span>July 2026</span></div>
-        <figure class="media"><a href="https://alexisrondeau.me/ballpark/"><img src="https://alexisrondeau.me/ballpark/assets/social/card.jpg" alt="Cover: Can a UAV learn a city by heart?" width="1200" height="630"></a></figure>
-        <h3 class="note-title"><a href="https://alexisrondeau.me/ballpark/">Can a UAV learn a city by heart, with no GPS and no map on board?</a></h3>
-        <div class="fact note-body"><div class="label">The search</div>109 experiments, $487</div>
-        <div class="fact note-body"><div class="label">What it found</div>Yes. A 31.7 MB file of weights that works on 93.0% of camera frames; 95 of 100 flights arrive within 100 m.</div>
+        <figure class="media"><a href="https://alexisrondeau.me/ballpark/" target="_blank" rel="noopener"><img src="https://alexisrondeau.me/ballpark/assets/social/card.jpg" alt="Cover: Can a UAV learn a city by heart?" width="1200" height="630"></a></figure>
+        <h3 class="note-title"><a href="https://alexisrondeau.me/ballpark/" target="_blank" rel="noopener">Can a UAV find its position without GPS?</a></h3>
       </article>
       <article class="item">
         <div class="meta"><span class="kind">Airloom</span><span>July 2026</span></div>
-        <figure class="media"><a href="https://alexisrondeau.me/airloom/"><img src="https://alexisrondeau.me/airloom/share.png" alt="Cover: quadcopter frames, row upon row" width="1200" height="630"></a></figure>
-        <h3 class="note-title"><a href="https://alexisrondeau.me/airloom/">Can a quadcopter frame be evolved for Wh/km?</a></h3>
-        <div class="fact note-body"><div class="label">The search</div>1,061 candidate frames over 80 generations, six simulated weather scenarios</div>
-        <div class="fact note-body"><div class="label">What it found</div>A 7-inch frame that flies 16% more efficiently than the stock champion.</div>
+        <figure class="media"><a href="https://alexisrondeau.me/airloom/" target="_blank" rel="noopener"><img src="https://alexisrondeau.me/airloom/share.png" alt="Cover: quadcopter frames, row upon row" width="1200" height="630"></a></figure>
+        <h3 class="note-title"><a href="https://alexisrondeau.me/airloom/" target="_blank" rel="noopener">Can AI evolve a more efficient quadcopter?</a></h3>
       </article>
       <article class="item">
         <div class="meta"><span class="kind">Kryptos K4</span><span>since October 2026</span></div>
-        <figure class="media"><a href="https://alexisrondeau.me/k4/"><img src="https://alexisrondeau.me/k4/share.png" alt="Cover: the known letters of Kryptos K4, carried by one route that doesn’t work" width="1200" height="630"></a></figure>
-        <h3 class="note-title"><a href="https://alexisrondeau.me/k4/">Can an autonomous research loop find the secret of Kryptos K4?</a></h3>
-        <div class="fact note-body"><div class="label">The search</div>290 experiments so far</div>
-        <div class="fact note-body"><div class="label">What it found</div>Not solved yet. 290 ways that don’t work, each one on the record.</div>
+        <figure class="media"><a href="https://alexisrondeau.me/k4/" target="_blank" rel="noopener"><img src="https://alexisrondeau.me/k4/share.png" alt="Cover: the known letters of Kryptos K4, carried by one route that doesn’t work" width="1200" height="630"></a></figure>
+        <h3 class="note-title"><a href="https://alexisrondeau.me/k4/" target="_blank" rel="noopener">Can AI solve the CIA’s last coded message?</a></h3>
       </article>
       <article class="item">
         <div class="meta"><span class="kind">The Heuristic Kitchen</span><span>June 2026</span></div>
-        <figure class="media"><a href="https://alexisrondeau.me/llm-heuristic-scientists-workshop/approach.html"><img src="https://alexisrondeau.me/llm-heuristic-scientists-workshop/static/share.png" alt="Cover: nine kitchen schedules, the champion in colour" width="1200" height="630"></a></figure>
-        <h3 class="note-title"><a href="https://alexisrondeau.me/llm-heuristic-scientists-workshop/approach.html">Can an agent discover a kitchen’s scheduling rule instead of me writing it?</a></h3>
-        <div class="fact note-body"><div class="label">The search</div>125 groundrules, trained on six scenarios and checked on three it had never seen</div>
-        <div class="fact note-body"><div class="label">What it found</div>A champion groundrule, scored by the total wait across every night, with the family tree of all 125 on the page.</div>
+        <figure class="media"><a href="https://alexisrondeau.me/llm-heuristic-scientists-workshop/approach.html" target="_blank" rel="noopener"><img src="https://alexisrondeau.me/llm-heuristic-scientists-workshop/static/share.png" alt="Cover: nine kitchen schedules, the champion in colour" width="1200" height="630"></a></figure>
+        <h3 class="note-title"><a href="https://alexisrondeau.me/llm-heuristic-scientists-workshop/approach.html" target="_blank" rel="noopener">Can AI find the best way to run a kitchen?</a></h3>
       </article>
       <article class="item">
         <div class="meta"><span class="kind">Tada</span><span>April 2026</span></div>
-        <figure class="media"><a href="https://alexisrondeau.me/tada/research/FMDiscovery/dashboard/report.html"><img src="https://alexisrondeau.me/tada/research/FMDiscovery/dashboard/og-image.png" alt="Cover: Tada" width="1200" height="630"></a></figure>
-        <h3 class="note-title"><a href="https://alexisrondeau.me/tada/research/FMDiscovery/dashboard/report.html">Can a loop teach a phone-sized language model to ask frontier-quality questions?</a></h3>
-        <div class="fact note-body"><div class="label">The search</div>96 experiments across eight kinds of lever</div>
-        <div class="fact note-body"><div class="label">What it found</div>Apple’s 3B Foundation Model within about one rubric point of Claude Sonnet 4.6 on every quality dimension.</div>
+        <figure class="media"><a href="https://alexisrondeau.me/tada/research/FMDiscovery/dashboard/report.html" target="_blank" rel="noopener"><img src="https://alexisrondeau.me/tada/research/FMDiscovery/dashboard/og-image.png" alt="Cover: Tada" width="1200" height="630"></a></figure>
+        <h3 class="note-title"><a href="https://alexisrondeau.me/tada/research/FMDiscovery/dashboard/report.html" target="_blank" rel="noopener">Can a phone’s AI ask really good questions?</a></h3>
       </article>
       </div>
     </section>
 
   <div class="column">
     <section>
-      <h2>How I run a loop</h2>
+      <h2>How it works: the agent experiments, I supervise</h2>
       <div class="text note-body">
-      <p>I give an AI agent a hard question, a way to measure the answer and a budget, and let it run experiments until it finds something I couldn’t have written by hand. The bedrock is the scientific method: every experiment states a hypothesis, changes something, is scored the same way as all the others, and is kept or dropped. The agent owns the loop. I supervise from outside, and I think of my part as research cybernetics: I set the levers, curate the inspiration and decide when to start a fresh run.</p>
-      <svg class="drawing" width="450" height="372" viewBox="0 0 450 372" role="img" aria-label="The loop: propose, run, score, keep, round after round. A human supervisor sets the levers.">
+      <p>I give an AI agent a hard question, a way to measure the answer and a limit on what it may spend. It then runs experiments on its own until it finds an answer I couldn’t have come up with by hand. It follows the scientific method: every experiment starts with a hypothesis, changes something, is measured the same way as all the others, and is kept or dropped. My part is to set the rules, give the agent ideas to start from and decide when to begin a new search.</p>
+      <svg class="drawing" width="450" height="372" viewBox="0 0 450 372" role="img" aria-label="The AI agent proposes an experiment, runs it, scores it and keeps what beats the best so far, round after round. I set the rules.">
         <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 8 4 0 8z" fill="#9b998c"/></marker></defs>
         <g fill="none" stroke="#9b998c" stroke-width="1.2" marker-end="url(#ah)">
           <path d="M246.8 98.9A115 115 0 0 1 338.1 190.2"/><path d="M338.1 233.8A115 115 0 0 1 246.8 325.1"/>
@@ -119,35 +117,39 @@
         <g fill="#fffff8" stroke="#111" stroke-width="1.2"><circle cx="225" cy="97" r="13"/><circle cx="340" cy="212" r="13"/><circle cx="225" cy="327" r="13"/><circle cx="110" cy="212" r="13"/></g>
         <g font-size="14" text-anchor="middle" fill="#111"><text x="225" y="102">1</text><text x="340" y="217">2</text><text x="225" y="332">3</text><text x="110" y="217">4</text></g>
         <g font-size="12" font-weight="600" letter-spacing=".84" fill="#111"><text x="225" y="130" text-anchor="middle">PROPOSE</text><text x="363" y="209">RUN</text><text x="225" y="360" text-anchor="middle">SCORE</text><text x="87" y="202" text-anchor="end">KEEP</text>
-          <text x="225" y="209" text-anchor="middle" fill="#8c2f1f">THE LOOP</text><text x="225" y="12" text-anchor="middle" fill="#8c2f1f">HUMAN SUPERVISOR</text></g>
-        <g font-size="14" font-style="italic" fill="#6b6a60"><text x="363" y="226">the experiment</text><text x="87" y="219" text-anchor="end">what beats</text><text x="87" y="236" text-anchor="end">the best so far</text><text x="225" y="227" text-anchor="middle">round after round</text><text x="225" y="30" text-anchor="middle">sets the levers</text></g>
+          <text x="225" y="209" text-anchor="middle" fill="#8c2f1f">AI AGENT</text><text x="225" y="12" text-anchor="middle" fill="#8c2f1f">ME, THE SUPERVISOR</text></g>
+        <g font-size="14" font-style="italic" fill="#6b6a60"><text x="363" y="226">the experiment</text><text x="87" y="219" text-anchor="end">what beats</text><text x="87" y="236" text-anchor="end">the best so far</text><text x="225" y="227" text-anchor="middle">round after round</text><text x="225" y="30" text-anchor="middle">sets the rules</text></g>
       </svg>
-      <p>The levers that have earned their place:</p>
+      <p>Four things have made these searches better:</p>
       <ul>
-        <li><strong>Auto-pivoting on patience.</strong> The agent may go only so many rounds without a new best. When the patience is spent it must pivot: drop the current line for a genuinely different one. It is my main guard against rabbit holes.</li>
-        <li><strong>Runs that build on runs.</strong> A search isn’t one fixed run. Each new run inherits the champion and climbs from there, while I change the model, the patience and the library around it.</li>
-        <li><strong>A hand-curated library.</strong> Notes, framings, even a personality handed to the agent before it thinks. It doesn’t fix the answer; it shapes the frame the search starts from.</li>
-        <li><strong>My own hardware.</strong> The proposing model can run locally, so a search can run unmetered, with no rate limits and no quota walls.</li>
+        <li><strong>Make the agent change direction when it is stuck.</strong> It may run only so many experiments without an improvement. Then it has to drop its approach and try a genuinely different one.</li>
+        <li><strong>Start from the best answer so far.</strong> Each new search picks up where the last one ended, while I change the AI model, the rules or the ideas it starts from.</li>
+        <li><strong>Give it something to think with.</strong> Before it starts, the agent can read notes I picked, other ways to look at the problem, even a personality to take on. That doesn’t give it the answer; it shapes where it starts looking.</li>
+        <li><strong>Run the AI on my own computer.</strong> The AI model that proposes the experiments doesn’t have to be an online service. On my own machine a search can go on all night, with no usage limits.</li>
       </ul>
       </div>
     </section>
 
-    <section>
-      <h2>What five loops taught me</h2>
-      <div class="text">
-      <div class="card"><h3>When a loop stalls, fix the harness, not the loop.</h3><p>Ballpark sat on a plateau for 75 experiments. What broke it was a change in constraints, not a cleverer loop.</p></div>
-      <div class="card"><h3>The failures are the result.</h3><p>K4 has no champion yet, and its record of what doesn’t work is the most useful thing it has produced. Every loop keeps its full lineage in the open: <a href="https://alexisrondeau.me/ballpark/gallery/research-lineage.html">Ballpark</a>, <a href="https://alexisrondeau.me/airloom/lineage.html">Airloom</a>, <a href="https://alexisrondeau.me/k4/lineage">K4</a>, <a href="https://alexisrondeau.me/llm-heuristic-scientists-workshop/research-lineage.html">the Heuristic Kitchen</a>, <a href="https://alexisrondeau.me/tada/research/FMDiscovery/dashboard/lineage.html">Tada</a>.</p></div>
-      <div class="card"><h3>A simple step can beat a clever one.</h3><p>In Tada, after the fine-tuned adapter, the agent’s next gain came from something much simpler: generate one more option than needed, then throw away the one we can most afford to lose.</p></div>
-      <div class="card"><h3>The loops evolve too.</h3><p>The first changed one variable per experiment and its lineage is a straight line. The second could take a radical turn when progress stalled. The third bred each experiment from two parents, with mutations and immigrants. The fourth combined all three and added pivoting.</p></div>
-      <div class="card"><h3>Defining the problem is the hard part.</h3><p>We have wonderful languages for writing down solutions. I am still looking for the ones that write down problems.</p></div>
+  </div>
+
+    <section class="wide lessons">
+      <h2>What I learned from letting AI agents do research</h2>
+      <div class="row text">
+      <div class="card"><h3>A simple idea can beat an advanced one.</h3><p>Tada gets the small AI model that runs on Apple’s own devices to ask seven good questions about a task, such as planning a trip. A large online model judges them on a scale from 0 to 1. The small model started at 0.28. Better instructions took it to 0.32, and extra training to 0.41.</p><p>Then the agent had a simple idea: ask for eight questions and throw away the weakest. That gave 0.44, and brought the small model close to the large one. More than fifty experiments came after it, many with advanced training methods. None did better.</p></div>
+      <div class="card"><h3>Asking the right question is the hard part.</h3><p>Ballpark teaches a UAV to recognise where it is over Berlin from a single camera picture. At first I had it answer with latitude and longitude, and it was sure of itself and wrong every time. Then I divided the city into 2,970 squares and had it pick one. Now it can also say when it doesn’t know. Tested on an aerial photograph it had never seen, it is right to within 100 m on 93% of the pictures.</p><p>We have wonderful languages for writing down solutions, such as mathematics and code. I am still looking for the ones that write down problems.</p></div>
+      <div class="card"><h3>When progress stops, question the rules, not the agent.</h3><p>In Ballpark, the agent once ran 75 experiments without getting any better. What helped was not a smarter agent, but changing the rules I had set for it.</p><p>The most important rule is how a result is measured. From July to September I tested Ballpark on the same aerial photograph it had learned from, and it looked excellent. On a new photograph of the same streets it failed completely. An agent only improves what you measure, so <a href="https://alexisrondeau.me/ballpark/gallery/research-evolution.html" target="_blank" rel="noopener">a person has to check the measure</a>.</p></div>
+      <div class="card"><h3>Improve the way the agent searches, too.</h3><p>In Tada, the agent changed one thing per experiment. In the Heuristic Kitchen, a simulated restaurant, it had to try something completely different when it made no progress. It went through 125 rules for which dish to cook next.</p><p>In Airloom, it bred each new quadcopter frame from two earlier ones, with random changes mixed in, as in evolution. After 1,061 frames, the best one flies 16% more efficiently in simulation than the design it started from. Each project taught me how to set up the next.</p></div>
+      <div class="card"><h3>The failures can be the result.</h3><p>Kryptos is a sculpture at the CIA that carries four coded messages. The fourth, K4, has never been solved in public, and my agent hasn’t solved it either, after 290 experiments. But it has <a href="https://alexisrondeau.me/k4/dead-ends" target="_blank" rel="noopener">a list of 83 ways to decode it that are ruled out</a>, each with the reason, so nobody has to try them again.</p><p>All five projects show how each experiment led to the next, failures included: <a href="https://alexisrondeau.me/ballpark/gallery/research-lineage.html" target="_blank" rel="noopener">Ballpark</a>, <a href="https://alexisrondeau.me/airloom/lineage.html" target="_blank" rel="noopener">Airloom</a>, <a href="https://alexisrondeau.me/k4/lineage" target="_blank" rel="noopener">Kryptos K4</a>, <a href="https://alexisrondeau.me/llm-heuristic-scientists-workshop/research-lineage.html" target="_blank" rel="noopener">the Heuristic Kitchen</a> and <a href="https://alexisrondeau.me/tada/research/FMDiscovery/dashboard/lineage.html" target="_blank" rel="noopener">Tada</a>.</p></div>
       </div>
     </section>
 
+  <div class="column">
+
     <section>
-      <h2>Why outside model training, and why defense</h2>
+      <h2>Where I want to take this: defense research</h2>
       <div class="text note-body">
-      <p>Autoresearch got its name from <a href="https://github.com/karpathy/autoresearch">Andrej Karpathy’s autoresearch</a> of March 2026, where an agent improves the training of a small language model on its own. I use the same idea where the answer is a thing you can hold: a file of weights a UAV carries, a frame cut from five flat templates, a rule a kitchen can follow.</p>
-      <p>Two of the five loops are UAV questions, and that is where I want to take this work: defense R&amp;D, where the constraints are hard, the hardware is cheap and a result has to hold outside the lab. I’m an active member of EDTH, the community behind the European Defense Tech Hackathons, and have been to four of them: Berlin twice, Winterthur and Munich. In Berlin in July 2026 my team built <a href="https://alexisrondeau.me/notes/human-as-sensor/">Human as Sensor</a>.</p>
+      <p>Autoresearch got its name from <a href="https://github.com/karpathy/autoresearch" target="_blank" rel="noopener">a project by the AI researcher Andrej Karpathy</a> of March 2026, where an agent improves the training of a small AI model on its own. Most of my questions are about other things: a UAV that recognises a city, a quadcopter frame you can cut from five flat plates, a rule for a busy kitchen.</p>
+      <p>Two of the five projects are about UAVs, and that is where I want to take this work: defense R&amp;D, where the limits are strict, the hardware has to be cheap and a result has to hold up outside the lab. I’m an active member of EDTH, the community behind the European Defense Tech Hackathons, and have been to four of them: Berlin twice, Winterthur and Munich. In Berlin in July 2026 my team built <a href="https://alexisrondeau.me/notes/human-as-sensor/" target="_blank" rel="noopener">Human as Sensor</a>, which turns an ordinary phone call about an incident into a structured report.</p>
       <p>If you work on questions like these, <a href="https://www.linkedin.com/in/alexis-rondeau-2099nyc/">let’s connect on LinkedIn</a>.</p>
       </div>
     </section>
